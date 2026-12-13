@@ -1,5 +1,7 @@
 # TEC Launchpad
 
+![TEC Launchpad](assets/cover.png)
+
 A Hermes plugin and skill for launching open-weight models on Theta EdgeCloud community GPUs.
 It ships a catalog sized to the live board, role-based creation pipelines, and guarded
 one-click deployment that rents a node on the user's own TEC project and bootstraps the server.

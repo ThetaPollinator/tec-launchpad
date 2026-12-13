@@ -1,18 +1,60 @@
 """Agent-facing tools for the launchpad. No tool accepts or returns a key."""
 from __future__ import annotations
 
-from . import catalog, config, deploy, pipelines
+from . import catalog, config, deploy, pipelines, tec_api
 
 
 def status() -> dict:
     summary = catalog.summarise()
     summary["deployments"] = [
         {k: r.get(k) for k in ("id", "model_name", "name", "gpu", "status", "bootstrap",
-                               "price_per_hour_usd", "expires", "ssh_host")}
+                               "price_per_hour_usd", "expires", "ssh_host", "endpoint")}
         for r in deploy.list_all() if r.get("status") != "stopped"
     ]
     summary["key"] = config.mask(config.credentials()[0] or "")
+    od = config.ondemand_key()
+    summary["integrations"] = {
+        "project": config.connected(),
+        "ondemand": bool(od),
+        "ondemand_key": config.mask(od or ""),
+        "mcp_url": config.mcp_url(),
+    }
     return summary
+
+
+def ondemand_services() -> dict:
+    rows = tec_api.services()
+    return {"count": len(rows), "services": rows}
+
+
+def ondemand_infer(alias: str, payload: dict) -> dict:
+    return {"ok": True, "alias": alias, "response": tec_api.infer(alias, payload)}
+
+
+def mcp_status() -> dict:
+    return tec_api.mcp_probe()
+
+
+def endpoint_chat(dep_id: str, messages: list, model: str = "", max_tokens: int = 1024) -> dict:
+    """Chat with a deployed model through its OpenAI-compatible endpoint."""
+    import json as _json
+    import urllib.error
+    import urllib.request
+    rec = deploy.status(dep_id)
+    endpoint = rec.get("endpoint") or (tec_api.get_deployment(dep_id) or {}).get("endpoint")
+    if not endpoint:
+        return {"ok": False, "error": "deployment has no endpoint yet (bootstrap may still be running)"}
+    url = endpoint.rstrip("/") + "/v1/chat/completions"
+    body = _json.dumps({"model": model or "default", "messages": messages, "max_tokens": max_tokens}).encode()
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"content-type": "application/json", "User-Agent": "tec-launchpad/0.1"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return {"ok": True, "endpoint": endpoint, "response": _json.loads(r.read().decode())}
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "endpoint": endpoint, "error": f"HTTP {e.code}: {e.read().decode(errors='replace')[:400]}"}
+    except Exception as e:
+        return {"ok": False, "endpoint": endpoint, "error": str(e)}
 
 
 def search(query: str = "", category: str = "", tier: int | None = None,
@@ -106,6 +148,34 @@ TOOL_SCHEMAS = [
         "description": "Stop a rented node so it stops billing. Stop keeps the configuration; delete is permanent and is not exposed here.",
         "parameters": {"type": "object", "properties": {"dep_id": {"type": "string"}}, "required": ["dep_id"]},
     },
+    {
+        "name": "tec_ondemand_services",
+        "description": "List Theta on-demand model API services available to the stored on-demand key: name, alias, task type and per-task cost. No node is rented.",
+        "parameters": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "tec_ondemand_infer",
+        "description": "Call a Theta on-demand model API by alias (for example an image, ASR, TTS or LLM service). Pay per request; no GPU node is rented.",
+        "parameters": {"type": "object", "properties": {
+            "alias": {"type": "string", "description": "service alias from tec_ondemand_services"},
+            "payload": {"type": "object", "description": "request body for that service (messages, prompt, image_url, ...)"},
+        }, "required": ["alias", "payload"]},
+    },
+    {
+        "name": "tec_mcp_status",
+        "description": "Probe the hosted Theta EdgeCloud MCP server with the stored project and on-demand keys; returns the server name and tool list.",
+        "parameters": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "tec_endpoint_chat",
+        "description": "Chat with a model already deployed by this plugin through its OpenAI-compatible endpoint. Use after a deployment finishes so the model can feed follow-on workflows.",
+        "parameters": {"type": "object", "properties": {
+            "dep_id": {"type": "string"},
+            "messages": {"type": "array", "items": {"type": "object"}},
+            "model": {"type": "string"},
+            "max_tokens": {"type": "integer"},
+        }, "required": ["dep_id", "messages"]},
+    },
 ]
 
 HANDLERS = {
@@ -116,6 +186,10 @@ HANDLERS = {
     "tec_deploy_model": deploy_model,
     "tec_deployment_status": deployment_status,
     "tec_stop_deployment": stop_deployment,
+    "tec_ondemand_services": ondemand_services,
+    "tec_ondemand_infer": ondemand_infer,
+    "tec_mcp_status": mcp_status,
+    "tec_endpoint_chat": endpoint_chat,
 }
 
 

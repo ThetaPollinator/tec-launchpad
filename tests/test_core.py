@@ -50,7 +50,7 @@ try:
 except ValueError:
     check("unknown model refused", True)
 
-check("tool schemas", len(tools.TOOL_SCHEMAS) == 7, len(tools.TOOL_SCHEMAS))
+check("tool schemas", len(tools.TOOL_SCHEMAS) == 11, len(tools.TOOL_SCHEMAS))
 st = tools.make_handler("tec_launchpad_status")(**{})
 check("status handler", isinstance(st, dict) and "models" in st or "error" in st, list(st)[:4])
 masked = config.mask("sk-123456789")

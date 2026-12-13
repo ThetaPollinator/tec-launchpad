@@ -1,7 +1,7 @@
 {
   "name": "tec-launchpad",
   "label": "Theta EdgeCloud Launchpad",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-model catalog sized to live Theta EdgeCloud community GPUs, role-based creation pipelines, and guarded one-click deployment with spend ceilings and TTL auto-stop.",
   "author": "ThetaPollinator Research",
   "license": "MIT",
@@ -15,7 +15,11 @@
     "tec_plan_deploy",
     "tec_deploy_model",
     "tec_deployment_status",
-    "tec_stop_deployment"
+    "tec_stop_deployment",
+    "tec_ondemand_services",
+    "tec_ondemand_infer",
+    "tec_mcp_status",
+    "tec_endpoint_chat"
   ],
   "homepage": "https://github.com/ThetaPollinator/tec-launchpad"
 }

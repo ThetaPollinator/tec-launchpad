@@ -36,7 +36,15 @@ def _err(code: int, message: str):
 
 @router.get("/summary")
 def summary():
-    return {"ok": True, **catalog.summarise(), "deployments": deploy.list_all()}
+    return {"ok": True, **catalog.summarise(), "deployments": deploy.list_all(),
+            "integrations": integrations_state()}
+
+
+def integrations_state():
+    od = config.ondemand_key()
+    return {"project": config.connected(), "ondemand": bool(od),
+            "ondemand_key": config.mask(od or ""), "mcp_url": config.mcp_url(),
+            "project_key": config.mask(config.credentials()[0] or "")}
 
 
 @router.get("/catalog")
@@ -153,6 +161,64 @@ async def stop(request: Request):
         return {"ok": True, "deployment": deploy.stop(body.get("id", ""))}
     except Exception as e:
         return _err(400, str(e))
+
+
+@router.post("/connect/ondemand")
+async def connect_ondemand(request: Request):
+    if not _loopback(request):
+        return _err(403, "loopback only")
+    body = await request.json()
+    key = (body.get("api_key") or "").strip()
+    if not key:
+        return _err(400, "need an on-demand API key")
+    try:
+        info = tec_api.validate_ondemand(key)
+    except Exception as e:
+        return _err(400, str(e))
+    config.set_ondemand_key(key)
+    return {"ok": True, "services": info["services"], "masked_key": config.mask(key)}
+
+
+@router.get("/integrations")
+def integrations():
+    return {"ok": True, **integrations_state()}
+
+
+@router.get("/ondemand/services")
+def ondemand_services():
+    try:
+        rows = tec_api.services()
+        return {"ok": True, "count": len(rows), "services": rows}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/ondemand/infer")
+async def ondemand_infer(request: Request):
+    body = await request.json()
+    alias = (body.get("alias") or "").strip()
+    if not alias:
+        return _err(400, "need a service alias")
+    try:
+        return {"ok": True, "response": tec_api.infer(alias, body.get("payload") or {})}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.get("/mcp/probe")
+def mcp_probe():
+    try:
+        return {"ok": True, **tec_api.mcp_probe()}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/endpoint/chat")
+async def endpoint_chat(request: Request):
+    body = await request.json()
+    from tec_launchpad import tools
+    return tools.endpoint_chat(body.get("dep_id", ""), body.get("messages") or [],
+                               body.get("model") or "", int(body.get("max_tokens") or 1024))
 
 
 @router.post("/refresh")

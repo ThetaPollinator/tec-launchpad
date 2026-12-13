@@ -3,7 +3,8 @@
 ## Secret handling
 
 - Project API keys are written to `$HERMES_HOME/.env` as `TEC_LAUNCHPAD_KEY` and
-  `TEC_LAUNCHPAD_PROJECT`. They are never returned by an endpoint or a tool.
+  `TEC_LAUNCHPAD_PROJECT`; the on-demand key as `TEC_ONDEMAND_KEY` (also `THETA_API_KEY` for the
+  official MCP package). They are never returned by an endpoint or a tool.
 - `POST /api/plugins/tec-launchpad/connect` accepts a key only from loopback
   (`127.0.0.1`, `::1`) and returns a masked value.
 - The desktop page uses `type=password` for the key and clears the field after submit.

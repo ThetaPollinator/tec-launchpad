@@ -35,6 +35,20 @@ CLI connect (no key in chat):
 hermes tec-connect
 ```
 
+
+## Integrations
+
+The Options tab manages three surfaces, all writing to `$HERMES_HOME/.env`:
+
+- Project key (`TEC_LAUNCHPAD_KEY`, `TEC_LAUNCHPAD_PROJECT`) for GPU nodes and billing.
+- On-demand key (`TEC_ONDEMAND_KEY`, mirrored as `THETA_API_KEY`) for hosted model APIs.
+- Theta MCP server status; the plugin probes `https://controller.thetaedgecloud.com/mcp`
+  and reports the tool list (15 with a project key, 19 with the on-demand Bearer).
+
+Tools added for follow-on workflows: `tec_ondemand_services`, `tec_ondemand_infer`,
+`tec_mcp_status`, `tec_endpoint_chat` (chat with a deployed model through its
+OpenAI-compatible endpoint).
+
 ## Architecture
 
 ```

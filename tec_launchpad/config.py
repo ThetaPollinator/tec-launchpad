@@ -16,6 +16,9 @@ from pathlib import Path
 PLUGIN_ID = "tec-launchpad"
 KEY_ENV = "TEC_LAUNCHPAD_KEY"
 PROJECT_ENV = "TEC_LAUNCHPAD_PROJECT"
+ONDEMAND_ENV = "TEC_ONDEMAND_KEY"
+MCP_URL_ENV = "TEC_MCP_URL"
+DEFAULT_MCP_URL = "https://controller.thetaedgecloud.com/mcp"
 
 
 def hermes_home() -> Path:
@@ -92,12 +95,27 @@ def set_credentials(key: str, project: str) -> None:
     write_env({KEY_ENV: key.strip(), PROJECT_ENV: project.strip()})
 
 
+def ondemand_key() -> str | None:
+    return read_env().get(ONDEMAND_ENV) or None
+
+
+def set_ondemand_key(key: str) -> None:
+    """Store the on-demand inference key. Also mirrored as THETA_API_KEY for the
+    official @thetalabs MCP server, which reads that name."""
+    value = key.strip()
+    write_env({ONDEMAND_ENV: value, "THETA_API_KEY": value})
+
+
+def mcp_url() -> str:
+    return read_env().get(MCP_URL_ENV) or DEFAULT_MCP_URL
+
+
 def clear_credentials() -> None:
     path = env_path()
     if not path.exists():
         return
     lines = [ln for ln in path.read_text(encoding="utf-8", errors="replace").splitlines()
-             if not ln.strip().startswith((KEY_ENV + "=", PROJECT_ENV + "="))]
+             if not ln.strip().startswith((KEY_ENV + "=", PROJECT_ENV + "=", ONDEMAND_ENV + "="))]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

@@ -52,6 +52,45 @@ After connecting, build the catalog: press **Refresh catalog**, or
 `POST /api/plugins/tec-launchpad/refresh`. The first build fetches Hugging Face boards and
 takes a few minutes; later builds reuse the cache.
 
+## Integrations (Options tab)
+
+Two key families, both stored in `$HERMES_HOME/.env`:
+
+- **Project key** (`TEC_LAUNCHPAD_KEY` + `TEC_LAUNCHPAD_PROJECT`): GPU nodes, billing, supply.
+- **On-demand key** (`TEC_ONDEMAND_KEY`, mirrored as `THETA_API_KEY`): hosted model APIs and the
+  Bearer token for the Theta MCP server.
+
+The Options tab saves and validates each one. Validation is a cheap read:
+`GET /v1/projects/{prj}/gpu-resources` for the project key, `GET https://ondemand.thetaedgecloud.com/service/list`
+for the on-demand key.
+
+### Hosted MCP
+
+The plugin probes `https://controller.thetaedgecloud.com/mcp` with both keys and reports the
+server name and tool list. It does not rewrite `config.yaml`; mount it explicitly:
+
+```bash
+hermes mcp add tec --url https://controller.thetaedgecloud.com/mcp --auth header
+# x-api-key: <project key>; Authorization: Bearer <on-demand key>
+```
+
+New MCP tools appear after `/reload-mcp` and a new session. With only the project key the server
+lists 15 tools (GPU nodes, billing); with the on-demand Bearer it lists 19.
+
+## On-demand models (no node)
+
+`tec_ondemand_services` lists what the on-demand key can call: LLM, image, ASR, TTS and other
+services with their task types and per-task cost. `tec_ondemand_infer` calls one by alias with a
+payload. This is pay-per-request and needs no rented GPU, so it is the right path for a one-off
+image, transcript or chat turn inside a larger workflow.
+
+## Follow-on workflows
+
+A deployment that finishes bootstrapping exposes an OpenAI-compatible endpoint.
+`tec_endpoint_chat` sends messages to it, so the deployed model becomes a step in a larger
+Hermes workflow without editing provider config. Resolve the endpoint from
+`tec_deployment_status` (`endpoint` field); a 502 there means the container is still starting.
+
 ## Choose a model
 
 Call `tec_catalog_search` with a category and optional VRAM tier, then read three fields:

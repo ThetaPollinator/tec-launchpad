@@ -111,6 +111,11 @@ function Page({ ctx }) {
   const [onboard, setOnboard] = useState(null);
   const [keyInput, setKeyInput] = useState("");
   const [projectInput, setProjectInput] = useState("");
+  const [odKey, setOdKey] = useState("");
+  const [odBusy, setOdBusy] = useState("");
+  const [services, setServices] = useState([]);
+  const [mcp, setMcp] = useState(null);
+  const [mcpBusy, setMcpBusy] = useState("");
 
   const call = (path, opts) => ctx.rest(path, opts || {});
 
@@ -197,6 +202,31 @@ function Page({ ctx }) {
     catch (e) { setNotice(String(e.message || e)); }
     setBusy("");
   }
+  async function saveOndemand() {
+    setOdBusy("save");
+    try {
+      const r = await call("/connect/ondemand", { method: "POST", body: { api_key: odKey } });
+      if (r.ok === false) throw new Error(r.error);
+      setOdKey(""); setServices([]);
+      await loadSummary();
+      const s = await call("/ondemand/services");
+      setServices(s.services || []);
+      setNotice("On-demand key saved · " + (s.count || 0) + " services visible");
+    } catch (e) { setNotice(String(e.message || e)); }
+    setOdBusy("");
+  }
+  async function loadServices() {
+    setOdBusy("list");
+    try { const s = await call("/ondemand/services"); setServices(s.services || []); }
+    catch (e) { setNotice(String(e.message || e)); }
+    setOdBusy("");
+  }
+  async function probeMcp() {
+    setMcpBusy("probe");
+    try { const r = await call("/mcp/probe"); if (r.ok === false) throw new Error(r.error); setMcp(r); }
+    catch (e) { setMcp({ error: String(e.message || e) }); }
+    setMcpBusy("");
+  }
 
   const header = jsx("div", { style: S.row, children: [
     jsx("div", { style: { marginRight: "auto" }, children: [
@@ -222,8 +252,8 @@ function Page({ ctx }) {
     ] }),
   ] }) : null;
 
-  const tabButtons = ["catalog", "pipelines", "nodes"].map(t =>
-    jsx("button", { key: t, style: tabStyle(tab === t), onClick: () => { setTab(t); if (t === "nodes") loadDeps(); }, children: t[0].toUpperCase() + t.slice(1) }));
+  const tabButtons = ["catalog", "pipelines", "nodes", "options"].map(t =>
+    jsx("button", { key: t, style: tabStyle(tab === t), onClick: () => { setTab(t); if (t === "nodes") loadDeps(); if (t === "options") loadServices(); }, children: t[0].toUpperCase() + t.slice(1) }));
   const tabBar = jsx("div", { style: { ...S.row, gap: 6 }, children: tabButtons });
   const noticeBar = notice ? jsx("div", { style: { ...S.card, padding: "8px 12px", fontSize: 12 }, children: notice }) : null;
 
@@ -294,7 +324,50 @@ function Page({ ctx }) {
     jsx("div", { style: { display: "grid", gap: 6 }, children: depRows }),
   ] });
 
-  const body = onboarding ? null : (tab === "catalog" ? catalogTab : tab === "pipelines" ? pipelineTab : nodesTab);
+  const integ = (summary && summary.integrations) || {};
+  const serviceRows = services.slice(0, 12).map(s => jsx("div", { key: s.alias || s.id, style: { ...S.row, fontSize: 12, borderTop: "1px solid var(--ui-stroke-secondary)", paddingTop: 5 }, children: [
+    jsx("span", { style: { fontWeight: 600, width: 190 }, children: s.name }),
+    jsx("span", { style: { ...S.mono, ...S.dim, width: 200 }, children: s.alias }),
+    jsx(Chip, { children: (s.tasks || []).join(", ") }),
+    jsx("span", { style: { ...S.dim, marginLeft: "auto" }, children: s.workload || "" }),
+  ] }));
+  const projectCard = jsx("div", { style: S.card, children: [
+    jsx("div", { style: { ...S.row, marginBottom: 6 }, children: [
+      jsx("div", { style: { ...S.h2, marginRight: "auto" }, children: "Project key (GPU nodes and billing)" }),
+      jsx(Chip, { tone: integ.project ? "var(--ui-green)" : undefined, children: integ.project ? "connected" : "not connected" }),
+    ] }),
+    jsx("div", { style: S.muted, children: "Used to list supply, rent nodes and bootstrap models. Stored in Hermes .env as TEC_LAUNCHPAD_KEY." }),
+    integ.project_key ? jsx("div", { style: { ...S.dim, marginTop: 4 }, children: "key " + integ.project_key }) : null,
+  ] });
+  const odCard = jsx("div", { style: S.card, children: [
+    jsx("div", { style: { ...S.row, marginBottom: 6 }, children: [
+      jsx("div", { style: { ...S.h2, marginRight: "auto" }, children: "On-demand API key (hosted model APIs)" }),
+      jsx(Chip, { tone: integ.ondemand ? "var(--ui-green)" : undefined, children: integ.ondemand ? "saved " + integ.ondemand_key : "not set" }),
+    ] }),
+    jsx("div", { style: S.muted, children: "For Theta on-demand services (LLM, image, ASR, TTS) and as the Bearer token for the hosted MCP server. Stored as TEC_ONDEMAND_KEY and THETA_API_KEY in Hermes .env." }),
+    jsx("div", { style: { ...S.row, marginTop: 8 }, children: [
+      jsx("input", { style: { ...S.input, flex: 1, minWidth: 240 }, type: "password", placeholder: "paste on-demand key; stored in .env", value: odKey, onChange: (e) => setOdKey(e.target.value) }),
+      jsx("button", { style: btnStyle(true), onClick: saveOndemand, disabled: odBusy === "save" || !odKey, children: odBusy === "save" ? "Checking…" : "Save & test" }),
+      jsx("button", { style: btnStyle(false), onClick: loadServices, disabled: odBusy === "list" || !integ.ondemand, children: odBusy === "list" ? "Loading…" : "List services" }),
+    ] }),
+    serviceRows.length ? jsx("div", { style: { display: "grid", gap: 4, marginTop: 10 }, children: serviceRows }) : null,
+  ] });
+  const mcpCard = jsx("div", { style: S.card, children: [
+    jsx("div", { style: { ...S.row, marginBottom: 6 }, children: [
+      jsx("div", { style: { ...S.h2, marginRight: "auto" }, children: "Theta EdgeCloud MCP server" }),
+      jsx(Chip, { children: integ.mcp_url || "https://controller.thetaedgecloud.com/mcp" }),
+      jsx("button", { style: btnStyle(false), onClick: probeMcp, disabled: mcpBusy === "probe", children: mcpBusy === "probe" ? "Probing…" : "Probe" }),
+    ] }),
+    jsx("div", { style: S.muted, children: "The hosted MCP exposes GPU node and billing tools; with the on-demand Bearer it also exposes inference tools. Probe proves the connection without changing config." }),
+    mcp ? jsx("div", { style: { ...S.muted, marginTop: 8 }, children: mcp.error ? jsx("span", { style: { color: "var(--ui-red)" }, children: mcp.error }) : [
+      jsx("div", { children: "server " + ((mcp.server && mcp.server.name) || "?") + " · " + mcp.tool_count + " tools" }),
+      jsx("div", { style: { ...S.dim, marginTop: 4 }, children: (mcp.tools || []).slice(0, 24).join(", ") }),
+    ] }) : null,
+    jsx("div", { style: { ...S.dim, marginTop: 8 }, children: "To mount it in Hermes: hermes mcp add tec --url " + (integ.mcp_url || "https://controller.thetaedgecloud.com/mcp") + " --auth header  (send x-api-key: project key and Authorization: Bearer on-demand key). New MCP tools appear after /reload-mcp and a new session." }),
+  ] });
+  const optionsTab = jsx("div", { style: { display: "grid", gap: 12 }, children: [projectCard, odCard, mcpCard] });
+
+  const body = onboarding ? null : (tab === "catalog" ? catalogTab : tab === "pipelines" ? pipelineTab : tab === "options" ? optionsTab : nodesTab);
   return jsx("div", { style: S.page, children: [header, noticeBar, onboarding, onboarding ? null : tabBar, body] });
 }
 

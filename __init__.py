@@ -38,7 +38,7 @@ def register(ctx):
             from .tec_launchpad import config, tec_api
             key = args.key or getpass.getpass("TEC project API key (not echoed): ").strip()
             project = args.project or input("TEC project id (prj_...): ").strip()
-            if not key.startswith("") or not project.startswith("prj_"):
+            if not key or not project.startswith("prj_"):
                 print("expected an API key and a prj_... project id")
                 return 2
             try:

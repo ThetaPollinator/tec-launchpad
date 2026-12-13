@@ -29,7 +29,13 @@ def _blackwell(resource: dict) -> bool:
 
 
 def _choose_resource(model: dict, resource_id: str | None) -> dict:
-    nodes = catalog.live_nodes(model)
+    supply = None
+    try:
+        if config.connected():
+            supply = {"resources": tec_api.resources()}
+    except Exception:
+        supply = None
+    nodes = catalog.live_nodes(model, supply) if supply else catalog.live_nodes(model)
     if not nodes:
         raise ValueError(f"no live node meets the {model['fit']['min_vram']} GB floor for this model")
     if resource_id:

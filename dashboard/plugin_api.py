@@ -51,7 +51,10 @@ def model_detail(model_id: str):
     model = catalog.get(model_id)
     if not model:
         return _err(404, "unknown model")
-    nodes = catalog.live_nodes(model)
+    try:
+        nodes = catalog.live_nodes(model, {"resources": tec_api.resources()})
+    except Exception:
+        nodes = catalog.live_nodes(model)
     return {"ok": True, "model": model,
             "nodes": [{k: n.get(k) for k in ("resource_id", "gpu_model", "gpu_memory_mb",
                                              "price_per_hour_usd", "country", "region")}

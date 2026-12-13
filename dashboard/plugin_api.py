@@ -1,0 +1,190 @@
+"""Launchpad backend mounted at /api/plugins/tec-launchpad.
+
+Secrets stay on this side: the page sends a key once, it is validated and written
+to Hermes .env, and only a masked form is ever returned. Deploy requires an
+explicit confirmation, a price ceiling and a TTL.
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import threading
+from pathlib import Path
+
+from fastapi import APIRouter, Request
+from fastapi.responses import JSONResponse
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tec_launchpad import catalog, config, deploy, pipelines, tec_api  # noqa: E402
+
+router = APIRouter()
+REFRESH = {"running": False, "started": None, "last": None}
+
+
+def _loopback(request: Request) -> bool:
+    host = (request.client.host if request.client else "") or ""
+    return host in ("127.0.0.1", "::1", "localhost")
+
+
+def _err(code: int, message: str):
+    return JSONResponse({"ok": False, "error": message}, status_code=code)
+
+
+@router.get("/summary")
+def summary():
+    return {"ok": True, **catalog.summarise(), "deployments": deploy.list_all()}
+
+
+@router.get("/catalog")
+def catalog_search(q: str = "", category: str = "", tier: int | None = None,
+                   sort: str = "launch", limit: int = 60, live_only: bool = True):
+    rows = catalog.search(q, category, tier, sort, limit, live_only)
+    return {"ok": True, "count": len(rows), "models": rows}
+
+
+@router.get("/model/{model_id:path}")
+def model_detail(model_id: str):
+    model = catalog.get(model_id)
+    if not model:
+        return _err(404, "unknown model")
+    nodes = catalog.live_nodes(model)
+    return {"ok": True, "model": model,
+            "nodes": [{k: n.get(k) for k in ("resource_id", "gpu_model", "gpu_memory_mb",
+                                             "price_per_hour_usd", "country", "region")}
+                      for n in nodes[:12]]}
+
+
+@router.get("/pipelines")
+def pipeline_list():
+    return {"ok": True, "pipelines": pipelines.all_resolved()}
+
+
+@router.get("/onboarding")
+def onboarding():
+    key, project = config.credentials()
+    return {"ok": True, "connected": bool(key and project),
+            "masked_key": config.mask(key or ""), "project": project or "",
+            "steps": [
+                {"id": "account", "title": "Create a Theta EdgeCloud account",
+                 "detail": "You complete signup and accept the terms. The agent can open the page but cannot create the account for you.",
+                 "url": "https://www.thetaedgecloud.com/"},
+                {"id": "project", "title": "Create an organization and project",
+                 "detail": "In the console, create the project that will own the GPU nodes.",
+                 "url": "https://www.thetaedgecloud.com/dashboard"},
+                {"id": "key", "title": "Create a project API key",
+                 "detail": "Settings -> Projects -> Create API Key. Copy it once; it is shown only at creation.",
+                 "url": "https://www.thetaedgecloud.com/dashboard"},
+                {"id": "connect", "title": "Paste the key here",
+                 "detail": "The key is validated against the controller and stored in Hermes .env. It is never displayed again."},
+            ]}
+
+
+@router.post("/connect")
+async def connect(request: Request):
+    if not _loopback(request):
+        return _err(403, "connect is loopback-only; run Hermes on this machine to enter the key")
+    body = await request.json()
+    key = (body.get("api_key") or "").strip()
+    project = (body.get("project_id") or "").strip()
+    if not key or not project.startswith("prj_"):
+        return _err(400, "need an API key and a prj_... project id")
+    try:
+        info = tec_api.validate(key, project)
+    except Exception as e:
+        return _err(400, str(e))
+    config.set_credentials(key, project)
+    return {"ok": True, "resources": info["resources"], "masked_key": config.mask(key)}
+
+
+@router.post("/disconnect")
+def disconnect(request: Request):
+    if not _loopback(request):
+        return _err(403, "loopback only")
+    config.clear_credentials()
+    return {"ok": True}
+
+
+@router.post("/plan")
+async def plan(request: Request):
+    body = await request.json()
+    try:
+        return {"ok": True, "plan": deploy.plan(body.get("model_id", ""), body.get("resource_id") or None,
+                                                body.get("max_price"), float(body.get("ttl_hours") or 2))}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/deploy")
+async def deploy_model(request: Request):
+    body = await request.json()
+    try:
+        rec = deploy.deploy(body.get("model_id", ""), body.get("resource_id") or None,
+                            body.get("max_price"), float(body.get("ttl_hours") or 2),
+                            body.get("name"), bool(body.get("confirm")))
+        return {"ok": True, "deployment": rec}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.get("/deployments")
+def deployments():
+    return {"ok": True, "deployments": deploy.list_all()}
+
+
+@router.get("/deployment/{dep_id}")
+def deployment(dep_id: str, log: int = 0):
+    rec = deploy.status(dep_id)
+    if not log:
+        rec.pop("log_tail", None)
+    return {"ok": True, "deployment": rec}
+
+
+@router.post("/stop")
+async def stop(request: Request):
+    body = await request.json()
+    try:
+        return {"ok": True, "deployment": deploy.stop(body.get("id", ""))}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/refresh")
+def refresh():
+    if REFRESH["running"]:
+        return {"ok": True, "running": True, "started": REFRESH["started"]}
+    env = dict(os.environ)
+    env["TEC_LAUNCHPAD_DATA"] = str(config.data_dir())
+    log = config.data_dir() / "refresh.log"
+
+    def run():
+        REFRESH["running"] = True
+        REFRESH["started"] = config.now()
+        try:
+            with open(log, "w", encoding="utf-8") as fh:
+                p = subprocess.run([sys.executable, str(ROOT / "scripts" / "update_all.py")],
+                                   cwd=str(ROOT), env=env, stdout=fh, stderr=subprocess.STDOUT,
+                                   text=True, timeout=2400)
+            REFRESH["last"] = {"ok": p.returncode == 0, "at": config.now()}
+        except Exception as e:
+            REFRESH["last"] = {"ok": False, "at": config.now(), "error": str(e)[:300]}
+        finally:
+            REFRESH["running"] = False
+
+    threading.Thread(target=run, daemon=True, name="tec-launchpad-refresh").start()
+    return {"ok": True, "running": True, "started": REFRESH["started"]}
+
+
+@router.get("/refresh/status")
+def refresh_status():
+    log = config.data_dir() / "refresh.log"
+    tail = ""
+    if log.exists():
+        try:
+            tail = log.read_text(encoding="utf-8", errors="replace")[-1200:]
+        except Exception:
+            pass
+    return {"ok": True, "running": REFRESH["running"], "last": REFRESH["last"], "log_tail": tail}

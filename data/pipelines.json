@@ -1,0 +1,102 @@
+{
+ "version": "2026-12-12",
+ "note": "Role-based specs. Each slot resolves to the best current model in its category at build time, so the pipeline upgrades when the catalog refreshes. Edges are validated against the resolved models' input/output types.",
+ "pipelines": [
+  {
+   "id": "cinematic-world",
+   "name": "Cinematic world",
+   "goal": "Script to keyframes to motion, with the keyframe branching into a 3D asset for a WebXR scene.",
+   "nodes": [
+    {"role": "writer", "label": "Script", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
+    {"role": "keyframe", "label": "Keyframe", "category": "image", "prefer": ["FLUX", "Qwen-Image", "Krea"], "minutes": 0.8},
+    {"role": "motion", "label": "Motion", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6},
+    {"role": "asset", "label": "3D asset", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   ],
+   "edges": [[0, 1], [1, 2], [1, 3]],
+   "outputs": ["video", "3d"]
+  },
+  {
+   "id": "product-turntable",
+   "name": "Product turntable",
+   "goal": "One still to a rotatable 3D product model, exportable as GLB for a store or a headset.",
+   "nodes": [
+    {"role": "hero", "label": "Hero still", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
+    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   ],
+   "edges": [[0, 1]],
+   "outputs": ["3d"]
+  },
+  {
+   "id": "podcast-short",
+   "name": "Podcast to video short",
+   "goal": "Transcript to a titled image sequence to a short clip, ready for social.",
+   "nodes": [
+    {"role": "transcript", "label": "Transcript", "category": "audio", "tag": "automatic-speech-recognition", "prefer": ["whisper", "parakeet"], "minutes": 0.7},
+    {"role": "script", "label": "Hook + beats", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
+    {"role": "frames", "label": "Frames", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
+    {"role": "clip", "label": "Clip", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6}
+   ],
+   "edges": [[0, 1], [1, 2], [2, 3]],
+   "outputs": ["video"]
+  },
+  {
+   "id": "listing-walkthrough",
+   "name": "Listing flyer to walkthrough",
+   "goal": "Property copy and stills to a short walkthrough clip for a listing page.",
+   "nodes": [
+    {"role": "copy", "label": "Listing copy", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
+    {"role": "still", "label": "Hero still", "category": "image", "prefer": ["FLUX", "Qwen-Image"], "minutes": 0.8},
+    {"role": "walkthrough", "label": "Walkthrough", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6}
+   ],
+   "edges": [[0, 1], [1, 2]],
+   "outputs": ["video"]
+  },
+  {
+   "id": "game-asset",
+   "name": "Game asset factory",
+   "goal": "Concept text to a turnaround image to a game-ready mesh.",
+   "nodes": [
+    {"role": "concept", "label": "Concept", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.0},
+    {"role": "art", "label": "Concept art", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
+    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   ],
+   "edges": [[0, 1], [1, 2]],
+   "outputs": ["3d"]
+  },
+  {
+   "id": "voiceover",
+   "name": "Podcast voiceover",
+   "goal": "Recorded segment to transcript to a cleaned script to a synthesized voice track.",
+   "nodes": [
+    {"role": "transcript", "label": "Transcript", "category": "audio", "tag": "automatic-speech-recognition", "prefer": ["whisper", "parakeet"], "minutes": 0.7},
+    {"role": "script", "label": "Script", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
+    {"role": "voice", "label": "Voice", "category": "audio", "tag": "text-to-speech", "prefer": ["Kokoro", "XTTS", "OmniVoice", "chatterbox"], "minutes": 0.6}
+   ],
+   "edges": [[0, 1], [1, 2]],
+   "outputs": ["audio"]
+  },
+  {
+   "id": "document-intel",
+   "name": "Document intelligence",
+   "goal": "Scanned document to extracted text to a structured brief, with an embedding pass for retrieval.",
+   "nodes": [
+    {"role": "ocr", "label": "OCR", "category": "ocr", "prefer": ["GLM-OCR", "Paddle", "dots"], "minutes": 0.6},
+    {"role": "brief", "label": "Brief", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
+    {"role": "index", "label": "Embeddings", "category": "embedding", "prefer": ["bge", "Qwen3-Embedding", "MiniLM"], "minutes": 0.1}
+   ],
+   "edges": [[0, 1], [0, 2]],
+   "outputs": ["text", "embedding"]
+  },
+  {
+   "id": "asset-to-vr",
+   "name": "Asset to WebXR",
+   "goal": "A still or a prompt to a 3D asset, then straight into a headset-ready scene.",
+   "nodes": [
+    {"role": "still", "label": "Source image", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
+    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   ],
+   "edges": [[0, 1]],
+   "outputs": ["3d"]
+  }
+ ]
+}

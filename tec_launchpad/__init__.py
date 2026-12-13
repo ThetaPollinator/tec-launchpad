@@ -1,0 +1,1 @@
+"""TEC Launchpad plugin package."""

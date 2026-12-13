@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+data/hf_raw/
+data/hf_detail/
+data/models.json
+data/gpu_resources.json
+data/*.log
+plugin-data/
+*.log

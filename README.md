@@ -1,0 +1,87 @@
+# TEC Launchpad
+
+A Hermes plugin and skill for launching open-weight models on Theta EdgeCloud community GPUs.
+It ships a catalog sized to the live board, role-based creation pipelines, and guarded
+one-click deployment that rents a node on the user's own TEC project and bootstraps the server.
+
+Not affiliated with or endorsed by Theta Labs. "Theta EdgeCloud" is used descriptively.
+
+## What it does
+
+- **Catalog** — Hugging Face models filtered to what fits single community cards (4–32 GB),
+  ranked by trending, adoption and capability, with live node counts and prices. Rebuilt on
+  demand and daily.
+- **Pipelines** — eight role-based specs (cinematic world, product turntable, podcast short,
+  listing walkthrough, game asset, voiceover, document intelligence, asset to WebXR). Each
+  role resolves to the best current model, so a refresh upgrades the pipeline without edits.
+- **Deploy** — rents one node, installs the runtime over SSH, reports status and log, and
+  stops at a TTL. Requires a typed confirmation and a hard hourly ceiling.
+- **Onboarding** — walks the user through account → project → API key. The human creates the
+  account and key; the plugin validates and stores them in Hermes `.env`, never returning them.
+
+## Install
+
+```bash
+hermes plugins install ThetaPollinator/tec-launchpad --yes
+hermes plugins enable tec-launchpad
+```
+
+Restart the desktop app, then Settings → Plugins → enable the desktop half (it ships opt-in),
+and open **TEC Launchpad** in the sidebar. The bundled skill is `tec-launchpad`.
+
+CLI connect (no key in chat):
+
+```bash
+hermes tec-connect
+```
+
+## Architecture
+
+```
+plugin.yaml                  Hermes plugin manifest (tools)
+__init__.py                  register(): tools, /tec command, hermes tec-connect, skill, TTL sweeper
+tec_launchpad/config.py      .env secrets, plugin data dir, SSH key, ledger
+tec_launchpad/tec_api.py     controller client (supply, deploy, stop, legacy SSH endpoint)
+tec_launchpad/catalog.py     catalog + live supply queries
+tec_launchpad/pipelines.py   role-based spec resolver
+tec_launchpad/deploy.py      provision, bootstrap over SSH, TTL sweep
+tec_launchpad/tools.py       agent tool schemas and handlers
+dashboard/plugin_api.py      REST backend at /api/plugins/tec-launchpad
+desktop/plugin.js            Desktop page: catalog, pipelines, deployments, onboarding
+skills/tec-launchpad/        Bundled procedure
+scripts/                     HF harvest, supply pull, catalog build, update_all
+data/pipelines.json          Pipeline specs
+```
+
+The page never holds a key. `POST /connect` is loopback-only, validates against the controller
+and writes `TEC_LAUNCHPAD_KEY` / `TEC_LAUNCHPAD_PROJECT` to `$HERMES_HOME/.env`.
+
+## Build the catalog
+
+```bash
+TEC_LAUNCHPAD_DATA=<plugin-data-dir> python scripts/update_all.py
+```
+
+Without the env var it writes to `./data`. The plugin's Refresh button runs the same script into
+its own data dir.
+
+## Spend safety
+
+- `confirm:true` is mandatory; the backend refuses otherwise.
+- The hourly ceiling is enforced by the platform and pre-checked locally.
+- TTL defaults to 2 hours, max 24. A sweeper stops expired nodes every two minutes; nodes also
+  carry an `expires` field in the ledger.
+- A card below the model's VRAM floor is refused before any API call.
+
+## Status
+
+0.1.0. Tested: catalog build, pipeline resolution, tool registration, backend guards (400/409),
+desktop module syntax and registration, plugin doctor. Not yet exercised end-to-end on a billed
+node from this repo; the deploy path is the same one validated in the TEC Model Launchpad build.
+
+## Roadmap
+
+- Pipeline runner with artifact handoff and per-stage health checks.
+- ComfyUI workflow binder so image/video/3D models start with the right graph.
+- Measured capability for media models from arena data.
+- Publish to the Hermes plugin catalog.

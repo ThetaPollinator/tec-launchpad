@@ -218,6 +218,7 @@ def resolve(spec: dict) -> dict:
     }
     return {
         "id": spec.get("id"), "name": spec.get("name"), "goal": spec.get("goal"),
+        "description": spec.get("description") or spec.get("goal"),
         "creates": spec.get("creates"), "deliverables": spec.get("deliverables") or [],
         "tags": spec.get("tags") or [], "unit": spec.get("unit"),
         "example": spec.get("example"),

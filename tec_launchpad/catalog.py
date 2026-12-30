@@ -99,7 +99,8 @@ def search(q: str = "", category: str = "", tier: int | None = None,
         needle = q.lower()
         rows = [m for m in rows if needle in (
             f"{m.get('id')} {m.get('name')} {m.get('author')} "
-            f"{' '.join(m.get('use_cases') or [])} {m.get('pipeline_tag')}").lower()]
+            f"{' '.join(m.get('use_cases') or [])} {m.get('pipeline_tag')} "
+            f"{m.get('description') or ''} {m.get('category_label') or ''}").lower()]
     out = []
     for m in sorted(rows, key=SORTS.get(sort, SORTS["launch"])):
         nodes = live_nodes(m, supply)
@@ -121,6 +122,9 @@ def search(q: str = "", category: str = "", tier: int | None = None,
             "nodes": len(nodes), "price_min": min(prices) if prices else None,
             "price_median": _median(prices),
             "hf": (m.get("links") or {}).get("hf"),
+            "description": m.get("description"),
+            "description_source": m.get("description_source"),
+            "stats": m.get("stats") or {},
         })
         if len(out) >= limit:
             break

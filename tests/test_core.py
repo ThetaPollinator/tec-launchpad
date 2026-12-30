@@ -26,6 +26,10 @@ check("live supply present", s["nodes"] > 0, s["nodes"])
 rows = catalog.search(category="llm", limit=5)
 check("llm search", len(rows) == 5, rows[0]["id"] if rows else "none")
 check("search rows carry tier", all(r["tier"] for r in rows))
+check("search rows carry a brief description", all(r.get("description") for r in rows),
+      (rows[0].get("description") or "")[:80])
+check("search rows carry HF stats", all((r.get("stats") or {}).get("downloads_30d") is not None
+      and (r.get("stats") or {}).get("likes") is not None for r in rows))
 
 resolved = pipelines.all_resolved()
 check("pipelines resolve", len(resolved) == 10, len(resolved))
@@ -35,7 +39,8 @@ check("every multi-stage pipeline has an edge",
       all(p["edges"] or len(p["nodes"]) == 1 for p in resolved),
       [p["id"] for p in resolved if not p["edges"] and len(p["nodes"]) > 1])
 for p in resolved:
-    check(f"{p['id']} carries what/inputs/asks/cost", bool(p.get("creates")) and bool(p.get("asks"))
+    check(f"{p['id']} carries description/what/inputs/asks/cost", bool(p.get("description"))
+          and bool(p.get("creates")) and bool(p.get("asks"))
           and bool(p.get("inputs")) and p["cost"]["node_hourly_usd"] is not None
           and len(p.get("groups") or []) >= 1, p["cost"].get("node_hourly_usd"))
     check(f"{p['id']} has an action plan", any(n.get("drive") for n in p["nodes"]) or p["id"] in

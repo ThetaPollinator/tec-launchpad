@@ -1,6 +1,6 @@
 {
  "version": "2026-12-29",
- "note": "Role-based specs. Each slot resolves to the best current model in its category at build time, so a pipeline upgrades when the catalog refreshes. Edges are validated against the resolved models' input/output types. minutes are planning estimates on a 24GB-class community card, not measurements on TEC hardware; units is how many outputs one stage's minutes produce.",
+ "note": "Role-based specs. Each slot resolves to the best current model in its category at build time, so a pipeline upgrades when the catalog refreshes. Edges are validated against the resolved models' input/output types. minutes are planning estimates on a 24GB-class community card, not measurements on TEC hardware; units is how many outputs one stage's minutes produce. description = one-line brief shown on the pipeline card and returned by tec_pipeline_suggest.",
  "pipelines": [
   {
    "id": "image-studio",
@@ -122,7 +122,8 @@
    "edges": [],
    "outputs": [
     "image"
-   ]
+   ],
+   "description": "Text or a reference image in, a finished still out. Qwen-Image-2.1-Turbo renders 1024 or 2048 px stills with legible type, transparent RGBA cut-outs and instruction edits in 8 steps, one to four variations per run."
   },
   {
    "id": "svg-vectorize",
@@ -206,7 +207,8 @@
    "edges": [],
    "outputs": [
     "svg"
-   ]
+   ],
+   "description": "Any raster image redrawn as a structured, editable SVG. Unlimited-SVG reads a 2048 px canvas into 1024 vision tokens and emits paths and text elements you can restyle, plot or ship."
   },
   {
    "id": "cinematic-world",
@@ -347,7 +349,8 @@
    "outputs": [
     "video",
     "3d"
-   ]
+   ],
+   "description": "Script to keyframe to motion, with a branching 3D asset. A small LLM writes the beat, an image model draws the keyframe, a video model animates 5-10 s, and TRELLIS turns the hero subject into a GLB."
   },
   {
    "id": "product-turntable",
@@ -448,7 +451,8 @@
    ],
    "outputs": [
     "3d"
-   ]
+   ],
+   "description": "One product description or reference photo to a rotatable 3D model: a hero still first, then a textured GLB with a preview render, ready for a store page or a headset."
   },
   {
    "id": "podcast-short",
@@ -587,7 +591,8 @@
    ],
    "outputs": [
     "video"
-   ]
+   ],
+   "description": "A recording to a captioned social short. Whisper transcribes, a small LLM picks the hook and beats, an image model draws 4-6 frames, and a video model cuts them into a 5-10 s vertical clip."
   },
   {
    "id": "listing-walkthrough",
@@ -703,7 +708,8 @@
    ],
    "outputs": [
     "video"
-   ]
+   ],
+   "description": "Listing facts or photos to a walkthrough clip: listing copy, hero and interior stills, then a 5-10 s walkthrough clip for the listing page."
   },
   {
    "id": "game-asset",
@@ -822,7 +828,8 @@
    ],
    "outputs": [
     "3d"
-   ]
+   ],
+   "description": "Concept text to a turnaround image to a game-ready mesh: concept art first, then a single textured GLB remeshed to the triangle budget."
   },
   {
    "id": "voiceover",
@@ -924,7 +931,8 @@
    ],
    "outputs": [
     "audio"
-   ]
+   ],
+   "description": "A recorded segment to a clean, re-voiced track: Whisper transcribes, a small LLM edits the script, a TTS model synthesizes the voice track."
   },
   {
    "id": "document-intel",
@@ -1025,7 +1033,8 @@
    "outputs": [
     "text",
     "embedding"
-   ]
+   ],
+   "description": "A scanned document to markdown, a structured brief and a searchable index: OCR, then an LLM answering the fields you name, then an embedding pass."
   },
   {
    "id": "asset-to-vr",
@@ -1119,7 +1128,8 @@
    ],
    "outputs": [
     "3d"
-   ]
+   ],
+   "description": "A prompt or a still to a headset-ready WebXR asset: generate the source image, then build a textured GLB with a preview render."
   }
  ]
 }

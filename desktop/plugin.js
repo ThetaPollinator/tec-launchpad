@@ -19,6 +19,30 @@ const S = {
 const CAT_LABEL = { llm: "LLM", vlm: "Vision-language", image: "Image", video: "Video", "3d": "3D", audio: "Audio", vision: "Vision", embedding: "Embedding", ocr: "OCR", classifier: "Classifier" };
 const CATS = ["", "llm", "vlm", "image", "video", "3d", "audio", "vision", "embedding", "ocr", "classifier"];
 const usd = (n) => (n == null ? "—" : "$" + Number(n).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""));
+const fmtCount = (n) => {
+  if (n == null) return "—";
+  const a = Math.abs(Number(n));
+  const t = (x) => String(Number(x.toFixed(1)));
+  if (a >= 1e9) return t(n / 1e9) + "B";
+  if (a >= 1e6) return t(n / 1e6) + "M";
+  if (a >= 1e3) return t(n / 1e3) + "k";
+  return String(n);
+};
+const fmtDate = (s) => (s ? String(s).slice(0, 10) : "—");
+const statsLine = (m) => {
+  const st = (m && m.stats) || {};
+  const parts = [];
+  if (st.downloads_30d != null) parts.push(fmtCount(st.downloads_30d) + " downloads/mo");
+  if (st.likes != null) parts.push(fmtCount(st.likes) + " likes");
+  const tr = st.trending_board_rank != null ? st.trending_board_rank : m.trending_rank;
+  if (tr != null) parts.push("trending #" + tr);
+  else if (st.trending_score != null) parts.push("HF trending " + fmtCount(st.trending_score));
+  if (st.spaces != null) parts.push(st.spaces + " Spaces");
+  if (m.params_b) parts.push(m.params_b + "B");
+  if (st.last_modified) parts.push("updated " + fmtDate(st.last_modified));
+  if (st.gated || m.gated) parts.push("gated");
+  return parts.join(" · ");
+};
 const tabStyle = (on) => ({ padding: "6px 12px", borderRadius: 8, fontSize: 12, cursor: "pointer", border: "1px solid " + (on ? "var(--ui-accent)" : "transparent"), background: on ? "var(--ui-bg-elevated)" : "transparent", color: on ? "var(--ui-text-primary)" : "var(--ui-text-secondary)" });
 const btnStyle = (primary) => ({ padding: "7px 12px", borderRadius: 8, fontSize: 12, cursor: "pointer", border: "1px solid " + (primary ? "var(--ui-accent)" : "var(--ui-stroke-secondary)"), background: primary ? "var(--ui-accent)" : "transparent", color: primary ? "var(--ui-bg-card)" : "var(--ui-text-primary)", fontWeight: primary ? 600 : 400 });
 
@@ -48,7 +72,40 @@ function ModelRow({ m, active, onOpen }) {
       jsx(Chip, { children: m.nodes + " nodes" }),
       jsx(Chip, { children: usd(m.price_min) + "/hr" }),
     ] }),
-    jsx("div", { style: { ...S.dim, marginTop: 4 }, children: (m.use_cases || []).join(" · ") }),
+    m.description ? jsx("div", { style: { ...S.muted, marginTop: 4, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, title: m.description, children: m.description }) : null,
+    jsx("div", { style: { ...S.dim, marginTop: 3 }, children: statsLine(m) }),
+  ] });
+}
+function Stat({ label, value }) {
+  return jsx("div", { style: { display: "flex", flexDirection: "column", gap: 1 }, children: [
+    jsx("span", { style: { fontSize: 10, letterSpacing: ".05em", textTransform: "uppercase", color: "var(--ui-text-quaternary)" }, children: label }),
+    jsx("span", { style: { fontSize: 12, color: "var(--ui-text-primary)" }, children: value == null || value === "" ? "—" : value }),
+  ] });
+}
+function HuggingFaceStats({ m }) {
+  const st = (m && m.stats) || {};
+  const rank = st.trending_board_rank != null ? st.trending_board_rank : m.trending_rank;
+  const items = [
+    ["Downloads 30d", st.downloads_30d != null ? fmtCount(st.downloads_30d) : null],
+    ["Likes", st.likes != null ? fmtCount(st.likes) : null],
+    ["HF trending score", st.trending_score != null ? fmtCount(st.trending_score) : null],
+    ["Trending rank", rank != null ? "#" + rank : null],
+    ["Spaces using", st.spaces],
+    ["Created", st.created_at || m.created_at],
+    ["Last modified", st.last_modified],
+    ["Pipeline tag", st.pipeline_tag || m.pipeline_tag],
+    ["Library", st.library],
+    ["License", st.license || m.license],
+    ["Gated", st.gated == null ? null : (st.gated ? "yes" : "no")],
+    ["Parameters", st.params_total ? fmtCount(st.params_total) : (m.params_b ? m.params_b + "B" : null)],
+    ["Repo storage", st.used_storage_gb != null ? st.used_storage_gb + " GB" : null],
+    ["Repo files", st.files],
+  ];
+  return jsx("div", { style: { ...S.card, padding: "10px 12px", background: "var(--ui-bg-elevated)", marginTop: 8 }, children: [
+    jsx("div", { style: { fontSize: 11, fontWeight: 650, marginBottom: 6 }, children: "Hugging Face statistics" }),
+    jsx("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(104px, 1fr))", gap: "6px 10px" }, children: items.map(([l, v]) => jsx(Stat, { key: l, label: l, value: v })) }),
+    (st.tags || []).length ? jsx("div", { style: { ...S.dim, marginTop: 8 }, children: "Tags: " + (st.tags || []).join(", ") }) : null,
+    st.fetched_at ? jsx("div", { style: { ...S.dim, marginTop: 4 }, children: "HF stats fetched " + fmtDate(st.fetched_at) }): null,
   ] });
 }
 function StageRow({ n, i, onOpen }) {
@@ -138,7 +195,7 @@ function PipelineCard({ p, cfg, act, onOpenModel }) {
       jsx(Chip, { children: p.estimate.minutes + " min" }),
       jsx(Chip, { children: (p.outputs || []).join(" + ") }),
     ] }),
-    jsx("div", { style: { ...S.muted, fontSize: 12, margin: "4px 0 6px" }, children: p.goal }),
+    jsx("div", { style: { ...S.muted, fontSize: 12, margin: "4px 0 6px" }, children: p.description || p.goal }),
     p.creates ? jsx("div", { style: { fontSize: 12, margin: "4px 0" }, children: [jsx("span", { style: { color: "var(--ui-text-quaternary)" }, children: "You can create: " }), p.creates] }) : null,
     (p.deliverables || []).length ? jsx("div", { style: { ...S.row, margin: "4px 0 8px" }, children: p.deliverables.map((d) => jsx(Chip, { key: d, children: d })) }) : null,
     jsx("div", { style: { display: "grid", gap: 4 }, children: stages }),
@@ -443,12 +500,19 @@ function Page({ ctx }) {
   const detailBox = detail ? jsx("div", { style: S.card, children: [
     jsx("div", { style: { fontSize: 15, fontWeight: 650 }, children: detail.model.name }),
     jsx("div", { style: S.dim, children: detail.model.id + " · " + (detail.model.license || "") }),
+    detail.model.description ? jsx("div", { style: { ...S.muted, fontSize: 12, lineHeight: 1.45, margin: "8px 0 3px" }, children: detail.model.description }) : null,
+    jsx("div", { style: { ...S.dim, marginBottom: 6 }, children: [
+      detail.model.description_source || "no model card summary",
+      " · ",
+      jsx("a", { href: (detail.model.links || {}).hf, target: "_blank", rel: "noreferrer", style: { color: "var(--ui-accent)" }, children: "model card on Hugging Face" }),
+    ] }),
     jsx("div", { style: { ...S.row, margin: "8px 0" }, children: [
       jsx(Chip, { children: detail.model.fit.tier }),
       jsx(Chip, { children: detail.model.params_b + "B" }),
       jsx(Chip, { children: detail.model.capability.kind + " " + Math.round(detail.model.capability.score) }),
     ] }),
-    jsx("div", { style: { ...S.muted, fontSize: 12, marginBottom: 8 }, children: detail.model.capability.source }),
+    jsx("div", { style: { ...S.muted, fontSize: 12, marginBottom: 4 }, children: detail.model.capability.source }),
+    jsx(HuggingFaceStats, { m: detail.model }),
     jsx(Field, { label: "Node", children: jsx("select", { style: S.input, value: resource, onChange: onNode, children: nodeOptions }) }),
     jsx("div", { style: { ...S.row, marginTop: 8 }, children: [
       jsx(Field, { label: "Max $/hr", children: jsx("input", { style: { ...S.input, width: 110 }, value: ceiling, onChange: (e) => setCeiling(e.target.value) }) }),

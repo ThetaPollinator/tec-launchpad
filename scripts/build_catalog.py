@@ -684,6 +684,13 @@ def main():
         log(f"curated merged: {len(added)}")
     except Exception as e:
         log(f"curated merge skipped: {e}")
+    # brief description + full HF statistics per model (scripts/hf_card.py, cached)
+    try:
+        import hf_card
+        res = hf_card.enrich_doc(doc, log=log)
+        log(f"hf cards: {res}")
+    except Exception as e:
+        log(f"hf cards skipped: {e}")
     json.dump(doc, open(OUT, "w", encoding="utf-8"), indent=1)
     log(f"wrote {OUT} models={len(doc['models'])} measured_cap={doc['counts']['with_measured_capability']}")
     for m in models[:15]:

@@ -187,6 +187,11 @@ def main():
     resources = doc.get("resources") or json.load(
         open(os.path.join(DATA_DIR, "gpu_resources.json"), encoding="utf-8"))["resources"]
     doc, added = merge(doc, resources)
+    try:
+        import hf_card
+        hf_card.enrich_doc(doc)
+    except Exception as e:
+        print(f"hf cards skipped: {e}")
     json.dump(doc, open(OUT, "w", encoding="utf-8"), indent=1)
     for m in added:
         print(f"curated {m['id']:44s} {m['category']:6s} {m['fit']['tier']:5s} "

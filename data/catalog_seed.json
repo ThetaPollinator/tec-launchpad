@@ -3,7 +3,8 @@
  "sources": {
   "huggingface": "huggingface.co/api/models (boards + blobs), fetched 2026-12-29T13:40:35.998960+00:00",
   "tec_supply": "2026-12-29T13:40:35.913065+00:00",
-  "capability": "Artificial Analysis Intelligence Index (aa_deep.db, open-weight rows)"
+  "capability": "Artificial Analysis Intelligence Index (aa_deep.db, open-weight rows)",
+  "huggingface_stats": "huggingface.co/api/models/{id} + model card README, fetched 2026-12-30T03:09:36.997782+00:00"
  },
  "counts": {
   "models": 142,
@@ -91,7 +92,7 @@
    "license": "other",
    "gated": true,
    "downloads": 3873117,
-   "likes": 17883,
+   "likes": 18014,
    "trending_rank": 11,
    "created_at": "2026-07-23",
    "params_b": 22.0,
@@ -167,7 +168,43 @@
     ]
    },
    "rank": 1,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 3873117,
+    "downloads_all_time": null,
+    "likes": 18014,
+    "created_at": "2026-07-23",
+    "last_modified": "2026-11-26",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusion-single-file",
+     "image-to-video",
+     "text-to-video",
+     "video-to-video",
+     "image-text-to-video",
+     "audio-to-video",
+     "text-to-audio",
+     "video-to-audio",
+     "audio-to-audio",
+     "text-to-audio-video",
+     "image-to-audio-video",
+     "image-text-to-audio-video",
+     "ltx-video",
+     "lightricks"
+    ],
+    "params_total": null,
+    "used_storage_gb": 298.67,
+    "files": 17,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:03.963693+00:00",
+    "trending_score": 367,
+    "trending_board_rank": 11
+   },
+   "description": "Gated video generation model by Lightricks (22B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "facebook/sam3",
@@ -191,7 +228,7 @@
    "license": "other",
    "gated": true,
    "downloads": 902231,
-   "likes": 9779,
+   "likes": 9825,
    "trending_rank": 29,
    "created_at": "2025-11-07",
    "params_b": 1.72,
@@ -267,7 +304,37 @@
     "papers": []
    },
    "rank": 2,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 902231,
+    "downloads_all_time": null,
+    "likes": 9825,
+    "created_at": "2025-11-07",
+    "last_modified": "2025-11-20",
+    "pipeline_tag": "mask-generation",
+    "library": "transformers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "sam3_video",
+     "feature-extraction",
+     "sam3",
+     "mask-generation",
+     "eval-results",
+     "endpoints_compatible"
+    ],
+    "params_total": 859922360,
+    "used_storage_gb": 10.33,
+    "files": 12,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:04.162968+00:00",
+    "trending_score": 165,
+    "trending_board_rank": 29
+   },
+   "description": "Gated computer vision model by facebook (1.72B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "hexgrad/Kokoro-82M",
@@ -290,7 +357,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 14020234,
-   "likes": 7649,
+   "likes": 7660,
    "trending_rank": 94,
    "created_at": "2024-12-26",
    "params_b": 0.08,
@@ -369,7 +436,30 @@
     ]
    },
    "rank": 3,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 14020234,
+    "downloads_all_time": null,
+    "likes": 7660,
+    "created_at": "2024-12-26",
+    "last_modified": "2025-04-10",
+    "pipeline_tag": "text-to-speech",
+    "library": null,
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "text-to-speech"
+    ],
+    "params_total": null,
+    "used_storage_gb": 1.23,
+    "files": 72,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:14.777246+00:00",
+    "trending_score": 52,
+    "trending_board_rank": 94
+   },
+   "description": "Kokoro is an open-weight TTS model with 82 million parameters. Despite its lightweight architecture, it delivers comparable quality to larger models while being significantly faster and more cost-efficient.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "black-forest-labs/flux-3-image-klein-comfy",
@@ -392,7 +482,7 @@
    "license": "other",
    "gated": true,
    "downloads": 1209884,
-   "likes": 6214,
+   "likes": 6284,
    "trending_rank": 24,
    "created_at": "2026-10-14",
    "params_b": 15.41,
@@ -466,7 +556,37 @@
     "papers": []
    },
    "rank": 4,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 1209884,
+    "downloads_all_time": null,
+    "likes": 6284,
+    "created_at": "2026-10-14",
+    "last_modified": "2026-11-19",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "image-generation",
+     "image-editing",
+     "flux",
+     "flux-3",
+     "black-forest-labs",
+     "image-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 93.75,
+    "files": 36,
+    "spaces": 34,
+    "fetched_at": "2026-12-30T03:04:15.261122+00:00",
+    "trending_score": 194,
+    "trending_board_rank": 24
+   },
+   "description": "Gated image generation model by black-forest-labs (15.41B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "sentence-transformers/all-MiniLM-L6-v2",
@@ -488,7 +608,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 132406140,
-   "likes": 6016,
+   "likes": 6017,
    "trending_rank": 146,
    "created_at": "2022-03-02",
    "params_b": 0.15,
@@ -570,7 +690,43 @@
     ]
    },
    "rank": 5,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 132406140,
+    "downloads_all_time": null,
+    "likes": 6017,
+    "created_at": "2022-03-02",
+    "last_modified": "2026-06-01",
+    "pipeline_tag": "sentence-similarity",
+    "library": "sentence-transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "rust",
+     "onnx",
+     "safetensors",
+     "openvino",
+     "bert",
+     "feature-extraction",
+     "sentence-similarity",
+     "transformers",
+     "eval-results",
+     "text-embeddings-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 22713728,
+    "used_storage_gb": 1.85,
+    "files": 30,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:26.112128+00:00",
+    "trending_score": 34,
+    "trending_board_rank": 146
+   },
+   "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 384 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "pyannote/speaker-diarization-community-1",
@@ -594,7 +750,7 @@
    "license": "cc-by-4.0",
    "gated": true,
    "downloads": 4816159,
-   "likes": 6648,
+   "likes": 6697,
    "trending_rank": 65,
    "created_at": "2025-04-15",
    "params_b": 0.01,
@@ -673,7 +829,41 @@
     ]
    },
    "rank": 6,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 4816159,
+    "downloads_all_time": null,
+    "likes": 6697,
+    "created_at": "2025-04-15",
+    "last_modified": "2025-09-29",
+    "pipeline_tag": "automatic-speech-recognition",
+    "library": "pyannote-audio",
+    "license": "cc-by-4.0",
+    "gated": true,
+    "tags": [
+     "pyannote-audio",
+     "pyannote",
+     "pyannote-audio-pipeline",
+     "audio",
+     "voice",
+     "speech",
+     "speaker",
+     "speaker-diarization",
+     "speaker-change-detection",
+     "voice-activity-detection",
+     "overlapped-speech-detection",
+     "automatic-speech-recognition"
+    ],
+    "params_total": null,
+    "used_storage_gb": 0.03,
+    "files": 10,
+    "spaces": 65,
+    "fetched_at": "2026-12-30T03:04:26.605218+00:00",
+    "trending_score": 76,
+    "trending_board_rank": 65
+   },
+   "description": "Gated audio & speech model by pyannote (0.01B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "Qwen/Qwen3.8-27B",
@@ -695,7 +885,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 3102551,
-   "likes": 21682,
+   "likes": 21691,
    "trending_rank": 90,
    "created_at": "2026-08-05",
    "params_b": 27.0,
@@ -769,7 +959,38 @@
     "papers": []
    },
    "rank": 7,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 3102551,
+    "downloads_all_time": null,
+    "likes": 21691,
+    "created_at": "2026-08-05",
+    "last_modified": "2026-11-07",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3_5",
+     "image-text-to-text",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible",
+     "deploy:azure",
+     "deploy:sagemaker"
+    ],
+    "params_total": 27781427952,
+    "used_storage_gb": 55.62,
+    "files": 32,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:37.238841+00:00",
+    "trending_score": 58,
+    "trending_board_rank": 90
+   },
+   "description": "Following the widespread community adoption of the Qwen3.5 and Qwen3.6 series, we are pleased to introduce Qwen3.8, the most capable generation in the Qwen open-model family to date.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen4-35B-A3B",
@@ -791,7 +1012,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 600651,
-   "likes": 12235,
+   "likes": 12324,
    "trending_rank": 5,
    "created_at": "2026-12-03",
    "params_b": 35.0,
@@ -864,7 +1085,36 @@
     "papers": []
    },
    "rank": 8,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 600651,
+    "downloads_all_time": null,
+    "likes": 12324,
+    "created_at": "2026-12-03",
+    "last_modified": "2026-12-08",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen4_moe",
+     "image-text-to-text",
+     "eval-results",
+     "endpoints_compatible",
+     "deploy:azure"
+    ],
+    "params_total": 56823261843,
+    "used_storage_gb": 123.41,
+    "files": 55,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:37.748682+00:00",
+    "trending_score": 585,
+    "trending_board_rank": 5
+   },
+   "description": "Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/dinov3-vitl16-pretrain-lvd1689m",
@@ -885,7 +1135,7 @@
    "license": "other",
    "gated": true,
    "downloads": 571723,
-   "likes": 4162,
+   "likes": 4207,
    "trending_rank": 36,
    "created_at": "2025-08-06",
    "params_b": 0.61,
@@ -963,7 +1213,36 @@
     ]
    },
    "rank": 9,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 571723,
+    "downloads_all_time": null,
+    "likes": 4207,
+    "created_at": "2025-08-06",
+    "last_modified": "2025-08-19",
+    "pipeline_tag": "image-feature-extraction",
+    "library": "transformers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "dinov3_vit",
+     "image-feature-extraction",
+     "dino",
+     "dinov3",
+     "endpoints_compatible"
+    ],
+    "params_total": 303129600,
+    "used_storage_gb": 1.21,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:38.210818+00:00",
+    "trending_score": 129,
+    "trending_board_rank": 36
+   },
+   "description": "Gated computer vision model by facebook (0.61B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "BAAI/bge-reranker-v2-m3",
@@ -987,7 +1266,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 12589416,
-   "likes": 1287,
+   "likes": 1289,
    "trending_rank": null,
    "created_at": "2024-03-15",
    "params_b": 1.14,
@@ -1066,7 +1345,35 @@
     ]
    },
    "rank": 10,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 12589416,
+    "downloads_all_time": null,
+    "likes": 1289,
+    "created_at": "2024-03-15",
+    "last_modified": "2024-06-24",
+    "pipeline_tag": "text-classification",
+    "library": "sentence-transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "safetensors",
+     "xlm-roberta",
+     "text-classification",
+     "transformers",
+     "text-embeddings-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 567755777,
+    "used_storage_gb": 7.98,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:48.721440+00:00",
+    "trending_score": 8
+   },
+   "description": "More details please refer to our Github: FlagEmbedding. Different from embedding model, reranker uses question and document as input and directly output similarity instead of embedding. You can get a relevance score by inputting query and passage to the reranker.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "pyannote/speaker-diarization-3.1",
@@ -1090,7 +1397,7 @@
    "license": "mit",
    "gated": true,
    "downloads": 5170241,
-   "likes": 6354,
+   "likes": 6363,
    "trending_rank": 131,
    "created_at": "2023-11-16",
    "params_b": 0.3,
@@ -1167,7 +1474,42 @@
     ]
    },
    "rank": 11,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 5170241,
+    "downloads_all_time": null,
+    "likes": 6363,
+    "created_at": "2023-11-16",
+    "last_modified": "2024-05-10",
+    "pipeline_tag": "automatic-speech-recognition",
+    "library": "pyannote-audio",
+    "license": "mit",
+    "gated": true,
+    "tags": [
+     "pyannote-audio",
+     "pyannote",
+     "pyannote-audio-pipeline",
+     "audio",
+     "voice",
+     "speech",
+     "speaker",
+     "speaker-diarization",
+     "speaker-change-detection",
+     "voice-activity-detection",
+     "overlapped-speech-detection",
+     "automatic-speech-recognition",
+     "endpoints_compatible"
+    ],
+    "params_total": null,
+    "used_storage_gb": null,
+    "files": 24,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:49.223921+00:00",
+    "trending_score": 38,
+    "trending_board_rank": 131
+   },
+   "description": "Gated audio & speech model by pyannote (0.3B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "BAAI/bge-m3",
@@ -1188,7 +1530,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 24878639,
-   "likes": 3736,
+   "likes": 3737,
    "trending_rank": 302,
    "created_at": "2024-01-27",
    "params_b": 0.57,
@@ -1267,7 +1609,39 @@
     ]
    },
    "rank": 12,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 24878639,
+    "downloads_all_time": null,
+    "likes": 3737,
+    "created_at": "2024-01-27",
+    "last_modified": "2024-07-03",
+    "pipeline_tag": "sentence-similarity",
+    "library": "sentence-transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "onnx",
+     "xlm-roberta",
+     "feature-extraction",
+     "sentence-similarity",
+     "eval-results",
+     "text-embeddings-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": null,
+    "used_storage_gb": 13.7,
+    "files": 30,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:04:59.767051+00:00",
+    "trending_score": 17,
+    "trending_board_rank": 302
+   },
+   "description": "For more details please refer to our github repo: https://github.com/FlagOpen/FlagEmbedding",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1289,7 +1663,7 @@
    "license": "openrail++",
    "gated": false,
    "downloads": 5067167,
-   "likes": 8524,
+   "likes": 8526,
    "trending_rank": 267,
    "created_at": "2023-07-25",
    "params_b": 3.5,
@@ -1369,7 +1743,37 @@
     ]
    },
    "rank": 13,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 5067167,
+    "downloads_all_time": null,
+    "likes": 8526,
+    "created_at": "2023-07-25",
+    "last_modified": "2023-10-30",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "openrail++",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "onnx",
+     "safetensors",
+     "text-to-image",
+     "stable-diffusion",
+     "endpoints_compatible",
+     "diffusers:StableDiffusionXLPipeline",
+     "deploy:sagemaker"
+    ],
+    "params_total": 2567463684,
+    "used_storage_gb": 77.6,
+    "files": 57,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:00.279925+00:00",
+    "trending_score": 19,
+    "trending_board_rank": 267
+   },
+   "description": "SDXL consists of an ensemble of experts pipeline for latent diffusion: In a first step, the base model is used to generate (noisy) latents, which are then further processed with a refinement model (available here\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "zai-org/GLM-OCR",
@@ -1390,7 +1794,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 1441934,
-   "likes": 2261,
+   "likes": 2263,
    "trending_rank": null,
    "created_at": "2026-01-30",
    "params_b": 1.33,
@@ -1467,7 +1871,37 @@
     ]
    },
    "rank": 14,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 1441934,
+    "downloads_all_time": null,
+    "likes": 2263,
+    "created_at": "2026-01-30",
+    "last_modified": "2026-09-11",
+    "pipeline_tag": "image-to-text",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "glm_ocr",
+     "image-text-to-text",
+     "conversational",
+     "image-to-text",
+     "eval-results",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 1325258240,
+    "used_storage_gb": 2.65,
+    "files": 12,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:00.700744+00:00",
+    "trending_score": 7
+   },
+   "description": "GLM-OCR is a multimodal OCR model for complex document understanding, built on the GLM-V encoder\u2013decoder architecture. It introduces Multi-Token Prediction (MTP) loss and stable full-task reinforcement learning to improve training efficiency, recognition accuracy, and\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "ideogram-ai/Ideogram-4.6-dev-Comfy",
@@ -1489,7 +1923,7 @@
    "license": "other",
    "gated": true,
    "downloads": 647205,
-   "likes": 2015,
+   "likes": 2073,
    "trending_rank": 30,
    "created_at": "2026-12-07",
    "params_b": 14.19,
@@ -1564,7 +1998,35 @@
     "papers": []
    },
    "rank": 15,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 647205,
+    "downloads_all_time": null,
+    "likes": 2073,
+    "created_at": "2026-12-07",
+    "last_modified": "2026-12-09",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "ideogram",
+     "image-to-image",
+     "image-editing",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 56.21,
+    "files": 9,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:05:01.163187+00:00",
+    "trending_score": 165,
+    "trending_board_rank": 30
+   },
+   "description": "Gated image generation model by ideogram-ai (14.19B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -1585,7 +2047,7 @@
    "license": "llama3",
    "gated": true,
    "downloads": 416951,
-   "likes": 8400,
+   "likes": 8458,
    "trending_rank": 31,
    "created_at": "2024-04-17",
    "params_b": 8.0,
@@ -1661,7 +2123,42 @@
     "papers": []
    },
    "rank": 16,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 416951,
+    "downloads_all_time": null,
+    "likes": 8458,
+    "created_at": "2024-04-17",
+    "last_modified": "2025-06-18",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "llama3",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "llama",
+     "text-generation",
+     "facebook",
+     "meta",
+     "pytorch",
+     "llama-3",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 8030261248,
+    "used_storage_gb": 62.14,
+    "files": 17,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:11.761905+00:00",
+    "trending_score": 157,
+    "trending_board_rank": 31
+   },
+   "description": "Gated llm model by meta-llama (8B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "meta-llama/Llama-3.1-8B-Instruct",
@@ -1682,7 +2179,7 @@
    "license": "llama3.1",
    "gated": true,
    "downloads": 3265744,
-   "likes": 8580,
+   "likes": 8584,
    "trending_rank": 124,
    "created_at": "2024-07-18",
    "params_b": 8.0,
@@ -1760,7 +2257,42 @@
     ]
    },
    "rank": 17,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 3265744,
+    "downloads_all_time": null,
+    "likes": 8584,
+    "created_at": "2024-07-18",
+    "last_modified": "2024-09-25",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "llama3.1",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "llama",
+     "text-generation",
+     "facebook",
+     "meta",
+     "pytorch",
+     "llama-3",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 8030261248,
+    "used_storage_gb": 32.12,
+    "files": 17,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:22.109611+00:00",
+    "trending_score": 40,
+    "trending_board_rank": 124
+   },
+   "description": "Gated llm model by meta-llama (8B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "openai/whisper-large-v3",
@@ -1864,7 +2396,40 @@
     ]
    },
    "rank": 18,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 2925286,
+    "downloads_all_time": null,
+    "likes": 6614,
+    "created_at": "2023-11-07",
+    "last_modified": "2024-08-12",
+    "pipeline_tag": "automatic-speech-recognition",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "jax",
+     "safetensors",
+     "whisper",
+     "automatic-speech-recognition",
+     "audio",
+     "hf-asr-leaderboard",
+     "eval-results",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 1543490560,
+    "used_storage_gb": 31.66,
+    "files": 21,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:32.523573+00:00",
+    "trending_score": 14,
+    "trending_board_rank": 371
+   },
+   "description": "Whisper is a state-of-the-art model for automatic speech recognition (ASR) and speech translation, proposed in the paper Robust Speech Recognition via Large-Scale Weak Supervision by Alec Radford et al. from OpenAI.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "microsoft/TRELLIS.2-4B",
@@ -1886,7 +2451,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 2805730,
-   "likes": 1750,
+   "likes": 1755,
    "trending_rank": 175,
    "created_at": "2025-12-01",
    "params_b": 4.0,
@@ -1964,7 +2529,31 @@
     ]
    },
    "rank": 19,
-   "category_rank": 1
+   "category_rank": 1,
+   "stats": {
+    "downloads_30d": 2805730,
+    "downloads_all_time": null,
+    "likes": 1755,
+    "created_at": "2025-12-01",
+    "last_modified": "2025-12-27",
+    "pipeline_tag": "image-to-3d",
+    "library": "trellis2",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "trellis2",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 16.25,
+    "files": 22,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:32.983169+00:00",
+    "trending_score": 28,
+    "trending_board_rank": 175
+   },
+   "description": "TRELLIS.2 is a state-of-the-art large 3D generative model designed for high-fidelity image-to-3D generation. It leverages a novel \"field-free\" sparse voxel structure termed O-Voxel and a large-scale flow-matching transformer (4 Billion parameters).",
+   "description_source": "huggingface model card"
   },
   {
    "id": "apple/FLiTo",
@@ -1986,7 +2575,7 @@
    "license": "apple-amlr",
    "gated": false,
    "downloads": 108317,
-   "likes": 1196,
+   "likes": 1230,
    "trending_rank": 27,
    "created_at": "2026-12-14",
    "params_b": 4.31,
@@ -2064,7 +2653,34 @@
     ]
    },
    "rank": 20,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 108317,
+    "downloads_all_time": null,
+    "likes": 1230,
+    "created_at": "2026-12-14",
+    "last_modified": "2026-12-21",
+    "pipeline_tag": "image-to-3d",
+    "library": "ml-flito",
+    "license": "apple-amlr",
+    "gated": false,
+    "tags": [
+     "ml-flito",
+     "3d",
+     "gaussian-splatting",
+     "image-to-3d",
+     "mlx"
+    ],
+    "params_total": null,
+    "used_storage_gb": 39.62,
+    "files": 12,
+    "spaces": 10,
+    "fetched_at": "2026-12-30T03:05:33.377734+00:00",
+    "trending_score": 177,
+    "trending_board_rank": 27
+   },
+   "description": "FLiTo is a fast one-step image-to-3D model: it takes 0.2 s on B200 and 3.2 s on a MacBook with M5 Max. We design novel losses that retain the high quality of LiTo (Surface Light Field Tokenization, ICLR 2026) during distillation.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -2166,7 +2782,40 @@
     ]
    },
    "rank": 21,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 22415953,
+    "downloads_all_time": null,
+    "likes": 1424,
+    "created_at": "2022-03-02",
+    "last_modified": "2026-01-28",
+    "pipeline_tag": "sentence-similarity",
+    "library": "sentence-transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "openvino",
+     "bert",
+     "feature-extraction",
+     "sentence-similarity",
+     "transformers",
+     "text-embeddings-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 117654272,
+    "used_storage_gb": 6.65,
+    "files": 28,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:33.750318+00:00",
+    "trending_score": 3
+   },
+   "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 384 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "thinkingmachines/Inkling-2-Mini",
@@ -2189,7 +2838,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 466394,
-   "likes": 5056,
+   "likes": 5075,
    "trending_rank": 49,
    "created_at": "2026-11-17",
    "params_b": 9.76,
@@ -2263,7 +2912,39 @@
     "papers": []
    },
    "rank": 22,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 466394,
+    "downloads_all_time": null,
+    "likes": 5075,
+    "created_at": "2026-11-17",
+    "last_modified": "2026-12-11",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "inkling2_loop",
+     "image-text-to-text",
+     "conversational",
+     "moe",
+     "eval-results",
+     "endpoints_compatible",
+     "8-bit",
+     "modelopt"
+    ],
+    "params_total": 26388646440,
+    "used_storage_gb": 20.19,
+    "files": 15,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:34.154970+00:00",
+    "trending_score": 99,
+    "trending_board_rank": 49
+   },
+   "description": "Inkling 2 Mini is a general-purpose multimodal model that accepts text and image inputs and generates text outputs. It is intended for use in English and other languages, and across multiple coding languages.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen-Image-2.1",
@@ -2286,7 +2967,7 @@
    "license": "other",
    "gated": false,
    "downloads": 383750,
-   "likes": 3944,
+   "likes": 3950,
    "trending_rank": 99,
    "created_at": "2026-09-14",
    "params_b": 20.0,
@@ -2360,7 +3041,38 @@
     "papers": []
    },
    "rank": 23,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 383750,
+    "downloads_all_time": null,
+    "likes": 3950,
+    "created_at": "2026-09-14",
+    "last_modified": "2026-09-30",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "qwen",
+     "image-generation",
+     "image-editing",
+     "rgba",
+     "text-to-image",
+     "eval-results",
+     "diffusers:QwenImage21Pipeline"
+    ],
+    "params_total": 7115124736,
+    "used_storage_gb": 47.37,
+    "files": 28,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:34.635135+00:00",
+    "trending_score": 49,
+    "trending_board_rank": 99
+   },
+   "description": "We are excited to open-source Qwen-Image-2.1, a unified text-to-image generation and image editing model in the Qwen family. With just 7B parameters in its visual generation component (32 Single-Stream DiT layers), Qwen-Image-2.1 balances generation quality, inference\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "google/vit-base-patch16-224",
@@ -2463,7 +3175,36 @@
     ]
    },
    "rank": 24,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 2635859,
+    "downloads_all_time": null,
+    "likes": 1054,
+    "created_at": "2022-03-02",
+    "last_modified": "2023-09-05",
+    "pipeline_tag": "image-classification",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "jax",
+     "safetensors",
+     "vit",
+     "image-classification",
+     "vision",
+     "endpoints_compatible"
+    ],
+    "params_total": 86567656,
+    "used_storage_gb": 2.43,
+    "files": 8,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:35.088622+00:00",
+    "trending_score": 2
+   },
+   "description": "Vision Transformer (ViT) model pre-trained on ImageNet-21k (14 million images, 21,843 classes) at resolution 224x224, and fine-tuned on ImageNet 2012 (1 million images, 1,000 classes) at resolution 224x224.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Tongyi-MAI/Z-Image-Turbo",
@@ -2483,7 +3224,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 899630,
-   "likes": 5464,
+   "likes": 5462,
    "trending_rank": 239,
    "created_at": "2025-11-25",
    "params_b": 6.42,
@@ -2562,7 +3303,34 @@
     ]
    },
    "rank": 25,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 899630,
+    "downloads_all_time": null,
+    "likes": 5462,
+    "created_at": "2025-11-25",
+    "last_modified": "2026-01-30",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "text-to-image",
+     "diffusers:ZImagePipeline",
+     "deploy:azure"
+    ],
+    "params_total": 6154908736,
+    "used_storage_gb": 53.98,
+    "files": 32,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:35.491529+00:00",
+    "trending_score": 21,
+    "trending_board_rank": 239
+   },
+   "description": "- ImageAn Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer",
+   "description_source": "huggingface model card"
   },
   {
    "id": "coqui/XTTS-v2",
@@ -2585,7 +3353,7 @@
    "license": "other",
    "gated": false,
    "downloads": 4670982,
-   "likes": 3942,
+   "likes": 3943,
    "trending_rank": null,
    "created_at": "2023-10-31",
    "params_b": 0.47,
@@ -2662,7 +3430,30 @@
     "papers": []
    },
    "rank": 26,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 4670982,
+    "downloads_all_time": null,
+    "likes": 3943,
+    "created_at": "2023-10-31",
+    "last_modified": "2023-12-11",
+    "pipeline_tag": "text-to-speech",
+    "library": "coqui",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "coqui",
+     "text-to-speech"
+    ],
+    "params_total": null,
+    "used_storage_gb": 24.36,
+    "files": 18,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:35.896208+00:00",
+    "trending_score": 7
+   },
+   "description": "\u24cdTTS is a Voice generation model that lets you clone voices into different languages by using just a quick 6-second audio clip. There is no need for an excessive amount of training data that spans countless hours.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "google/embeddinggemma-2",
@@ -2685,7 +3476,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 221815,
-   "likes": 3428,
+   "likes": 3435,
    "trending_rank": 141,
    "created_at": "2026-09-14",
    "params_b": 0.74,
@@ -2763,7 +3554,43 @@
     ]
    },
    "rank": 27,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 221815,
+    "downloads_all_time": null,
+    "likes": 3435,
+    "created_at": "2026-09-14",
+    "last_modified": "2026-10-28",
+    "pipeline_tag": "feature-extraction",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "embedding_gemma2",
+     "feature-extraction",
+     "embedding",
+     "sentence-transformers",
+     "multimodal-embedding",
+     "multimodal",
+     "vision",
+     "audio",
+     "video",
+     "image-feature-extraction",
+     "audio-feature-extraction",
+     "video-feature-extraction"
+    ],
+    "params_total": 744371512,
+    "used_storage_gb": 3.02,
+    "files": 15,
+    "spaces": 69,
+    "fetched_at": "2026-12-30T03:05:36.343854+00:00",
+    "trending_score": 35,
+    "trending_board_rank": 141
+   },
+   "description": "EmbeddingGemma 2 is an open multimodal embedding model built by Google DeepMind which maps text (incl. code), images, video, and audio inputs\u2014and combinations thereof\u2014into a single, unified 768-dimensional vector space.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Lightricks/LTX-2.3",
@@ -2785,7 +3612,7 @@
    "license": "other",
    "gated": false,
    "downloads": 1846764,
-   "likes": 2077,
+   "likes": 2076,
    "trending_rank": null,
    "created_at": "2026-03-04",
    "params_b": 19.0,
@@ -2861,7 +3688,42 @@
     ]
    },
    "rank": 28,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 1846764,
+    "downloads_all_time": null,
+    "likes": 2076,
+    "created_at": "2026-03-04",
+    "last_modified": "2026-10-22",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "image-to-video",
+     "text-to-video",
+     "video-to-video",
+     "image-text-to-video",
+     "audio-to-video",
+     "text-to-audio",
+     "video-to-audio",
+     "audio-to-audio",
+     "text-to-audio-video",
+     "image-to-audio-video",
+     "image-text-to-audio-video",
+     "ltx-2",
+     "ltx-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 157.63,
+    "files": 11,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:36.760087+00:00",
+    "trending_score": 6
+   },
+   "description": "This model card focuses on the LTX-2.3 model, which is a significant update to the LTX-2 model with improved audio and visual quality as well as enhanced prompt adherence. LTX-2 was presented in the paper LTX-2: Efficient Joint Audio-Visual Foundation Model.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Lightricks/LTX-Video",
@@ -2883,7 +3745,7 @@
    "license": "other",
    "gated": false,
    "downloads": 4686055,
-   "likes": 2489,
+   "likes": 2492,
    "trending_rank": 373,
    "created_at": "2024-10-31",
    "params_b": 2.0,
@@ -2959,7 +3821,34 @@
     "papers": []
    },
    "rank": 29,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 4686055,
+    "downloads_all_time": null,
+    "likes": 2492,
+    "created_at": "2024-10-31",
+    "last_modified": "2025-07-16",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "ltx-video",
+     "image-to-video",
+     "diffusers:LTXPipeline"
+    ],
+    "params_total": 1923385472,
+    "used_storage_gb": 280.85,
+    "files": 63,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:37.198999+00:00",
+    "trending_score": 14,
+    "trending_board_rank": 373
+   },
+   "description": "This model card focuses on the model associated with the LTX-Video model, codebase available here.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "sentence-transformers/all-mpnet-base-v2",
@@ -2981,7 +3870,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 13923913,
-   "likes": 1354,
+   "likes": 1355,
    "trending_rank": null,
    "created_at": "2022-03-02",
    "params_b": 0.72,
@@ -3063,7 +3952,41 @@
     ]
    },
    "rank": 30,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 13923913,
+    "downloads_all_time": null,
+    "likes": 1355,
+    "created_at": "2022-03-02",
+    "last_modified": "2025-08-19",
+    "pipeline_tag": "sentence-similarity",
+    "library": "sentence-transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "openvino",
+     "mpnet",
+     "fill-mask",
+     "feature-extraction",
+     "sentence-similarity",
+     "transformers",
+     "text-embeddings-inference",
+     "eval-results",
+     "endpoints_compatible"
+    ],
+    "params_total": 109486978,
+    "used_storage_gb": 4.11,
+    "files": 28,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:37.677434+00:00",
+    "trending_score": 3
+   },
+   "description": "This is a sentence-transformers model: It maps sentences & paragraphs to a 768 dimensional dense vector space and can be used for tasks like clustering or semantic search.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "CohereLabs/cohere-transcribe-2.0",
@@ -3086,7 +4009,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 76716,
-   "likes": 1531,
+   "likes": 1559,
    "trending_rank": 76,
    "created_at": "2026-12-04",
    "params_b": 2.15,
@@ -3162,7 +4085,40 @@
     "papers": []
    },
    "rank": 31,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 76716,
+    "downloads_all_time": null,
+    "likes": 1559,
+    "created_at": "2026-12-04",
+    "last_modified": "2026-12-14",
+    "pipeline_tag": "automatic-speech-recognition",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "cohere_asr_v2",
+     "automatic-speech-recognition",
+     "audio",
+     "hf-asr-leaderboard",
+     "speech-recognition",
+     "transcription",
+     "word-timestamps",
+     "forced-alignment",
+     "endpoints_compatible"
+    ],
+    "params_total": 2147302279,
+    "used_storage_gb": 4.31,
+    "files": 47,
+    "spaces": 21,
+    "fetched_at": "2026-12-30T03:05:38.170143+00:00",
+    "trending_score": 67,
+    "trending_board_rank": 76
+   },
+   "description": "Cohere Transcribe 2 is an open-weight 2B-parameter speech recognition (ASR) model for 14 languages, and the successor to cohere-transcribe-03-2026. It adds word-level timestamps, detects the spoken language, and can produce either verbatim (as spoken) or clean transcripts.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "openai/gpt-oss-20b",
@@ -3259,7 +4215,41 @@
     ]
    },
    "rank": 32,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 4702337,
+    "downloads_all_time": null,
+    "likes": 5397,
+    "created_at": "2025-08-04",
+    "last_modified": "2025-08-26",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "gpt_oss",
+     "text-generation",
+     "vllm",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible",
+     "8-bit",
+     "mxfp4",
+     "deploy:sagemaker",
+     "deploy:azure"
+    ],
+    "params_total": 20914757184,
+    "used_storage_gb": 41.38,
+    "files": 18,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:38.679917+00:00",
+    "trending_score": 20,
+    "trending_board_rank": 253
+   },
+   "description": "Welcome to the gpt-oss series, OpenAI\u2019s open-weight models designed for powerful reasoning, agentic tasks, and versatile developer use cases.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "ACE-Music/ACE-Music-V1-Flash",
@@ -3282,7 +4272,7 @@
    "license": "other",
    "gated": false,
    "downloads": 20557,
-   "likes": 1583,
+   "likes": 1610,
    "trending_rank": 86,
    "created_at": "2026-12-11",
    "params_b": 6.53,
@@ -3359,7 +4349,37 @@
     "papers": []
    },
    "rank": 33,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 20557,
+    "downloads_all_time": null,
+    "likes": 1610,
+    "created_at": "2026-12-11",
+    "last_modified": "2026-12-12",
+    "pipeline_tag": "text-to-audio",
+    "library": "ace-music",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "ace-music",
+     "safetensors",
+     "music",
+     "music-generation",
+     "song-generation",
+     "text-to-music",
+     "looped-transformer",
+     "text-to-audio"
+    ],
+    "params_total": null,
+    "used_storage_gb": 26.47,
+    "files": 85,
+    "spaces": 21,
+    "fetched_at": "2026-12-30T03:05:39.122024+00:00",
+    "trending_score": 61,
+    "trending_board_rank": 86
+   },
+   "description": "Loop Is All You Need for SOTA Music Generation ACE Music v1 Flash is the edition of ACE Music v1 trained specifically for local inference; ACE Music v1 is ranked first on AA.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "LoyalAI/loyal-6gb",
@@ -3380,7 +4400,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 589574,
-   "likes": 1210,
+   "likes": 1254,
    "trending_rank": 22,
    "created_at": "2026-12-16",
    "params_b": 3.08,
@@ -3453,7 +4473,37 @@
     "papers": []
    },
    "rank": 34,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 589574,
+    "downloads_all_time": null,
+    "likes": 1254,
+    "created_at": "2026-12-16",
+    "last_modified": "2026-12-18",
+    "pipeline_tag": "text-generation",
+    "library": "gguf",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "gguf",
+     "loyal",
+     "ternary",
+     "conversational",
+     "tool-use",
+     "reasoning",
+     "text-generation",
+     "endpoints_compatible"
+    ],
+    "params_total": null,
+    "used_storage_gb": 6.16,
+    "files": 7,
+    "spaces": 5,
+    "fetched_at": "2026-12-30T03:05:39.646004+00:00",
+    "trending_score": 209,
+    "trending_board_rank": 22
+   },
+   "description": "26.90B parameters \u00b7 262K context \u00b7 Ternary weights \u00b7 Thinking and tool calls \u00b7 First checkpoint",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/stable-fast-3d",
@@ -3475,7 +4525,7 @@
    "license": "other",
    "gated": true,
    "downloads": 1868013,
-   "likes": 1987,
+   "likes": 1981,
    "trending_rank": 154,
    "created_at": "2024-07-17",
    "params_b": 1.0,
@@ -3551,7 +4601,31 @@
     ]
    },
    "rank": 35,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 1868013,
+    "downloads_all_time": null,
+    "likes": 1981,
+    "created_at": "2024-07-17",
+    "last_modified": "2025-04-08",
+    "pipeline_tag": "image-to-3d",
+    "library": null,
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "safetensors",
+     "image-to-3d"
+    ],
+    "params_total": 1006027436,
+    "used_storage_gb": 4.03,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:40.103102+00:00",
+    "trending_score": 32,
+    "trending_board_rank": 154
+   },
+   "description": "Gated 3d / asset model by stabilityai (1B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "fishaudio/drama-3",
@@ -3574,7 +4648,7 @@
    "license": "other",
    "gated": false,
    "downloads": 190950,
-   "likes": 1500,
+   "likes": 1502,
    "trending_rank": 125,
    "created_at": "2026-10-01",
    "params_b": 1.87,
@@ -3655,7 +4729,37 @@
     ]
    },
    "rank": 36,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 190950,
+    "downloads_all_time": null,
+    "likes": 1502,
+    "created_at": "2026-10-01",
+    "last_modified": "2026-12-22",
+    "pipeline_tag": "text-to-speech",
+    "library": null,
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "fish_omni",
+     "fish-audio",
+     "text-to-speech",
+     "multi-speaker",
+     "audio-editing",
+     "emotional-speech-generation",
+     "bsgemm-moe"
+    ],
+    "params_total": 35899643008,
+    "used_storage_gb": 81.1,
+    "files": 25,
+    "spaces": 47,
+    "fetched_at": "2026-12-30T03:05:50.838009+00:00",
+    "trending_score": 40,
+    "trending_board_rank": 125
+   },
+   "description": "Fish Audio Drama 3 is Fish Audio's new-generation text-to-speech model, built for multi-character scenes and long-form content. It supports multi-speaker generation, voice cloning and",
+   "description_source": "huggingface model card"
   },
   {
    "id": "ResembleAI/chatterbox",
@@ -3678,7 +4782,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 4690792,
-   "likes": 2010,
+   "likes": 2012,
    "trending_rank": 326,
    "created_at": "2025-04-24",
    "params_b": 1.07,
@@ -3757,7 +4861,35 @@
     "papers": []
    },
    "rank": 37,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 4690792,
+    "downloads_all_time": null,
+    "likes": 2012,
+    "created_at": "2025-04-24",
+    "last_modified": "2026-06-10",
+    "pipeline_tag": "text-to-speech",
+    "library": "chatterbox",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "chatterbox",
+     "text-to-speech",
+     "speech",
+     "speech-generation",
+     "voice-cloning",
+     "multilingual-tts"
+    ],
+    "params_total": null,
+    "used_storage_gb": 23.65,
+    "files": 18,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:51.292085+00:00",
+    "trending_score": 16,
+    "trending_board_rank": 326
+   },
+   "description": "Chatterbox Multilingual V3 is the latest general-purpose multilingual TTS model in the Chatterbox family. It keeps the same 0.5B model size while improving speaker similarity, reducing hallucinations, and producing more natural, conversational speech across languages.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Wan-2.2",
@@ -3779,7 +4911,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 24400962,
-   "likes": 1159,
+   "likes": 1161,
    "trending_rank": 226,
    "created_at": "2025-07-27",
    "params_b": 17.34,
@@ -3853,7 +4985,32 @@
     "papers": []
    },
    "rank": 38,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 24400962,
+    "downloads_all_time": null,
+    "likes": 1161,
+    "created_at": "2025-07-27",
+    "last_modified": "2026-11-18",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusion-single-file",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "image-to-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 737.29,
+    "files": 46,
+    "spaces": 25,
+    "fetched_at": "2026-12-30T03:05:51.755251+00:00",
+    "trending_score": 22,
+    "trending_board_rank": 226
+   },
+   "description": "Repackaged model files for ComfyUI. Repack of nvidia/ChronoEdit-14B-Diffusers, Wan-AI/Wan2.2-Animate-14B.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Comfy-Tatami",
@@ -3876,7 +5033,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 1046097,
-   "likes": 502,
+   "likes": 503,
    "trending_rank": 134,
    "created_at": "2026-12-07",
    "params_b": 11.87,
@@ -3951,7 +5108,32 @@
     "papers": []
    },
    "rank": 39,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 1046097,
+    "downloads_all_time": null,
+    "likes": 503,
+    "created_at": "2026-12-07",
+    "last_modified": "2026-12-28",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusion-single-file",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "image-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 29.87,
+    "files": 52,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:05:52.155888+00:00",
+    "trending_score": 37,
+    "trending_board_rank": 134
+   },
+   "description": "Comfy Tatami turns a texture image into PBR material maps: basecolor, normal, height, roughness, and ambient occlusion. It is a set of five LoRAs, one per map. Each LoRA was fine-tuned based on Marigold v2 LoRAs for Qwen-Image-Edit-2509.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "intfloat/multilingual-e5-large",
@@ -4054,7 +5236,42 @@
     ]
    },
    "rank": 40,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 7195201,
+    "downloads_all_time": null,
+    "likes": 1281,
+    "created_at": "2023-06-30",
+    "last_modified": "2026-04-02",
+    "pipeline_tag": "feature-extraction",
+    "library": "sentence-transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "openvino",
+     "xlm-roberta",
+     "mteb",
+     "Sentence Transformers",
+     "sentence-similarity",
+     "feature-extraction",
+     "model-index",
+     "eval-results",
+     "text-embeddings-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 559890946,
+    "used_storage_gb": 10.11,
+    "files": 44,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:52.816826+00:00",
+    "trending_score": 2
+   },
+   "description": "Multilingual E5 Text Embeddings: A Technical Report. Liang Wang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, Furu Wei, arXiv 2024",
+   "description_source": "huggingface model card"
   },
   {
    "id": "tencent/Hy4.1-flash",
@@ -4076,7 +5293,7 @@
    "license": "other",
    "gated": false,
    "downloads": 9351,
-   "likes": 554,
+   "likes": 690,
    "trending_rank": 10,
    "created_at": "2026-12-22",
    "params_b": 15.84,
@@ -4151,7 +5368,41 @@
     "papers": []
    },
    "rank": 41,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 9351,
+    "downloads_all_time": null,
+    "likes": 690,
+    "created_at": "2026-12-22",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "hy_v4_flash",
+     "text-generation",
+     "hunyuan",
+     "hy4.1-flash",
+     "moe",
+     "multimodal",
+     "instruct",
+     "image-text-to-text",
+     "conversational",
+     "endpoints_compatible"
+    ],
+    "params_total": 220257630765,
+    "used_storage_gb": 440.54,
+    "files": 151,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:05:53.637323+00:00",
+    "trending_score": 407,
+    "trending_board_rank": 10
+   },
+   "description": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Eas00000n/RepressedMouse",
@@ -4173,7 +5424,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 260562,
-   "likes": 315,
+   "likes": 338,
    "trending_rank": 34,
    "created_at": "2026-12-23",
    "params_b": 11.96,
@@ -4248,7 +5499,42 @@
     "papers": []
    },
    "rank": 42,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 260562,
+    "downloads_all_time": null,
+    "likes": 338,
+    "created_at": "2026-12-23",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "image-text-to-text",
+    "library": null,
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "gguf",
+     "gemma4_unified",
+     "gemma4",
+     "multimodal",
+     "vlm",
+     "llama.cpp",
+     "persona",
+     "chinese",
+     "anime",
+     "image-text-to-text",
+     "conversational",
+     "endpoints_compatible"
+    ],
+    "params_total": 11959730224,
+    "used_storage_gb": 41.29,
+    "files": 12,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:05:54.094592+00:00",
+    "trending_score": 136,
+    "trending_board_rank": 34
+   },
+   "description": "\u6700\u521d\u6211\u5728 X \u4e0a\u53d1\u5e16\u8bf4\u8981\u8bad\u7ec3\u201c\u4e16\u754c\u4e0a\u6700\u6027\u538b\u6291\u7684 AI \u6a21\u578b\u201d\u2014\u2014\u8bed\u6599\u7075\u611f\u6765\u81ea\u6211\u81ea\u5df1\u5728 X \u4e0a\u7684\u62bd\u8c61\u7206\u5e16\uff08GPT \u5a18\u9760\u98de\u811a\u9999\u3001Claude \u5c0f\u59d0\u62b9\u7cbe\u6cb9\u4f46\u6015\u9192\u6765\u5c01\u6211\u53f7\u3001\u54c8\u57fa\u7c73\u732b\u5a18\u8214\u811a\u7b49\uff09\u4ee5\u53ca\u4e2d\u6587\u4e92\u8054\u7f51\u5bf9 AI \u5a18\u548c\u4e8c\u6b21\u5143\u89d2\u8272\u7684\u7ecf\u5178\u53d1\u75c5\u6587\u6848\u3002",
+   "description_source": "huggingface model card"
   },
   {
    "id": "briaai/RMBG-1.4",
@@ -4273,7 +5559,7 @@
    "license": "other",
    "gated": false,
    "downloads": 187183,
-   "likes": 2070,
+   "likes": 2071,
    "trending_rank": null,
    "created_at": "2023-12-12",
    "params_b": 0.09,
@@ -4352,7 +5638,42 @@
     "papers": []
    },
    "rank": 43,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 187183,
+    "downloads_all_time": null,
+    "likes": 2071,
+    "created_at": "2023-12-12",
+    "last_modified": "2026-11-16",
+    "pipeline_tag": "image-segmentation",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "SegformerForSemanticSegmentation",
+     "image-segmentation",
+     "remove background",
+     "background",
+     "background-removal",
+     "Pytorch",
+     "vision",
+     "legal liability",
+     "transformers.js",
+     "custom_code"
+    ],
+    "params_total": 44075590,
+    "used_storage_gb": 1.34,
+    "files": 20,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:54.506364+00:00",
+    "trending_score": 2
+   },
+   "description": "RMBG 3.0 is here \u00b7 #1 in background removal, built on FIBO 2.0 \u00b7 See RMBG 3.0 \u2192",
+   "description_source": "huggingface model card"
   },
   {
    "id": "black-forest-labs/FLUX.2-dev",
@@ -4450,7 +5771,37 @@
     "papers": []
    },
    "rank": 44,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 315366,
+    "downloads_all_time": null,
+    "likes": 2725,
+    "created_at": "2025-11-22",
+    "last_modified": "2026-11-19",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-generation",
+     "image-editing",
+     "flux",
+     "diffusion-single-file",
+     "image-to-image",
+     "diffusers:Flux2Pipeline"
+    ],
+    "params_total": 32223281152,
+    "used_storage_gb": 177.64,
+    "files": 39,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:05:54.967871+00:00",
+    "trending_score": 16,
+    "trending_board_rank": 327
+   },
+   "description": "Gated image generation model by black-forest-labs (12B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "speridlabs/idol",
@@ -4549,7 +5900,33 @@
     "papers": []
    },
    "rank": 45,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 11020,
+    "downloads_all_time": null,
+    "likes": 1949,
+    "created_at": "2026-10-28",
+    "last_modified": "2026-10-29",
+    "pipeline_tag": "image-to-3d",
+    "library": "idol",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "idol",
+     "gaussian-splatting",
+     "3d",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 3.57,
+    "files": 16,
+    "spaces": 20,
+    "fetched_at": "2026-12-30T03:06:05.435079+00:00",
+    "trending_score": 16,
+    "trending_board_rank": 330
+   },
+   "description": "A single image to a 3D Gaussian splat.One picture of an object in, up to a million 3D Gaussians out, including the sides the picture never showed.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/dinov2-base",
@@ -4651,7 +6028,35 @@
     ]
    },
    "rank": 46,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 4433569,
+    "downloads_all_time": null,
+    "likes": 237,
+    "created_at": "2023-07-17",
+    "last_modified": "2024-01-17",
+    "pipeline_tag": "image-feature-extraction",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "dinov2",
+     "image-feature-extraction",
+     "dino",
+     "vision"
+    ],
+    "params_total": 86580480,
+    "used_storage_gb": 1.73,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:05.871499+00:00",
+    "trending_score": 4
+   },
+   "description": "Vision Transformer (ViT) model trained using the DINOv2 method. It was introduced in the paper DINOv2: Learning Robust Visual Features without Supervision by Oquab et al. and first released in this repository.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "black-forest-labs/FLUX.1-dev",
@@ -4673,7 +6078,7 @@
    "license": "other",
    "gated": true,
    "downloads": 234849,
-   "likes": 16454,
+   "likes": 16465,
    "trending_rank": 136,
    "created_at": "2024-07-31",
    "params_b": 12.0,
@@ -4748,7 +6153,36 @@
     "papers": []
    },
    "rank": 47,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 234849,
+    "downloads_all_time": null,
+    "likes": 16465,
+    "created_at": "2024-07-31",
+    "last_modified": "2026-11-19",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "text-to-image",
+     "image-generation",
+     "flux",
+     "endpoints_compatible",
+     "diffusers:FluxPipeline"
+    ],
+    "params_total": 11901408320,
+    "used_storage_gb": 69.49,
+    "files": 29,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:06.765095+00:00",
+    "trending_score": 36,
+    "trending_board_rank": 136
+   },
+   "description": "Gated image generation model by black-forest-labs (12B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "Lightricks/LTX-2",
@@ -4846,7 +6280,42 @@
     ]
    },
    "rank": 48,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 827443,
+    "downloads_all_time": null,
+    "likes": 1783,
+    "created_at": "2026-01-03",
+    "last_modified": "2026-10-22",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-to-video",
+     "text-to-video",
+     "video-to-video",
+     "image-text-to-video",
+     "audio-to-video",
+     "text-to-audio",
+     "video-to-audio",
+     "audio-to-audio",
+     "text-to-audio-video",
+     "image-to-audio-video",
+     "image-text-to-audio-video",
+     "ltx-2"
+    ],
+    "params_total": 18876174592,
+    "used_storage_gb": 455.28,
+    "files": 68,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:17.513667+00:00",
+    "trending_score": 2
+   },
+   "description": "This model card focuses on the LTX-2 model, as presented in the paper LTX-2: Efficient Joint Audio-Visual Foundation Model. The codebase is available here.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "briaai/RMBG-2.0",
@@ -4871,7 +6340,7 @@
    "license": "other",
    "gated": true,
    "downloads": 168883,
-   "likes": 1769,
+   "likes": 1773,
    "trending_rank": 372,
    "created_at": "2024-10-29",
    "params_b": 0.51,
@@ -4950,7 +6419,42 @@
     "papers": []
    },
    "rank": 49,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 168883,
+    "downloads_all_time": null,
+    "likes": 1773,
+    "created_at": "2024-10-29",
+    "last_modified": "2026-11-16",
+    "pipeline_tag": "image-segmentation",
+    "library": "transformers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "image-segmentation",
+     "remove background",
+     "background",
+     "background-removal",
+     "Pytorch",
+     "vision",
+     "legal liability",
+     "transformers.js",
+     "custom_code"
+    ],
+    "params_total": 220700242,
+    "used_storage_gb": 5.9,
+    "files": 19,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:19.050379+00:00",
+    "trending_score": 14,
+    "trending_board_rank": 372
+   },
+   "description": "Gated computer vision model by briaai (0.51B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "DataifyResearch/Minimax-h3_Singularity_V3",
@@ -4972,7 +6476,7 @@
    "license": "other",
    "gated": false,
    "downloads": 925469,
-   "likes": 556,
+   "likes": 576,
    "trending_rank": 61,
    "created_at": "2026-12-19",
    "params_b": 33.14,
@@ -5044,7 +6548,36 @@
     "papers": []
    },
    "rank": 50,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 925469,
+    "downloads_all_time": null,
+    "likes": 576,
+    "created_at": "2026-12-19",
+    "last_modified": "2026-12-20",
+    "pipeline_tag": "image-to-video",
+    "library": "minimax-h3",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "minimax-h3",
+     "singularity",
+     "video-generation",
+     "reference-to-video",
+     "audio-video",
+     "comfyui",
+     "image-to-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 121.39,
+    "files": 58,
+    "spaces": 4,
+    "fetched_at": "2026-12-30T03:06:29.801052+00:00",
+    "trending_score": 79,
+    "trending_board_rank": 61
+   },
+   "description": "A video generation model continuously trained and merged on top of MiniMax-H3, with a focus on dynamic motion, cinematic visual quality, multi-reference generation, and audio-reference compatibility.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "mattmdjaga/segformer_b2_clothes",
@@ -5148,7 +6681,36 @@
     ]
    },
    "rank": 51,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 1690864,
+    "downloads_all_time": null,
+    "likes": 523,
+    "created_at": "2022-11-24",
+    "last_modified": "2025-09-19",
+    "pipeline_tag": "image-segmentation",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "segformer",
+     "vision",
+     "image-segmentation",
+     "endpoints_compatible"
+    ],
+    "params_total": 27362002,
+    "used_storage_gb": 0.65,
+    "files": 17,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:30.265186+00:00",
+    "trending_score": 2
+   },
+   "description": "SegFormer model fine-tuned on ATR dataset for clothes segmentation but can also be used for human segmentation. The dataset on hugging face is called \"mattmdjaga/human_parsing_dataset\".",
+   "description_source": "huggingface model card"
   },
   {
    "id": "nomic-ai/nomic-embed-text-v1.5",
@@ -5252,7 +6814,42 @@
     ]
    },
    "rank": 52,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 8404656,
+    "downloads_all_time": null,
+    "likes": 955,
+    "created_at": "2024-02-10",
+    "last_modified": "2026-04-07",
+    "pipeline_tag": "sentence-similarity",
+    "library": "sentence-transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "onnx",
+     "safetensors",
+     "nomic_bert",
+     "feature-extraction",
+     "sentence-similarity",
+     "mteb",
+     "transformers",
+     "transformers.js",
+     "custom_code",
+     "model-index",
+     "eval-results",
+     "text-embeddings-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 136731648,
+    "used_storage_gb": 4.19,
+    "files": 20,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:30.824192+00:00",
+    "trending_score": 7
+   },
+   "description": "Exciting Update!: nomic-embed-text-v1.5 is now multimodal! nomic-embed-vision-v1.5 is aligned to the embedding space of nomic-embed-text-v1.5, meaning any text embedding is multimodal!",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen-Image",
@@ -5350,7 +6947,32 @@
     ]
    },
    "rank": 53,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 409328,
+    "downloads_all_time": null,
+    "likes": 2712,
+    "created_at": "2025-08-02",
+    "last_modified": "2025-08-18",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "text-to-image",
+     "diffusers:QwenImagePipeline"
+    ],
+    "params_total": 20430401088,
+    "used_storage_gb": 57.95,
+    "files": 31,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:31.343902+00:00",
+    "trending_score": 7
+   },
+   "description": "We are thrilled to release Qwen-Image, an image generation foundation model in the Qwen series that achieves significant advances in complex text rendering and precise image editing.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "TelegramMessenger/TinyASR",
@@ -5373,7 +6995,7 @@
    "license": "gpl-3.0",
    "gated": false,
    "downloads": 0,
-   "likes": 1426,
+   "likes": 2034,
    "trending_rank": 1,
    "created_at": "2026-12-17",
    "params_b": 0.15,
@@ -5452,7 +7074,41 @@
     "papers": []
    },
    "rank": 54,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 0,
+    "downloads_all_time": null,
+    "likes": 2034,
+    "created_at": "2026-12-17",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "automatic-speech-recognition",
+    "library": "tinyasr",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "tinyasr",
+     "safetensors",
+     "asr",
+     "automatic-speech-recognition",
+     "speech-recognition",
+     "multilingual",
+     "quantized",
+     "int4",
+     "on-device",
+     "streaming",
+     "zipformer",
+     "zapformer"
+    ],
+    "params_total": null,
+    "used_storage_gb": 11.42,
+    "files": 387,
+    "spaces": 11,
+    "fetched_at": "2026-12-30T03:06:31.755930+00:00",
+    "trending_score": 1131,
+    "trending_board_rank": 1
+   },
+   "description": "tinyasr is a lightweight speech recognition library and collection of quantized INT4 Zipformer models (with corresponding float32 checkpoints) bringing competitive, multilingual ASR accuracy at a tiny download size (~30\u201338 MiB per model) for 75 languages to every device \u2014\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "meta-llama/Llama-3.2-3B-Instruct",
@@ -5473,7 +7129,7 @@
    "license": "llama3.2",
    "gated": true,
    "downloads": 443395,
-   "likes": 3298,
+   "likes": 3300,
    "trending_rank": 212,
    "created_at": "2024-09-18",
    "params_b": 3.0,
@@ -5551,7 +7207,41 @@
     ]
    },
    "rank": 55,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 443395,
+    "downloads_all_time": null,
+    "likes": 3300,
+    "created_at": "2024-09-18",
+    "last_modified": "2024-10-24",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "llama3.2",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "llama",
+     "text-generation",
+     "facebook",
+     "meta",
+     "pytorch",
+     "llama-3",
+     "conversational",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 3212749824,
+    "used_storage_gb": 12.85,
+    "files": 16,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:32.346028+00:00",
+    "trending_score": 23,
+    "trending_board_rank": 212
+   },
+   "description": "Gated llm model by meta-llama (3B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "llamaindex/OCRia-nano",
@@ -5572,7 +7262,7 @@
    "license": "other",
    "gated": false,
    "downloads": 113452,
-   "likes": 929,
+   "likes": 930,
    "trending_rank": null,
    "created_at": "2026-11-03",
    "params_b": 0.01,
@@ -5651,7 +7341,39 @@
     ]
    },
    "rank": 56,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 113452,
+    "downloads_all_time": null,
+    "likes": 930,
+    "created_at": "2026-11-03",
+    "last_modified": "2026-12-15",
+    "pipeline_tag": "image-to-text",
+    "library": "liteparse",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "liteparse",
+     "onnx",
+     "ocr",
+     "pdf",
+     "markdown",
+     "document-parsing",
+     "tables",
+     "layout",
+     "cpu",
+     "parsebench",
+     "image-to-text"
+    ],
+    "params_total": null,
+    "used_storage_gb": 0.24,
+    "files": 33,
+    "spaces": 9,
+    "fetched_at": "2026-12-30T03:06:42.796519+00:00",
+    "trending_score": 12
+   },
+   "description": "OCRia-nano-1.5 is a 32M-parameter model pipeline for document parsing on CPU from LlamaIndex. It pairs a detector\u2013recognizer OCR stack with LayoutNet, a joint table and layout model, and it runs inside LiteParse, the open-source local document parser.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "tencent/Hunyuan3D-2",
@@ -5673,7 +7395,7 @@
    "license": "other",
    "gated": false,
    "downloads": 685753,
-   "likes": 1912,
+   "likes": 1910,
    "trending_rank": 341,
    "created_at": "2025-01-20",
    "params_b": 3.0,
@@ -5752,7 +7474,34 @@
     ]
    },
    "rank": 57,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 685753,
+    "downloads_all_time": null,
+    "likes": 1910,
+    "created_at": "2025-01-20",
+    "last_modified": "2025-10-17",
+    "pipeline_tag": "image-to-3d",
+    "library": "hunyuan3d-2",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "hunyuan3d-2",
+     "diffusers",
+     "safetensors",
+     "image-to-3d",
+     "text-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 62.15,
+    "files": 82,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:43.298516+00:00",
+    "trending_score": 15,
+    "trending_board_rank": 341
+   },
+   "description": "\u201c Living out everyone\u2019s imagination on creating and manipulating 3D assets.\u201d",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Salesforce/blip-image-captioning-base",
@@ -5851,7 +7600,35 @@
     ]
    },
    "rank": 58,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 1044265,
+    "downloads_all_time": null,
+    "likes": 904,
+    "created_at": "2022-12-12",
+    "last_modified": "2025-02-03",
+    "pipeline_tag": "image-to-text",
+    "library": "transformers",
+    "license": "bsd-3-clause",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "blip",
+     "image-text-to-text",
+     "image-captioning",
+     "image-to-text",
+     "endpoints_compatible"
+    ],
+    "params_total": null,
+    "used_storage_gb": 5.94,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:06:43.711602+00:00",
+    "trending_score": 1
+   },
+   "description": "Model card for image captioning pretrained on COCO dataset - base architecture (with ViT base backbone).",
+   "description_source": "huggingface model card"
   },
   {
    "id": "GeneralReasoning/Relic-Y2K-20B-Chat",
@@ -5873,7 +7650,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 6334,
-   "likes": 632,
+   "likes": 631,
    "trending_rank": 92,
    "created_at": "2026-12-17",
    "params_b": 20.0,
@@ -5947,7 +7724,43 @@
     "papers": []
    },
    "rank": 59,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 6334,
+    "downloads_all_time": null,
+    "likes": 631,
+    "created_at": "2026-12-17",
+    "last_modified": "2026-12-21",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3",
+     "text-generation",
+     "relic",
+     "point-in-time",
+     "historical",
+     "y2k",
+     "forecasting",
+     "chat",
+     "conversational",
+     "custom_code",
+     "text-generation-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 20356438400,
+    "used_storage_gb": 40.71,
+    "files": 25,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:06:44.132119+00:00",
+    "trending_score": 56,
+    "trending_board_rank": 92
+   },
+   "description": "Relic-Y2K-20B-Chat is a 20B language model with a knowledge cutoff of 31 December 1999. It was pre-trained only on text written before 1 January 2000, so the 21st century is a future it has never seen.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "black-forest-labs/flux-3-image-klein",
@@ -5970,7 +7783,7 @@
    "license": "other",
    "gated": true,
    "downloads": 128231,
-   "likes": 1467,
+   "likes": 1475,
    "trending_rank": 147,
    "created_at": "2026-10-13",
    "params_b": 11.18,
@@ -6045,7 +7858,37 @@
     "papers": []
    },
    "rank": 60,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 128231,
+    "downloads_all_time": null,
+    "likes": 1475,
+    "created_at": "2026-10-13",
+    "last_modified": "2026-11-19",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-generation",
+     "image-editing",
+     "flux",
+     "flux-3",
+     "black-forest-labs",
+     "image-to-image"
+    ],
+    "params_total": 5548681984,
+    "used_storage_gb": 43.32,
+    "files": 42,
+    "spaces": 93,
+    "fetched_at": "2026-12-30T03:06:44.563647+00:00",
+    "trending_score": 34,
+    "trending_board_rank": 147
+   },
+   "description": "Gated image generation model by black-forest-labs (11.18B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "ideogram-ai/Ideogram-4.6-dev",
@@ -6067,7 +7910,7 @@
    "license": "other",
    "gated": true,
    "downloads": 13576,
-   "likes": 1564,
+   "likes": 1566,
    "trending_rank": 116,
    "created_at": "2026-12-01",
    "params_b": 11.93,
@@ -6142,7 +7985,40 @@
     "papers": []
    },
    "rank": 61,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 13576,
+    "downloads_all_time": null,
+    "likes": 1566,
+    "created_at": "2026-12-01",
+    "last_modified": "2026-12-09",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-to-image",
+     "image-editing",
+     "text-to-image",
+     "image-generation",
+     "diffusion",
+     "flow-matching",
+     "dit",
+     "ideogram",
+     "diffusers:Ideogram46Pipeline"
+    ],
+    "params_total": 9281661568,
+    "used_storage_gb": 37.97,
+    "files": 45,
+    "spaces": 27,
+    "fetched_at": "2026-12-30T03:06:54.987694+00:00",
+    "trending_score": 42,
+    "trending_board_rank": 116
+   },
+   "description": "Gated image generation model by ideogram-ai (11.93B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
@@ -6164,7 +8040,7 @@
    "license": "other",
    "gated": false,
    "downloads": 25566,
-   "likes": 1311,
+   "likes": 1336,
    "trending_rank": 16,
    "created_at": "2026-12-18",
    "params_b": 30.0,
@@ -6237,7 +8113,43 @@
     "papers": []
    },
    "rank": 62,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 25566,
+    "downloads_all_time": null,
+    "likes": 1336,
+    "created_at": "2026-12-18",
+    "last_modified": "2026-12-23",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "nemotron_h",
+     "text-generation",
+     "nvidia",
+     "nemotron-labs-cascade-3",
+     "mixture-of-experts",
+     "reasoning",
+     "agentic-coding",
+     "tool-use",
+     "conversational",
+     "custom_code",
+     "eval-results",
+     "endpoints_compatible"
+    ],
+    "params_total": 31577937344,
+    "used_storage_gb": 63.19,
+    "files": 40,
+    "spaces": 10,
+    "fetched_at": "2026-12-30T03:07:05.567770+00:00",
+    "trending_score": 257,
+    "trending_board_rank": 16
+   },
+   "description": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "zai-org/GLM-5.4",
@@ -6258,7 +8170,7 @@
    "license": "other",
    "gated": false,
    "downloads": 19682,
-   "likes": 1274,
+   "likes": 1347,
    "trending_rank": 2,
    "created_at": "2026-12-01",
    "params_b": 2.3,
@@ -6337,7 +8249,37 @@
     ]
    },
    "rank": 63,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 19682,
+    "downloads_all_time": null,
+    "likes": 1347,
+    "created_at": "2026-12-01",
+    "last_modified": "2026-12-23",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "glm_loop",
+     "text-generation",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible",
+     "mxfp8"
+    ],
+    "params_total": 753985860610,
+    "used_storage_gb": 780.27,
+    "files": 292,
+    "spaces": 7,
+    "fetched_at": "2026-12-30T03:07:06.135094+00:00",
+    "trending_score": 992,
+    "trending_board_rank": 2
+   },
+   "description": "Join our WeChat or Discord community. Check out the GLM-5.4 blog and GLM-5 Technical report.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
@@ -6359,7 +8301,7 @@
    "license": "creativeml-openrail-m",
    "gated": false,
    "downloads": 1406802,
-   "likes": 1410,
+   "likes": 1411,
    "trending_rank": null,
    "created_at": "2024-08-30",
    "params_b": 1.0,
@@ -6439,7 +8381,35 @@
     ]
    },
    "rank": 64,
-   "category_rank": 12
+   "category_rank": 12,
+   "stats": {
+    "downloads_30d": 1406802,
+    "downloads_all_time": null,
+    "likes": 1411,
+    "created_at": "2024-08-30",
+    "last_modified": "2024-09-07",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "creativeml-openrail-m",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "stable-diffusion",
+     "stable-diffusion-diffusers",
+     "text-to-image",
+     "endpoints_compatible",
+     "diffusers:StableDiffusionPipeline"
+    ],
+    "params_total": 859520964,
+    "used_storage_gb": 49.9,
+    "files": 36,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:06.544024+00:00",
+    "trending_score": 5
+   },
+   "description": "Modifications to the original model card are in red or green Stable Diffusion is a latent text-to-image diffusion model capable of generating photo-realistic images given any text input.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "inclusionAI/Ling-3.3-flash",
@@ -6462,7 +8432,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 5308,
-   "likes": 560,
+   "likes": 597,
    "trending_rank": 9,
    "created_at": "2026-12-24",
    "params_b": 5.36,
@@ -6538,7 +8508,35 @@
     "papers": []
    },
    "rank": 65,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 5308,
+    "downloads_all_time": null,
+    "likes": 597,
+    "created_at": "2026-12-24",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "image-text-to-text",
+    "library": null,
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "bailing_moe_v3_vl",
+     "image-text-to-text",
+     "conversational",
+     "custom_code",
+     "fp8"
+    ],
+    "params_total": 564465283888,
+    "used_storage_gb": 566.7,
+    "files": 71,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:07:06.997835+00:00",
+    "trending_score": 415,
+    "trending_board_rank": 9
+   },
+   "description": "We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "BAAI/bge-small-en-v1.5",
@@ -6559,7 +8557,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 35518168,
-   "likes": 613,
+   "likes": 612,
    "trending_rank": null,
    "created_at": "2023-09-12",
    "params_b": 0.07,
@@ -6640,7 +8638,41 @@
     ]
    },
    "rank": 66,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 35518168,
+    "downloads_all_time": null,
+    "likes": 612,
+    "created_at": "2023-09-12",
+    "last_modified": "2024-02-22",
+    "pipeline_tag": "feature-extraction",
+    "library": "sentence-transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "sentence-transformers",
+     "pytorch",
+     "onnx",
+     "safetensors",
+     "bert",
+     "feature-extraction",
+     "sentence-similarity",
+     "transformers",
+     "mteb",
+     "model-index",
+     "text-embeddings-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 33360512,
+    "used_storage_gb": 0.9,
+    "files": 14,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:07.585941+00:00",
+    "trending_score": 7
+   },
+   "description": "More details please refer to our Github: FlagEmbedding. If you are looking for a model that supports more languages, longer texts, and other retrieval methods, you can try using bge-m3.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "microsoft/TRELLIS-image-large",
@@ -6741,7 +8773,30 @@
     ]
    },
    "rank": 67,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 2443658,
+    "downloads_all_time": null,
+    "likes": 745,
+    "created_at": "2024-12-02",
+    "last_modified": "2024-12-06",
+    "pipeline_tag": "image-to-3d",
+    "library": "trellis",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "trellis",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 3.3,
+    "files": 19,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:08.254443+00:00",
+    "trending_score": 4
+   },
+   "description": "The image conditioned version of TRELLIS, a large 3D genetive model. It was introduced in the paper Structured 3D Latents for Scalable and Versatile 3D Generation.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "CompVis/stable-diffusion-v1-4",
@@ -6843,7 +8898,35 @@
     ]
    },
    "rank": 68,
-   "category_rank": 13
+   "category_rank": 13,
+   "stats": {
+    "downloads_30d": 133953,
+    "downloads_all_time": null,
+    "likes": 7073,
+    "created_at": "2022-08-20",
+    "last_modified": "2023-08-23",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "creativeml-openrail-m",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "stable-diffusion",
+     "stable-diffusion-diffusers",
+     "text-to-image",
+     "endpoints_compatible",
+     "diffusers:StableDiffusionPipeline"
+    ],
+    "params_total": 859520964,
+    "used_storage_gb": 64.99,
+    "files": 33,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:08.714705+00:00",
+    "trending_score": 4
+   },
+   "description": "Stable Diffusion is a latent text-to-image diffusion model capable of generating photo-realistic images given any text input. For more information about how Stable Diffusion functions, please have a look at 's Stable Diffusion with Diffusers blog.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen3-8B",
@@ -6864,7 +8947,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 4455960,
-   "likes": 1610,
+   "likes": 1611,
    "trending_rank": 342,
    "created_at": "2025-04-27",
    "params_b": 8.0,
@@ -6943,7 +9026,38 @@
     ]
    },
    "rank": 69,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 4455960,
+    "downloads_all_time": null,
+    "likes": 1611,
+    "created_at": "2025-04-27",
+    "last_modified": "2025-07-26",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3",
+     "text-generation",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 8190735360,
+    "used_storage_gb": 45.45,
+    "files": 15,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:09.161908+00:00",
+    "trending_score": 15,
+    "trending_board_rank": 342
+   },
+   "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Direct3D-v3",
@@ -6965,7 +9079,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 251032,
-   "likes": 433,
+   "likes": 434,
    "trending_rank": null,
    "created_at": "2026-12-03",
    "params_b": 1.82,
@@ -7042,7 +9156,31 @@
     "papers": []
    },
    "rank": 70,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 251032,
+    "downloads_all_time": null,
+    "likes": 434,
+    "created_at": "2026-12-03",
+    "last_modified": "2026-12-28",
+    "pipeline_tag": "image-to-3d",
+    "library": "diffusion-single-file",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 31.89,
+    "files": 17,
+    "spaces": 0,
+    "fetched_at": "2026-12-30T03:07:09.592030+00:00",
+    "trending_score": 11
+   },
+   "description": "Repackaged model files for ComfyUI. Repack of wushuang98/Direct3D-V3.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "neuphonic/neutts-mini-1",
@@ -7065,7 +9203,7 @@
    "license": "other",
    "gated": true,
    "downloads": 14764,
-   "likes": 678,
+   "likes": 789,
    "trending_rank": 8,
    "created_at": "2026-12-15",
    "params_b": 0.03,
@@ -7144,7 +9282,35 @@
     "papers": []
    },
    "rank": 71,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 14764,
+    "downloads_all_time": null,
+    "likes": 789,
+    "created_at": "2026-12-15",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "text-to-speech",
+    "library": null,
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "gguf",
+     "speech",
+     "multilingual",
+     "voice-cloning",
+     "on-device",
+     "text-to-speech"
+    ],
+    "params_total": null,
+    "used_storage_gb": 0.41,
+    "files": 64,
+    "spaces": 5,
+    "fetched_at": "2026-12-30T03:07:10.026933+00:00",
+    "trending_score": 431,
+    "trending_board_rank": 8
+   },
+   "description": "Gated audio & speech model by neuphonic (0.03B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "ZhengPeng7/BiRefNet",
@@ -7169,7 +9335,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 742889,
-   "likes": 702,
+   "likes": 703,
    "trending_rank": null,
    "created_at": "2024-07-12",
    "params_b": 0.22,
@@ -7247,7 +9413,41 @@
     ]
    },
    "rank": 72,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 742889,
+    "downloads_all_time": null,
+    "likes": 703,
+    "created_at": "2024-07-12",
+    "last_modified": "2026-12-19",
+    "pipeline_tag": "image-segmentation",
+    "library": "birefnet",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "birefnet",
+     "safetensors",
+     "image-segmentation",
+     "background-removal",
+     "mask-generation",
+     "Dichotomous Image Segmentation",
+     "Camouflaged Object Detection",
+     "Salient Object Detection",
+     "pytorch_model_hub_mixin",
+     "model_hub_mixin",
+     "transformers",
+     "custom_code",
+     "endpoints_compatible"
+    ],
+    "params_total": 220700242,
+    "used_storage_gb": 3.1,
+    "files": 9,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:20.342541+00:00",
+    "trending_score": 2
+   },
+   "description": "1 Nankai University 2 Northwestern Polytechnical University 3 National University of Defense Technology 4 Aalto University 5 Shanghai AI Laboratory 6 University of Trento",
+   "description_source": "huggingface model card"
   },
   {
    "id": "HuggingFaceSwarms/SmolSwarm-9B",
@@ -7268,7 +9468,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 4440,
-   "likes": 528,
+   "likes": 529,
    "trending_rank": 112,
    "created_at": "2026-12-15",
    "params_b": 9.0,
@@ -7340,7 +9540,41 @@
     "papers": []
    },
    "rank": 73,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 4440,
+    "downloads_all_time": null,
+    "likes": 529,
+    "created_at": "2026-12-15",
+    "last_modified": "2026-12-17",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3_5",
+     "image-text-to-text",
+     "smolswarm",
+     "multi-agent",
+     "agent-swarm",
+     "math",
+     "sft",
+     "conversational",
+     "text-generation",
+     "endpoints_compatible"
+    ],
+    "params_total": 9409813744,
+    "used_storage_gb": 18.84,
+    "files": 18,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:07:20.786856+00:00",
+    "trending_score": 44,
+    "trending_board_rank": 112
+   },
+   "description": "An open 9B model trained to work as a teammate in multi-agent swarms, from the SmolSwarm recipe.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "ProsusAI/finbert",
@@ -7362,7 +9596,7 @@
    "license": "cc-by-nc-sa-4.0",
    "gated": false,
    "downloads": 2454264,
-   "likes": 1335,
+   "likes": 1336,
    "trending_rank": null,
    "created_at": "2022-03-02",
    "params_b": 0.22,
@@ -7441,7 +9675,38 @@
     ]
    },
    "rank": 74,
-   "category_rank": 2
+   "category_rank": 2,
+   "stats": {
+    "downloads_30d": 2454264,
+    "downloads_all_time": null,
+    "likes": 1336,
+    "created_at": "2022-03-02",
+    "last_modified": "2026-10-12",
+    "pipeline_tag": "text-classification",
+    "library": "transformers",
+    "license": "cc-by-nc-sa-4.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "jax",
+     "safetensors",
+     "bert",
+     "text-classification",
+     "financial-sentiment-analysis",
+     "sentiment-analysis",
+     "finance",
+     "endpoints_compatible"
+    ],
+    "params_total": 109485059,
+    "used_storage_gb": 3.5,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:21.183536+00:00",
+    "trending_score": 7
+   },
+   "description": "FinBERT is a pre-trained NLP model to analyze sentiment of financial text. It is built by further training the BERT language model in the finance domain, using a large financial corpus and thereby fine-tuning it for financial sentiment classification.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "WarmBloodAban/Minimax-h3_Singularity",
@@ -7463,7 +9728,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 1006414,
-   "likes": 1009,
+   "likes": 1010,
    "trending_rank": null,
    "created_at": "2026-09-05",
    "params_b": 33.14,
@@ -7536,7 +9801,39 @@
     "papers": []
    },
    "rank": 75,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 1006414,
+    "downloads_all_time": null,
+    "likes": 1010,
+    "created_at": "2026-09-05",
+    "last_modified": "2026-12-19",
+    "pipeline_tag": "image-to-video",
+    "library": "minimax-h3",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "minimax-h3",
+     "video-generation",
+     "text-to-video",
+     "image-to-video",
+     "video-to-video",
+     "reference-to-video",
+     "comfyui",
+     "fine-tuned",
+     "hdr",
+     "singularity",
+     "int8"
+    ],
+    "params_total": null,
+    "used_storage_gb": 199.83,
+    "files": 17,
+    "spaces": 10,
+    "fetched_at": "2026-12-30T03:07:21.583079+00:00",
+    "trending_score": 7
+   },
+   "description": "Minimax-h3_Singularity V2 INT8 builds on V1 with expanded action coverage, stronger prompt adherence, a fix for audio reference conditioning, and enhanced visual style rendering.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Viggle/Viggle-Remake",
@@ -7559,7 +9856,7 @@
    "license": "other",
    "gated": false,
    "downloads": 437157,
-   "likes": 461,
+   "likes": 462,
    "trending_rank": null,
    "created_at": "2026-10-22",
    "params_b": 17.13,
@@ -7633,7 +9930,34 @@
     "papers": []
    },
    "rank": 76,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 437157,
+    "downloads_all_time": null,
+    "likes": 462,
+    "created_at": "2026-10-22",
+    "last_modified": "2026-11-07",
+    "pipeline_tag": "video-to-video",
+    "library": "minimax-h3",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "minimax-h3",
+     "gguf",
+     "video-editing",
+     "character-replacement",
+     "video-to-video",
+     "lora"
+    ],
+    "params_total": null,
+    "used_storage_gb": 167.57,
+    "files": 117,
+    "spaces": 4,
+    "fetched_at": "2026-12-30T03:07:21.973879+00:00",
+    "trending_score": 4
+   },
+   "description": "Try Viggle Remake in the Viggle app: no setup, no GPU La La Land. One shot from La La Land (2016), remade 22 ways: recast, new outfits, weather, things added and removed, a new style. Unmute to hear it. Footage and music from La La Land (2016), \u00a9 its owners.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "k2-fsa/OmniVoice",
@@ -7655,8 +9979,8 @@
    ],
    "license": "other",
    "gated": false,
-   "downloads": 3928196,
-   "likes": 1803,
+   "downloads": 2550989,
+   "likes": 1868,
    "trending_rank": null,
    "created_at": "2026-03-30",
    "params_b": 0.61,
@@ -7736,7 +10060,36 @@
    "weights": [],
    "notes": "0.6B TTS with voice cloning, 2.45 GB weights, fits a 4 GB node.",
    "rank": 77,
-   "category_rank": 12
+   "category_rank": 12,
+   "stats": {
+    "downloads_30d": 2550989,
+    "downloads_all_time": null,
+    "likes": 1868,
+    "created_at": "2026-03-30",
+    "last_modified": "2026-11-20",
+    "pipeline_tag": "text-to-speech",
+    "library": "omnivoice",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "omnivoice",
+     "safetensors",
+     "zero-shot",
+     "multilingual",
+     "voice-cloning",
+     "voice-design",
+     "text-to-speech"
+    ],
+    "params_total": 612577288,
+    "used_storage_gb": 3.27,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:22.409496+00:00",
+    "trending_score": 18,
+    "trending_board_rank": 289
+   },
+   "description": "OmniVoice is a massively multilingual zero-shot text-to-speech (TTS) model supporting over 600 languages. Built on a novel diffusion language model-style architecture, it delivers high-quality speech with superior inference speed, supporting voice cloning and voice design.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Alissonerdx/BFS-Best-Face-Swap",
@@ -7759,7 +10112,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 262822,
-   "likes": 1691,
+   "likes": 1697,
    "trending_rank": 167,
    "created_at": "2025-11-07",
    "params_b": 0.74,
@@ -7836,7 +10189,42 @@
     "papers": []
    },
    "rank": 78,
-   "category_rank": 14
+   "category_rank": 14,
+   "stats": {
+    "downloads_30d": 262822,
+    "downloads_all_time": null,
+    "likes": 1697,
+    "created_at": "2025-11-07",
+    "last_modified": "2026-11-04",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "lora",
+     "qwen-image",
+     "qwen-image-2.1",
+     "qwen-image-edit",
+     "face-swap",
+     "head-swap",
+     "body-swap",
+     "selective-body-swap",
+     "image-editing",
+     "comfyui",
+     "bfs",
+     "image-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 14.2,
+    "files": 63,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:22.713072+00:00",
+    "trending_score": 29,
+    "trending_board_rank": 167
+   },
+   "description": "BFS is a collection of LoRAs for face, head, and body replacement across Qwen Image 2.1, Qwen Image Edit 2509/2511, Flux 2 Klein, Krea 2, and experimental LTX-2 workflows. Each release has its own base-model, input-order, prompt, and workflow contract.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "IDEA-Research/grounding-dino-base",
@@ -7939,7 +10327,35 @@
     ]
    },
    "rank": 79,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 1455138,
+    "downloads_all_time": null,
+    "likes": 223,
+    "created_at": "2023-09-25",
+    "last_modified": "2024-05-12",
+    "pipeline_tag": "zero-shot-object-detection",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "grounding-dino",
+     "zero-shot-object-detection",
+     "vision",
+     "deploy:azure"
+    ],
+    "params_total": 232810880,
+    "used_storage_gb": 2.81,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:23.128849+00:00",
+    "trending_score": 0
+   },
+   "description": "The Grounding DINO model was proposed in Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection by Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chunyuan Li, Jianwei Yang, Hang Su, Jun Zhu, Lei Zhang.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/ActionMeshV2",
@@ -7962,7 +10378,7 @@
    "license": "other",
    "gated": false,
    "downloads": 3451,
-   "likes": 448,
+   "likes": 469,
    "trending_rank": 67,
    "created_at": "2026-12-10",
    "params_b": 4.66,
@@ -8040,7 +10456,37 @@
     ]
    },
    "rank": 80,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 3451,
+    "downloads_all_time": null,
+    "likes": 469,
+    "created_at": "2026-12-10",
+    "last_modified": "2026-12-22",
+    "pipeline_tag": "image-to-3d",
+    "library": null,
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "custom",
+     "video-to-4D",
+     "4d",
+     "animation",
+     "mesh",
+     "gaussian-splatting",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 14.56,
+    "files": 14,
+    "spaces": 4,
+    "fetched_at": "2026-12-30T03:07:23.672822+00:00",
+    "trending_score": 75,
+    "trending_board_rank": 67
+   },
+   "description": "ActionMeshV2 animates a 3D asset, a mesh or 3D Gaussians, so that it follows the motion of a video. It factorizes the asset into a fixed identity and 128 deformation nodes, and generates only the motion of the nodes, which scales to long videos.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "PrimeIntellect/INTELLECT-4",
@@ -8061,7 +10507,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 5490,
-   "likes": 402,
+   "likes": 404,
    "trending_rank": 97,
    "created_at": "2026-12-18",
    "params_b": 3.43,
@@ -8139,7 +10585,43 @@
     ]
    },
    "rank": 81,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 5490,
+    "downloads_all_time": null,
+    "likes": 404,
+    "created_at": "2026-12-18",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "text-generation",
+    "library": "vllm",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "vllm",
+     "safetensors",
+     "deepseek_v4",
+     "prime-intellect",
+     "prime-rl",
+     "verifiers",
+     "prime-agent",
+     "rlm",
+     "agentic",
+     "reinforcement-learning",
+     "mixture-of-experts",
+     "mxfp8",
+     "text-generation",
+     "eval-results"
+    ],
+    "params_total": 284334567511,
+    "used_storage_gb": 296.29,
+    "files": 55,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:07:24.065312+00:00",
+    "trending_score": 50,
+    "trending_board_rank": 97
+   },
+   "description": "INTELLECT-4: A native RLM for long-horizon agentic work INTELLECT-4 is a Mixture-of-Experts model with 284B total and 13B active parameters. We post-trained it from DeepSeek-V4-Flash-Base for long-running agentic work.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "xinsir/controlnet-union-sdxl-1.0",
@@ -8237,7 +10719,35 @@
     "papers": []
    },
    "rank": 82,
-   "category_rank": 15
+   "category_rank": 15,
+   "stats": {
+    "downloads_30d": 305244,
+    "downloads_all_time": null,
+    "likes": 1886,
+    "created_at": "2024-07-07",
+    "last_modified": "2024-07-30",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "Text-to-Image",
+     "ControlNet",
+     "Diffusers",
+     "Stable Diffusion",
+     "text-to-image"
+    ],
+    "params_total": 1255958800,
+    "used_storage_gb": 5.03,
+    "files": 126,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:24.474257+00:00",
+    "trending_score": 5
+   },
+   "description": "*We design a new architecture that can support 10+ control types in condition text-to-image generation and can generate high resolution images visually comparable with midjourney*.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "impira/layoutlm-document-qa",
@@ -8335,7 +10845,35 @@
     "papers": []
    },
    "rank": 83,
-   "category_rank": 4
+   "category_rank": 4,
+   "stats": {
+    "downloads_30d": 385356,
+    "downloads_all_time": null,
+    "likes": 1222,
+    "created_at": "2022-08-07",
+    "last_modified": "2023-03-18",
+    "pipeline_tag": "document-question-answering",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "layoutlm",
+     "document-question-answering",
+     "pdf",
+     "endpoints_compatible"
+    ],
+    "params_total": 127793412,
+    "used_storage_gb": 4.09,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:24.862875+00:00",
+    "trending_score": 2
+   },
+   "description": "This is a fine-tuned version of the multi-modal LayoutLM model for the task of question answering on documents. It has been fine-tuned using both the SQuAD2.0 and DocVQA datasets.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "baidu/Unlimited-SVG",
@@ -8358,7 +10896,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 75893,
-   "likes": 3667,
+   "likes": 3670,
    "trending_rank": 128,
    "created_at": "2026-11-25",
    "params_b": 3.34,
@@ -8434,7 +10972,37 @@
     ]
    },
    "rank": 84,
-   "category_rank": 7
+   "category_rank": 7,
+   "stats": {
+    "downloads_30d": 75893,
+    "downloads_all_time": null,
+    "likes": 3670,
+    "created_at": "2026-11-25",
+    "last_modified": "2026-12-16",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "deepseek_vl_v2",
+     "feature-extraction",
+     "baidu",
+     "vision-language",
+     "image-text-to-text",
+     "custom_code"
+    ],
+    "params_total": 3336106240,
+    "used_storage_gb": 13.41,
+    "files": 20,
+    "spaces": 62,
+    "fetched_at": "2026-12-30T03:07:25.302013+00:00",
+    "trending_score": 39,
+    "trending_board_rank": 128
+   },
+   "description": "Unlimited SVG Works: Trace On \u2014 Projection of Visual Worlds into SVG-Anything.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "0ppxnhximxr/SnapRef-Moss-v4",
@@ -8454,7 +11022,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 34208,
-   "likes": 177,
+   "likes": 210,
    "trending_rank": 68,
    "created_at": "2026-12-22",
    "params_b": 1.45,
@@ -8529,7 +11097,39 @@
     "papers": []
    },
    "rank": 85,
-   "category_rank": 16
+   "category_rank": 16,
+   "stats": {
+    "downloads_30d": 34208,
+    "downloads_all_time": null,
+    "likes": 210,
+    "created_at": "2026-12-22",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusion-single-file",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "snapref",
+     "moss-image",
+     "comfyui",
+     "reference-image",
+     "character-consistency",
+     "style-transfer",
+     "multi-character",
+     "anime",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 3.68,
+    "files": 33,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:07:25.498756+00:00",
+    "trending_score": 75,
+    "trending_board_rank": 68
+   },
+   "description": "Keep a character across scenes, cast a group, or borrow the look of a second picture. SnapRef Moss is a reference adapter for MOSS-Image Base. One ComfyUI node handles all four modes. Drop in your pictures and describe what happens next.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "zai-org/GLM-5.3",
@@ -8629,7 +11229,38 @@
     ]
    },
    "rank": 86,
-   "category_rank": 12
+   "category_rank": 12,
+   "stats": {
+    "downloads_30d": 693540,
+    "downloads_all_time": null,
+    "likes": 2679,
+    "created_at": "2026-08-25",
+    "last_modified": "2026-10-14",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "glm_moe_dsa",
+     "text-generation",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible",
+     "fp8",
+     "deploy:sagemaker"
+    ],
+    "params_total": 753329940480,
+    "used_storage_gb": 755.68,
+    "files": 156,
+    "spaces": 80,
+    "fetched_at": "2026-12-30T03:07:26.068032+00:00",
+    "trending_score": 21,
+    "trending_board_rank": 241
+   },
+   "description": "GLM-5.3 uses the same base model as GLM-5.2 \u2014 every gain comes from post-training. Compared with GLM-5.2, it is much better at complex coding and long-horizon tasks:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "sensenova/SenseNova-Decision-4B",
@@ -8653,7 +11284,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 2262,
-   "likes": 216,
+   "likes": 249,
    "trending_rank": 44,
    "created_at": "2026-12-21",
    "params_b": 4.0,
@@ -8729,7 +11360,43 @@
     "papers": []
    },
    "rank": 87,
-   "category_rank": 3
+   "category_rank": 3,
+   "stats": {
+    "downloads_30d": 2262,
+    "downloads_all_time": null,
+    "likes": 249,
+    "created_at": "2026-12-21",
+    "last_modified": "2026-12-28",
+    "pipeline_tag": "text-classification",
+    "library": null,
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "sensenova_decision",
+     "multimodal",
+     "decision-model",
+     "typed-decisions",
+     "qwen3_5",
+     "image-text-to-text",
+     "video-text-to-text",
+     "image-classification",
+     "image-grounding",
+     "video",
+     "video-understanding",
+     "video-question-answering",
+     "temporal-grounding"
+    ],
+    "params_total": 4547151364,
+    "used_storage_gb": 9.13,
+    "files": 96,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:07:26.487659+00:00",
+    "trending_score": 103,
+    "trending_board_rank": 44
+   },
+   "description": "SenseNova Decision 4B is a lightweight multimodal decision model that unifies structured prediction, spatial grounding, and temporal grounding. The 4B-parameter model supports text, image, and video inputs and offers a context window of up to 256K tokens.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/dinov3-vitb16-pretrain-lvd1689m",
@@ -8750,7 +11417,7 @@
    "license": "other",
    "gated": true,
    "downloads": 270762,
-   "likes": 788,
+   "likes": 789,
    "trending_rank": null,
    "created_at": "2025-08-05",
    "params_b": 0.17,
@@ -8828,7 +11495,35 @@
     ]
    },
    "rank": 88,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 270762,
+    "downloads_all_time": null,
+    "likes": 789,
+    "created_at": "2025-08-05",
+    "last_modified": "2025-08-19",
+    "pipeline_tag": "image-feature-extraction",
+    "library": "transformers",
+    "license": "other",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "dinov3_vit",
+     "image-feature-extraction",
+     "dino",
+     "dinov3",
+     "endpoints_compatible"
+    ],
+    "params_total": 85660416,
+    "used_storage_gb": 0.34,
+    "files": 6,
+    "spaces": 38,
+    "fetched_at": "2026-12-30T03:07:26.875502+00:00",
+    "trending_score": 11
+   },
+   "description": "Gated computer vision model by facebook (0.17B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "speridlabs/iris-360",
@@ -8850,7 +11545,7 @@
    "license": "other",
    "gated": false,
    "downloads": 0,
-   "likes": 304,
+   "likes": 336,
    "trending_rank": 43,
    "created_at": "2026-12-18",
    "params_b": 8.49,
@@ -8926,7 +11621,41 @@
     "papers": []
    },
    "rank": 89,
-   "category_rank": 17
+   "category_rank": 17,
+   "stats": {
+    "downloads_30d": 0,
+    "downloads_all_time": null,
+    "likes": 336,
+    "created_at": "2026-12-18",
+    "last_modified": "2026-12-21",
+    "pipeline_tag": "text-to-image",
+    "library": "iris-360",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "iris-360",
+     "diffusers",
+     "safetensors",
+     "panorama",
+     "360",
+     "360-panorama",
+     "equirectangular",
+     "skybox",
+     "image-to-image",
+     "flux",
+     "flux2",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 98.39,
+    "files": 88,
+    "spaces": 5,
+    "fetched_at": "2026-12-30T03:07:37.975319+00:00",
+    "trending_score": 104,
+    "trending_board_rank": 43
+   },
+   "description": "iris-360 Dev is a 9B-parameter open-weights model that turns a prompt, photos, or both into a 360\u00b0 panorama.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Qwen-Image-2.1",
@@ -9041,7 +11770,32 @@
    ],
    "notes": "ComfyUI single-file repack of Qwen-Image-2.1 / 2.1-Turbo (bf16, int8_convrot, text encoder, VAE, 8-step prompt-enhancer encoder). Same repo the official ComfyUI Turbo templates name.",
    "rank": 90,
-   "category_rank": 18
+   "category_rank": 18,
+   "stats": {
+    "downloads_30d": 11902892,
+    "downloads_all_time": null,
+    "likes": 1441,
+    "created_at": "2026-09-15",
+    "last_modified": "2026-10-29",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 152.26,
+    "files": 21,
+    "spaces": 46,
+    "fetched_at": "2026-12-30T03:07:38.976889+00:00",
+    "trending_score": 14,
+    "trending_board_rank": 378
+   },
+   "description": "Repackaged model files for ComfyUI. The qwen3.5_9b_qwen_image_2.1_pe models are for prompt enhancement, to be used with the Generate Text node.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "h94/IP-Adapter-FaceID",
@@ -9142,7 +11896,31 @@
     ]
    },
    "rank": 91,
-   "category_rank": 19
+   "category_rank": 19,
+   "stats": {
+    "downloads_30d": 285596,
+    "downloads_all_time": null,
+    "likes": 1916,
+    "created_at": "2023-12-20",
+    "last_modified": "2024-04-16",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "text-to-image",
+     "stable-diffusion"
+    ],
+    "params_total": null,
+    "used_storage_gb": 7.03,
+    "files": 21,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:39.762652+00:00",
+    "trending_score": 5
+   },
+   "description": "An experimental version of IP-Adapter-FaceID: we use face ID embedding from a face recognition model instead of CLIP image embedding, additionally, we use LoRA to improve ID consistency.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/stable-diffusion-xl-refiner-1.0",
@@ -9165,7 +11943,7 @@
    "license": "openrail++",
    "gated": false,
    "downloads": 165883,
-   "likes": 2087,
+   "likes": 2088,
    "trending_rank": null,
    "created_at": "2023-07-26",
    "params_b": 3.5,
@@ -9245,7 +12023,33 @@
     ]
    },
    "rank": 92,
-   "category_rank": 20
+   "category_rank": 20,
+   "stats": {
+    "downloads_30d": 165883,
+    "downloads_all_time": null,
+    "likes": 2088,
+    "created_at": "2023-07-26",
+    "last_modified": "2023-09-25",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "openrail++",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "stable-diffusion",
+     "image-to-image",
+     "diffusers:StableDiffusionXLImg2ImgPipeline"
+    ],
+    "params_total": 2259526660,
+    "used_storage_gb": 31.12,
+    "files": 26,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:40.274190+00:00",
+    "trending_score": 5
+   },
+   "description": "SDXL consists of an ensemble of experts pipeline for latent diffusion: In a first step, the base model (available here: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) is used to generate (noisy) latents, which are then further processed with a refinement model\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "inclusionAI/Agent-Venus-125BA6B",
@@ -9268,7 +12072,7 @@
    "license": "other",
    "gated": false,
    "downloads": 5018,
-   "likes": 225,
+   "likes": 254,
    "trending_rank": 50,
    "created_at": "2026-12-22",
    "params_b": 4.35,
@@ -9347,7 +12151,43 @@
     ]
    },
    "rank": 93,
-   "category_rank": 8
+   "category_rank": 8,
+   "stats": {
+    "downloads_30d": 5018,
+    "downloads_all_time": null,
+    "likes": 254,
+    "created_at": "2026-12-22",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen4_exp",
+     "image-text-to-text",
+     "agent",
+     "agent-venus",
+     "multimodal",
+     "reasoning",
+     "tool-use",
+     "function-calling",
+     "computer-use",
+     "gui",
+     "safety",
+     "moe"
+    ],
+    "params_total": 179999981459,
+    "used_storage_gb": 360.01,
+    "files": 180,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:07:40.696978+00:00",
+    "trending_score": 98,
+    "trending_board_rank": 50
+   },
+   "description": "Advancing the Capability\u2013Safety Frontier in Efficient Agentic Intelligence. Repack of Qwen/Qwen3.8-Flash-Next.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "LoyalAI/Loyal-Puli-30B",
@@ -9368,7 +12208,7 @@
    "license": "other",
    "gated": false,
    "downloads": 3082,
-   "likes": 284,
+   "likes": 315,
    "trending_rank": 38,
    "created_at": "2026-12-22",
    "params_b": 30.0,
@@ -9436,7 +12276,36 @@
     "papers": []
    },
    "rank": 94,
-   "category_rank": 13
+   "category_rank": 13,
+   "stats": {
+    "downloads_30d": 3082,
+    "downloads_all_time": null,
+    "likes": 315,
+    "created_at": "2026-12-22",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "text-generation",
+    "library": null,
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "muse_glimmer",
+     "loyal",
+     "ternary",
+     "conversational",
+     "tool-use",
+     "reasoning",
+     "text-generation"
+    ],
+    "params_total": null,
+    "used_storage_gb": 7.0,
+    "files": 78,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:07:41.147124+00:00",
+    "trending_score": 125,
+    "trending_board_rank": 38
+   },
+   "description": "Based on Meta\u2019s Muse Glimmer 30B. 27.85B parameters \u00b7 131K context \u00b7 Ternary weights \u00b7 Thinking and tool calls \u00b7 Text only \u00b7 First checkpoint",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/TripoSR",
@@ -9535,7 +12404,30 @@
     ]
    },
    "rank": 95,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 600622,
+    "downloads_all_time": null,
+    "likes": 719,
+    "created_at": "2024-02-29",
+    "last_modified": "2024-08-09",
+    "pipeline_tag": "image-to-3d",
+    "library": null,
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "3d",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 5.26,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:41.563605+00:00",
+    "trending_score": 3
+   },
+   "description": "TripoSR is a fast and feed-forward 3D generative model developed in collaboration between Stability AI and Tripo AI.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "cagliostrolab/animagine-xl-4.0",
@@ -9557,7 +12449,7 @@
    "license": "openrail++",
    "gated": false,
    "downloads": 1029348,
-   "likes": 642,
+   "likes": 643,
    "trending_rank": null,
    "created_at": "2025-01-10",
    "params_b": 5.9,
@@ -9633,7 +12525,35 @@
     "papers": []
    },
    "rank": 96,
-   "category_rank": 21
+   "category_rank": 21,
+   "stats": {
+    "downloads_30d": 1029348,
+    "downloads_all_time": null,
+    "likes": 643,
+    "created_at": "2025-01-10",
+    "last_modified": "2025-02-13",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "openrail++",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "text-to-image",
+     "stable-diffusion",
+     "stable-diffusion-xl",
+     "endpoints_compatible",
+     "diffusers:StableDiffusionXLPipeline"
+    ],
+    "params_total": 2567463684,
+    "used_storage_gb": 25.95,
+    "files": 22,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:42.220364+00:00",
+    "trending_score": 8
+   },
+   "description": "Animagine XL 4.0, also stylized as Anim4gine, is the ultimate anime-themed finetuned SDXL model and the latest installment of Animagine XL series.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen3-0.6B",
@@ -9730,7 +12650,38 @@
     ]
    },
    "rank": 97,
-   "category_rank": 14
+   "category_rank": 14,
+   "stats": {
+    "downloads_30d": 9164667,
+    "downloads_all_time": null,
+    "likes": 1919,
+    "created_at": "2025-04-27",
+    "last_modified": "2025-07-26",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3",
+     "text-generation",
+     "conversational",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker",
+     "deploy:azure"
+    ],
+    "params_total": 751632384,
+    "used_storage_gb": 5.3,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:42.656459+00:00",
+    "trending_score": 18,
+    "trending_board_rank": 287
+   },
+   "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "naklecha/caramel-2",
@@ -9753,7 +12704,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 14099,
-   "likes": 657,
+   "likes": 660,
    "trending_rank": 114,
    "created_at": "2026-12-16",
    "params_b": 1.1,
@@ -9830,7 +12781,36 @@
     "papers": []
    },
    "rank": 98,
-   "category_rank": 13
+   "category_rank": 13,
+   "stats": {
+    "downloads_30d": 14099,
+    "downloads_all_time": null,
+    "likes": 660,
+    "created_at": "2026-12-16",
+    "last_modified": "2026-12-16",
+    "pipeline_tag": "text-to-speech",
+    "library": "mlx",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "mlx",
+     "safetensors",
+     "text-to-speech",
+     "tts",
+     "speech",
+     "audio",
+     "apple-silicon"
+    ],
+    "params_total": 1100845632,
+    "used_storage_gb": 2.39,
+    "files": 12,
+    "spaces": 6,
+    "fetched_at": "2026-12-30T03:07:43.050506+00:00",
+    "trending_score": 43,
+    "trending_board_rank": 114
+   },
+   "description": "Caramel-2 is a 1.1B parameter text-to-speech model that we believe is the current state-of-the-art at producing human-sounding audio. It's free, open source and runs on consumer-grade hardware.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "FermionResearch/Neutrino-2",
@@ -9851,7 +12831,7 @@
    "license": "other",
    "gated": false,
    "downloads": 17366,
-   "likes": 771,
+   "likes": 1023,
    "trending_rank": 4,
    "created_at": "2026-12-23",
    "params_b": 0.3,
@@ -9923,7 +12903,40 @@
     "papers": []
    },
    "rank": 99,
-   "category_rank": 15
+   "category_rank": 15,
+   "stats": {
+    "downloads_30d": 17366,
+    "downloads_all_time": null,
+    "likes": 1023,
+    "created_at": "2026-12-23",
+    "last_modified": "2026-12-27",
+    "pipeline_tag": "text-generation",
+    "library": null,
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "neutrino2",
+     "neutrino-2",
+     "fermion-research",
+     "reasoning",
+     "looped",
+     "fermion-kv",
+     "apple-silicon",
+     "edge-ai",
+     "local-agents",
+     "text-generation",
+     "conversational"
+    ],
+    "params_total": null,
+    "used_storage_gb": 9.66,
+    "files": 11,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:07:43.464889+00:00",
+    "trending_score": 613,
+    "trending_board_rank": 4
+   },
+   "description": "Neutrino-2 is a 26.4-billion-parameter reasoning model with a looped architecture, compressed 10.87\u00d7 by Fermion Research to 4.80 GB. It keeps 98.8% of the official release's accuracy across nine benchmarks (86.97% vs 88.01%) and matches or beats it on 4 of 9.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Wan-AI/Wan2.2-Animate-14B",
@@ -10021,7 +13034,32 @@
     ]
    },
    "rank": 100,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 137531,
+    "downloads_all_time": null,
+    "likes": 1347,
+    "created_at": "2025-09-11",
+    "last_modified": "2025-11-05",
+    "pipeline_tag": "video-to-video",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "onnx",
+     "safetensors",
+     "video-to-video"
+    ],
+    "params_total": 17274817108,
+    "used_storage_gb": 72.52,
+    "files": 444,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:43.923089+00:00",
+    "trending_score": 4
+   },
+   "description": "Wan: Open and Advanced Large-Scale Video Generative Models We are excited to introduce Wan2.2, a major upgrade to our foundational video models. With Wan2.2, we have focused on incorporating the following innovations:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Krea-2",
@@ -10044,7 +13082,7 @@
    "license": "other",
    "gated": false,
    "downloads": 8259346,
-   "likes": 1011,
+   "likes": 1010,
    "trending_rank": null,
    "created_at": "2026-06-16",
    "params_b": 12.0,
@@ -10122,7 +13160,32 @@
    "weights": [],
    "notes": "Krea 2 open weights (12B dense DiT) as ComfyUI single-file packs: krea2_raw_bf16 and krea2_turbo_bf16 (26 GB bf16). Ships an int8_convrot/turbo pair the ComfyUI templates use; on a 16-24 GB card use the int8 or quantised file.",
    "rank": 101,
-   "category_rank": 22
+   "category_rank": 22,
+   "stats": {
+    "downloads_30d": 8259346,
+    "downloads_all_time": null,
+    "likes": 1010,
+    "created_at": "2026-06-16",
+    "last_modified": "2026-11-02",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 196.04,
+    "files": 27,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:44.301251+00:00",
+    "trending_score": 25,
+    "trending_board_rank": 196
+   },
+   "description": "Krea 2 open weights (12B dense DiT) as ComfyUI single-file packs: krea2_raw_bf16 and krea2_turbo_bf16 (26 GB bf16). Ships an int8_convrot/turbo pair the ComfyUI templates use; on a 16-24 GB card use the int8 or quantised file.",
+   "description_source": "launchpad curated note"
   },
   {
    "id": "LoyalAI/Loyal-Puli-1.5-30B",
@@ -10143,7 +13206,7 @@
    "license": "other",
    "gated": false,
    "downloads": 2827,
-   "likes": 200,
+   "likes": 230,
    "trending_rank": 47,
    "created_at": "2026-12-24",
    "params_b": 30.0,
@@ -10211,7 +13274,36 @@
     "papers": []
    },
    "rank": 102,
-   "category_rank": 16
+   "category_rank": 16,
+   "stats": {
+    "downloads_30d": 2827,
+    "downloads_all_time": null,
+    "likes": 230,
+    "created_at": "2026-12-24",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "text-generation",
+    "library": null,
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "muse_glimmer",
+     "loyal",
+     "ternary",
+     "conversational",
+     "tool-use",
+     "reasoning",
+     "text-generation"
+    ],
+    "params_total": null,
+    "used_storage_gb": 6.98,
+    "files": 76,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:07:44.701307+00:00",
+    "trending_score": 100,
+    "trending_board_rank": 47
+   },
+   "description": "27.85B parameters \u00b7 131K context \u00b7 Ternary weights \u00b7 Thinking and tool calls \u00b7 Text only. Repack of meta-models/Muse-Glimmer-1.5-30B.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "SulphurAI/Sulphur-2-base",
@@ -10306,7 +13398,35 @@
     "papers": []
    },
    "rank": 103,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 104028,
+    "downloads_all_time": null,
+    "likes": 2255,
+    "created_at": "2026-05-03",
+    "last_modified": "2026-08-05",
+    "pipeline_tag": "text-to-video",
+    "library": "diffusers",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "gguf",
+     "text-to-video",
+     "endpoints_compatible",
+     "conversational"
+    ],
+    "params_total": null,
+    "used_storage_gb": 44.58,
+    "files": 27,
+    "spaces": 31,
+    "fetched_at": "2026-12-30T03:07:45.091981+00:00",
+    "trending_score": 15,
+    "trending_board_rank": 346
+   },
+   "description": "An uncensored video generation model based on LTX 2.3 supporting both t2v and i2v natively, as well as all of the other ltx 2.3 formats.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen3-14B",
@@ -10327,7 +13447,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 10495915,
-   "likes": 612,
+   "likes": 613,
    "trending_rank": null,
    "created_at": "2025-04-27",
    "params_b": 14.0,
@@ -10405,7 +13525,36 @@
     ]
    },
    "rank": 104,
-   "category_rank": 17
+   "category_rank": 17,
+   "stats": {
+    "downloads_30d": 10495915,
+    "downloads_all_time": null,
+    "likes": 613,
+    "created_at": "2025-04-27",
+    "last_modified": "2025-07-26",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3",
+     "text-generation",
+     "conversational",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker",
+     "deploy:azure"
+    ],
+    "params_total": 14768307200,
+    "used_storage_gb": 29.55,
+    "files": 18,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:45.526379+00:00"
+   },
+   "description": "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "numz/SeedVR2_comfyUI",
@@ -10502,7 +13651,31 @@
     "papers": []
    },
    "rank": 105,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 769857,
+    "downloads_all_time": null,
+    "likes": 340,
+    "created_at": "2025-06-20",
+    "last_modified": "2025-11-09",
+    "pipeline_tag": "video-to-video",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "art",
+     "video-to-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 64.51,
+    "files": 10,
+    "spaces": 8,
+    "fetched_at": "2026-12-30T03:07:45.964378+00:00",
+    "trending_score": 1
+   },
+   "description": "Official release of SeedVR2 for ComfyUI that enables high-quality video and image upscaling.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen2.5-7B-Instruct",
@@ -10523,7 +13696,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 4915177,
-   "likes": 1645,
+   "likes": 1644,
    "trending_rank": null,
    "created_at": "2024-09-16",
    "params_b": 7.0,
@@ -10602,7 +13775,37 @@
     ]
    },
    "rank": 106,
-   "category_rank": 18
+   "category_rank": 18,
+   "stats": {
+    "downloads_30d": 4915177,
+    "downloads_all_time": null,
+    "likes": 1644,
+    "created_at": "2024-09-16",
+    "last_modified": "2025-01-12",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen2",
+     "text-generation",
+     "chat",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 7615616512,
+    "used_storage_gb": 15.26,
+    "files": 14,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:46.393834+00:00"
+   },
+   "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "openbmb/VoxCPM2",
@@ -10705,7 +13908,39 @@
    "weights": [],
    "notes": "VoxCPM2 2.3B TTS (4.6 GB weights).",
    "rank": 107,
-   "category_rank": 14
+   "category_rank": 14,
+   "stats": {
+    "downloads_30d": 1545118,
+    "downloads_all_time": null,
+    "likes": 1443,
+    "created_at": "2026-04-03",
+    "last_modified": "2026-11-09",
+    "pipeline_tag": "text-to-speech",
+    "library": "voxcpm",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "voxcpm",
+     "safetensors",
+     "text-to-speech",
+     "tts",
+     "multilingual",
+     "voice-cloning",
+     "voice-design",
+     "diffusion",
+     "audio",
+     "deploy:sagemaker"
+    ],
+    "params_total": 2290004544,
+    "used_storage_gb": 9.54,
+    "files": 9,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:46.807344+00:00",
+    "trending_score": 27,
+    "trending_board_rank": 180
+   },
+   "description": "VoxCPM2 is a tokenizer-free, diffusion autoregressive Text-to-Speech model \u2014 2B parameters, 30 languages, 48kHz audio output, trained on over 2 million hours of multilingual speech data.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "inclusionAI/Agent-Venus-35BA3B",
@@ -10728,7 +13963,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 7776,
-   "likes": 280,
+   "likes": 342,
    "trending_rank": 33,
    "created_at": "2026-12-22",
    "params_b": 3.13,
@@ -10807,7 +14042,43 @@
     ]
    },
    "rank": 108,
-   "category_rank": 9
+   "category_rank": 9,
+   "stats": {
+    "downloads_30d": 7776,
+    "downloads_all_time": null,
+    "likes": 342,
+    "created_at": "2026-12-22",
+    "last_modified": "2026-12-29",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen4_moe",
+     "image-text-to-text",
+     "agent",
+     "agent-venus",
+     "multimodal",
+     "reasoning",
+     "tool-use",
+     "function-calling",
+     "computer-use",
+     "gui",
+     "safety",
+     "moe"
+    ],
+    "params_total": 56823261843,
+    "used_storage_gb": 113.67,
+    "files": 167,
+    "spaces": 1,
+    "fetched_at": "2026-12-30T03:07:47.269363+00:00",
+    "trending_score": 153,
+    "trending_board_rank": 33
+   },
+   "description": "Advancing the Capability\u2013Safety Frontier in Efficient Agentic Intelligence. Repack of Qwen/Qwen4-35B-A3B.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "KingNish/Chotu-TTS-v0.3",
@@ -10830,7 +14101,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 3499,
-   "likes": 548,
+   "likes": 576,
    "trending_rank": 63,
    "created_at": "2026-11-26",
    "params_b": 0.3,
@@ -10904,7 +14175,38 @@
     "papers": []
    },
    "rank": 109,
-   "category_rank": 15
+   "category_rank": 15,
+   "stats": {
+    "downloads_30d": 3499,
+    "downloads_all_time": null,
+    "likes": 576,
+    "created_at": "2026-11-26",
+    "last_modified": "2026-12-25",
+    "pipeline_tag": "text-to-speech",
+    "library": "onnx",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "onnx",
+     "text-to-speech",
+     "tts",
+     "streaming",
+     "edge-ai",
+     "quantized",
+     "int8",
+     "cpu",
+     "wasm"
+    ],
+    "params_total": null,
+    "used_storage_gb": 0.04,
+    "files": 41,
+    "spaces": 9,
+    "fetched_at": "2026-12-30T03:07:47.694906+00:00",
+    "trending_score": 78,
+    "trending_board_rank": 63
+   },
+   "description": "Code, examples & training: github.com/KingNish24/chotu-tts \u00b7 8 built-in blendable voices (896 B each, 224 x float32). Samples below are raw, unedited 24 kHz outputs directly from Chotu-TTS v0.3:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
@@ -10926,8 +14228,8 @@
    ],
    "license": "apache-2.0",
    "gated": false,
-   "downloads": 1247069,
-   "likes": 2315,
+   "downloads": 1428633,
+   "likes": 2371,
    "trending_rank": null,
    "created_at": "2026-01-21",
    "params_b": 1.92,
@@ -11007,7 +14309,33 @@
    "weights": [],
    "notes": "Qwen3-TTS 1.7B custom-voice model (3.8 GB weights + speech tokenizer).",
    "rank": 110,
-   "category_rank": 16
+   "category_rank": 16,
+   "stats": {
+    "downloads_30d": 1428633,
+    "downloads_all_time": null,
+    "likes": 2371,
+    "created_at": "2026-01-21",
+    "last_modified": "2026-01-29",
+    "pipeline_tag": "text-to-speech",
+    "library": null,
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "qwen3_tts",
+     "text-to-speech",
+     "deploy:sagemaker"
+    ],
+    "params_total": 1916676352,
+    "used_storage_gb": 4.62,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:48.081149+00:00",
+    "trending_score": 17,
+    "trending_board_rank": 306
+   },
+   "description": "Qwen3-TTS covers 10 major languages (Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian) as well as multiple dialectal voice profiles to meet global application needs.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "deepseek-ai/DeepSeek-R1",
@@ -11029,7 +14357,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 2419622,
-   "likes": 13763,
+   "likes": 13762,
    "trending_rank": null,
    "created_at": "2025-01-20",
    "params_b": 3.29,
@@ -11107,7 +14435,38 @@
     ]
    },
    "rank": 111,
-   "category_rank": 19
+   "category_rank": 19,
+   "stats": {
+    "downloads_30d": 2419622,
+    "downloads_all_time": null,
+    "likes": 13762,
+    "created_at": "2025-01-20",
+    "last_modified": "2025-03-27",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "deepseek_v3",
+     "text-generation",
+     "conversational",
+     "custom_code",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "fp8",
+     "deploy:sagemaker"
+    ],
+    "params_total": 684489845504,
+    "used_storage_gb": 688.63,
+    "files": 174,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:48.525858+00:00"
+   },
+   "description": "We introduce our first-generation reasoning models, DeepSeek-R1-Zero and DeepSeek-R1. DeepSeek-R1-Zero, a model trained via large-scale reinforcement learning (RL) without supervised fine-tuning (SFT) as a preliminary step, demonstrated remarkable performance on reasoning.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/VGGT-1B",
@@ -11205,7 +14564,32 @@
     ]
    },
    "rank": 112,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 689496,
+    "downloads_all_time": null,
+    "likes": 164,
+    "created_at": "2025-03-11",
+    "last_modified": "2025-03-17",
+    "pipeline_tag": "image-to-3d",
+    "library": null,
+    "license": "cc-by-nc-4.0",
+    "gated": false,
+    "tags": [
+     "safetensors",
+     "model_hub_mixin",
+     "pytorch_model_hub_mixin",
+     "image-to-3d"
+    ],
+    "params_total": 1256537516,
+    "used_storage_gb": 20.11,
+    "files": 5,
+    "spaces": 63,
+    "fetched_at": "2026-12-30T03:07:48.924495+00:00",
+    "trending_score": 1
+   },
+   "description": "Meta AI Research; University of Oxford, VGG Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, David Novotny",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Wan-AI/Wan2.2-TI2V-5B",
@@ -11227,7 +14611,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 24847,
-   "likes": 1373,
+   "likes": 1377,
    "trending_rank": 137,
    "created_at": "2025-07-18",
    "params_b": 5.0,
@@ -11305,7 +14689,34 @@
     ]
    },
    "rank": 113,
-   "category_rank": 12
+   "category_rank": 12,
+   "stats": {
+    "downloads_30d": 24847,
+    "downloads_all_time": null,
+    "likes": 1377,
+    "created_at": "2025-07-18",
+    "last_modified": "2025-08-07",
+    "pipeline_tag": "text-to-video",
+    "library": "wan2.2",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "wan2.2",
+     "diffusers",
+     "safetensors",
+     "ti2v",
+     "text-to-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 54.2,
+    "files": 23,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:49.371524+00:00",
+    "trending_score": 36,
+    "trending_board_rank": 137
+   },
+   "description": "Wan: Open and Advanced Large-Scale Video Generative Models We are excited to introduce Wan2.2, a major upgrade to our foundational video models. With Wan2.2, we have focused on incorporating the following innovations:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Sauers/daughter-eim1",
@@ -11326,7 +14737,7 @@
    "license": "other",
    "gated": false,
    "downloads": 4128,
-   "likes": 330,
+   "likes": 373,
    "trending_rank": 26,
    "created_at": "2026-12-24",
    "params_b": 0.3,
@@ -11398,7 +14809,35 @@
     "papers": []
    },
    "rank": 114,
-   "category_rank": 20
+   "category_rank": 20,
+   "stats": {
+    "downloads_30d": 4128,
+    "downloads_all_time": null,
+    "likes": 373,
+    "created_at": "2026-12-24",
+    "last_modified": "2026-12-24",
+    "pipeline_tag": "text-generation",
+    "library": "pytorch",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "pytorch",
+     "safetensors",
+     "character-level",
+     "poetry",
+     "interpretability",
+     "text-generation"
+    ],
+    "params_total": 638976,
+    "used_storage_gb": 0.0,
+    "files": 5,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:07:49.784967+00:00",
+    "trending_score": 180,
+    "trending_board_rank": 26
+   },
+   "description": "The small Chinese poetry model described in OpenAI's report Surprising agent behavior in EIM1. The model was trained by the AI agents in that report, not by this account.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/DeFormer",
@@ -11421,7 +14860,7 @@
    "license": "cc-by-nc-4.0",
    "gated": false,
    "downloads": 0,
-   "likes": 524,
+   "likes": 557,
    "trending_rank": 59,
    "created_at": "2026-12-01",
    "params_b": 0.3,
@@ -11497,7 +14936,32 @@
     ]
    },
    "rank": 115,
-   "category_rank": 17
+   "category_rank": 17,
+   "stats": {
+    "downloads_30d": 0,
+    "downloads_all_time": null,
+    "likes": 557,
+    "created_at": "2026-12-01",
+    "last_modified": "2026-12-18",
+    "pipeline_tag": "audio-to-audio",
+    "library": null,
+    "license": "cc-by-nc-4.0",
+    "gated": false,
+    "tags": [
+     "music-source-separation",
+     "audio",
+     "audio-to-audio"
+    ],
+    "params_total": null,
+    "used_storage_gb": 2.04,
+    "files": 8,
+    "spaces": 2,
+    "fetched_at": "2026-12-30T03:07:50.210486+00:00",
+    "trending_score": 81,
+    "trending_board_rank": 59
+   },
+   "description": "DeFormer separates a stereo music mixture into 12 instrument-family stems in a single pass. It separates inside a shared latent space, where the per-stem streams interact through time-frequency attention, and decodes every stem with one shared decoder.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "mistralai/Mistral-7B-Instruct-v0.2",
@@ -11596,7 +15060,38 @@
     ]
    },
    "rank": 116,
-   "category_rank": 21
+   "category_rank": 21,
+   "stats": {
+    "downloads_30d": 803997,
+    "downloads_all_time": null,
+    "likes": 3213,
+    "created_at": "2023-12-11",
+    "last_modified": "2026-11-24",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "mistral",
+     "text-generation",
+     "finetuned",
+     "mistral-common",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "deploy:sagemaker"
+    ],
+    "params_total": 7241732096,
+    "used_storage_gb": 29.5,
+    "files": 17,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:50.651637+00:00"
+   },
+   "description": "The Mistral-7B-Instruct-v0.2 Large Language Model (LLM) is an instruct fine-tuned version of the Mistral-7B-v0.2.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen3-4B-Instruct-2507",
@@ -11617,7 +15112,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 4254933,
-   "likes": 1134,
+   "likes": 1135,
    "trending_rank": null,
    "created_at": "2025-08-05",
    "params_b": 4.0,
@@ -11694,7 +15189,37 @@
     ]
    },
    "rank": 117,
-   "category_rank": 22
+   "category_rank": 22,
+   "stats": {
+    "downloads_30d": 4254933,
+    "downloads_all_time": null,
+    "likes": 1135,
+    "created_at": "2025-08-05",
+    "last_modified": "2025-09-17",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen3",
+     "text-generation",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker",
+     "deploy:azure"
+    ],
+    "params_total": 4022468096,
+    "used_storage_gb": 64.38,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:51.062253+00:00"
+   },
+   "description": "We introduce the updated version of the Qwen3-4B non-thinking mode, named Qwen3-4B-Instruct-2507, featuring the following key enhancements:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "deepseek-ai/DeepSeek-V3",
@@ -11793,7 +15318,37 @@
     ]
    },
    "rank": 118,
-   "category_rank": 23
+   "category_rank": 23,
+   "stats": {
+    "downloads_30d": 1045835,
+    "downloads_all_time": null,
+    "likes": 4090,
+    "created_at": "2024-12-25",
+    "last_modified": "2025-03-27",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": null,
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "deepseek_v3",
+     "text-generation",
+     "conversational",
+     "custom_code",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "fp8"
+    ],
+    "params_total": 684489845504,
+    "used_storage_gb": 688.73,
+    "files": 185,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:51.462989+00:00"
+   },
+   "description": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token. To achieve efficient inference and cost-effective training, DeepSeek-V3 adopts Multi-head Latent Attention (MLA) and DeepSeekMoE architectures\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "bgub/pokka",
@@ -11816,7 +15371,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 0,
-   "likes": 214,
+   "likes": 249,
    "trending_rank": 51,
    "created_at": "2026-12-11",
    "params_b": 1.07,
@@ -11895,7 +15450,43 @@
     "papers": []
    },
    "rank": 119,
-   "category_rank": 18
+   "category_rank": 18,
+   "stats": {
+    "downloads_30d": 0,
+    "downloads_all_time": null,
+    "likes": 249,
+    "created_at": "2026-12-11",
+    "last_modified": "2026-12-28",
+    "pipeline_tag": "text-to-speech",
+    "library": "pokka",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "pokka",
+     "safetensors",
+     "text-to-speech",
+     "tts",
+     "multilingual",
+     "rust",
+     "metal",
+     "webgpu",
+     "wasm",
+     "apple-silicon",
+     "voice-cloning",
+     "mimi",
+     "vocos",
+     "flow-matching"
+    ],
+    "params_total": null,
+    "used_storage_gb": 11.63,
+    "files": 212,
+    "spaces": 5,
+    "fetched_at": "2026-12-30T03:07:51.947969+00:00",
+    "trending_score": 95,
+    "trending_board_rank": 51
+   },
+   "description": "Pokka is a compact, fast, streaming multilingual text-to-speech family covering 25 languages with zero-shot voice cloning and 40 built-in studio voices, powered by a single unified Rust runtime (native Metal, WebGPU, CPU SIMD, and browser WASM \u2014 zero PyTorch or MLX inference\u2026",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/stem-fission",
@@ -11918,7 +15509,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 0,
-   "likes": 99,
+   "likes": 186,
    "trending_rank": 56,
    "created_at": "2026-12-24",
    "params_b": 0.3,
@@ -11994,7 +15585,33 @@
     ]
    },
    "rank": 120,
-   "category_rank": 19
+   "category_rank": 19,
+   "stats": {
+    "downloads_30d": 0,
+    "downloads_all_time": null,
+    "likes": 186,
+    "created_at": "2026-12-24",
+    "last_modified": "2026-12-30",
+    "pipeline_tag": "audio-to-audio",
+    "library": "stem-fission",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "stem-fission",
+     "music",
+     "source-separation",
+     "audio-to-audio"
+    ],
+    "params_total": null,
+    "used_storage_gb": 9.55,
+    "files": 12,
+    "spaces": 3,
+    "fetched_at": "2026-12-30T03:07:52.433713+00:00",
+    "trending_score": 84,
+    "trending_board_rank": 56
+   },
+   "description": "Stem Fission is a music source separation model. It takes a song and splits it into vocals, bass, drums, and other instruments. At the time of release, it's state-of-the-art, providing extremely high quality results.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "meta-llama/Llama-3.2-1B-Instruct",
@@ -12015,7 +15632,7 @@
    "license": "llama3.2",
    "gated": true,
    "downloads": 1413276,
-   "likes": 2161,
+   "likes": 2162,
    "trending_rank": 400,
    "created_at": "2024-09-18",
    "params_b": 1.0,
@@ -12093,7 +15710,42 @@
     ]
    },
    "rank": 121,
-   "category_rank": 24
+   "category_rank": 24,
+   "stats": {
+    "downloads_30d": 1413276,
+    "downloads_all_time": null,
+    "likes": 2162,
+    "created_at": "2024-09-18",
+    "last_modified": "2024-10-24",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "llama3.2",
+    "gated": true,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "llama",
+     "text-generation",
+     "facebook",
+     "meta",
+     "pytorch",
+     "llama-3",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 1235814400,
+    "used_storage_gb": 4.95,
+    "files": 13,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:07:52.937810+00:00",
+    "trending_score": 13,
+    "trending_board_rank": 400
+   },
+   "description": "Gated llm model by meta-llama (1B parameters): accept the licence on Hugging Face to download the weights.",
+   "description_source": "generated from HF metadata (no readable model card)"
   },
   {
    "id": "openai-community/gpt2",
@@ -12114,7 +15766,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 25513920,
-   "likes": 3835,
+   "likes": 3836,
    "trending_rank": null,
    "created_at": "2022-03-02",
    "params_b": 0.33,
@@ -12191,7 +15843,39 @@
     "papers": []
    },
    "rank": 122,
-   "category_rank": 25
+   "category_rank": 25,
+   "stats": {
+    "downloads_30d": 25513920,
+    "downloads_all_time": null,
+    "likes": 3836,
+    "created_at": "2022-03-02",
+    "last_modified": "2024-02-19",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "jax",
+     "tflite",
+     "rust",
+     "onnx",
+     "safetensors",
+     "gpt2",
+     "text-generation",
+     "exbert",
+     "text-generation-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 137022720,
+    "used_storage_gb": 11.98,
+    "files": 26,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:03.359472+00:00"
+   },
+   "description": "Test the whole generation capabilities here: https://transformer.huggingface.co/doc/gpt2-large",
+   "description_source": "huggingface model card"
   },
   {
    "id": "zai-org/GLM-5.2",
@@ -12212,7 +15896,7 @@
    "license": "mit",
    "gated": false,
    "downloads": 853515,
-   "likes": 5105,
+   "likes": 5104,
    "trending_rank": null,
    "created_at": "2026-06-16",
    "params_b": 2.68,
@@ -12292,7 +15976,34 @@
     ]
    },
    "rank": 123,
-   "category_rank": 26
+   "category_rank": 26,
+   "stats": {
+    "downloads_30d": 853515,
+    "downloads_all_time": null,
+    "likes": 5104,
+    "created_at": "2026-06-16",
+    "last_modified": "2026-09-01",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "glm_moe_dsa",
+     "text-generation",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible"
+    ],
+    "params_total": 753329940480,
+    "used_storage_gb": 1506.69,
+    "files": 295,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:03.854967+00:00"
+   },
+   "description": "Join our WeChat or Discord community. Check out the GLM-5.2 blog and GLM-5 Technical report.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Salesforce/blip-image-captioning-large",
@@ -12313,7 +16024,7 @@
    "license": "bsd-3-clause",
    "gated": false,
    "downloads": 342778,
-   "likes": 1497,
+   "likes": 1498,
    "trending_rank": null,
    "created_at": "2022-12-13",
    "params_b": 0.94,
@@ -12392,7 +16103,35 @@
     ]
    },
    "rank": 124,
-   "category_rank": 5
+   "category_rank": 5,
+   "stats": {
+    "downloads_30d": 342778,
+    "downloads_all_time": null,
+    "likes": 1498,
+    "created_at": "2022-12-13",
+    "last_modified": "2025-02-03",
+    "pipeline_tag": "image-to-text",
+    "library": "transformers",
+    "license": "bsd-3-clause",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "blip",
+     "image-text-to-text",
+     "image-captioning",
+     "image-to-text",
+     "endpoints_compatible"
+    ],
+    "params_total": 469733436,
+    "used_storage_gb": 7.52,
+    "files": 11,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:04.336035+00:00"
+   },
+   "description": "Model card for image captioning pretrained on COCO dataset - base architecture (with ViT large backbone).",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/sdxl-turbo",
@@ -12491,7 +16230,32 @@
     "papers": []
    },
    "rank": 125,
-   "category_rank": 23
+   "category_rank": 23,
+   "stats": {
+    "downloads_30d": 520337,
+    "downloads_all_time": null,
+    "likes": 2666,
+    "created_at": "2023-11-27",
+    "last_modified": "2024-07-10",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "onnx",
+     "safetensors",
+     "text-to-image",
+     "diffusers:StableDiffusionXLPipeline"
+    ],
+    "params_total": 2567463684,
+    "used_storage_gb": 83.95,
+    "files": 39,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:04.802700+00:00"
+   },
+   "description": "SDXL-Turbo is a fast generative text-to-image model that can synthesize photorealistic images from a text prompt in a single network evaluation. A real-time demo is available here: http://clipdrop.co/stable-diffusion-turbo",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -12587,7 +16351,34 @@
     "papers": []
    },
    "rank": 126,
-   "category_rank": 13
+   "category_rank": 13,
+   "stats": {
+    "downloads_30d": 1521433,
+    "downloads_all_time": null,
+    "likes": 257,
+    "created_at": "2026-10-26",
+    "last_modified": "2026-11-02",
+    "pipeline_tag": "video-to-video",
+    "library": "minimax-h3",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "minimax-h3",
+     "diffusers",
+     "safetensors",
+     "lora",
+     "video-refinement",
+     "sol-engine",
+     "video-to-video"
+    ],
+    "params_total": null,
+    "used_storage_gb": 164.87,
+    "files": 76,
+    "spaces": 4,
+    "fetched_at": "2026-12-30T03:08:05.304271+00:00"
+   },
+   "description": "An open replacement for the closed H3-Regenerate-2K API: a three-step MiniMax-H3 refinement pass that regenerates a 768P H3 draft (1344\u00d7768, 121 frames) at 2560\u00d71440.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen2.5-0.5B-Instruct",
@@ -12684,7 +16475,37 @@
     ]
    },
    "rank": 127,
-   "category_rank": 27
+   "category_rank": 27,
+   "stats": {
+    "downloads_30d": 3556066,
+    "downloads_all_time": null,
+    "likes": 826,
+    "created_at": "2024-09-16",
+    "last_modified": "2024-09-25",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen2",
+     "text-generation",
+     "chat",
+     "conversational",
+     "text-generation-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 494032768,
+    "used_storage_gb": 3.52,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:05.731628+00:00",
+    "trending_score": 13,
+    "trending_board_rank": 399
+   },
+   "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "openbmb/MiniCPM5-2B",
@@ -12706,7 +16527,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 1437820,
-   "likes": 1386,
+   "likes": 1389,
    "trending_rank": null,
    "created_at": "2026-09-06",
    "params_b": 2.0,
@@ -12783,7 +16604,41 @@
     ]
    },
    "rank": 128,
-   "category_rank": 28
+   "category_rank": 28,
+   "stats": {
+    "downloads_30d": 1437820,
+    "downloads_all_time": null,
+    "likes": 1389,
+    "created_at": "2026-09-06",
+    "last_modified": "2026-12-19",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "llama",
+     "text-generation",
+     "minicpm",
+     "minicpm5",
+     "long-context",
+     "tool-calling",
+     "on-device",
+     "edge-ai",
+     "conversational",
+     "eval-results",
+     "text-generation-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 2516756480,
+    "used_storage_gb": 5.03,
+    "files": 11,
+    "spaces": 31,
+    "fetched_at": "2026-12-30T03:08:06.177579+00:00"
+   },
+   "description": "We are releasing MiniCPM5-2B, the second model in the MiniCPM5 series, following MiniCPM5-1B. It is a dense 2B Transformer that scales up the same training recipe, built for on-device, local deployment, and resource-constrained scenarios, reaching 2B-class open-source SOTA.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "meta-models/Muse-Glimmer-1.5-30B",
@@ -12805,7 +16660,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 99263,
-   "likes": 2342,
+   "likes": 2420,
    "trending_rank": 3,
    "created_at": "2026-12-10",
    "params_b": 30.0,
@@ -12881,7 +16736,36 @@
     ]
    },
    "rank": 129,
-   "category_rank": 10
+   "category_rank": 10,
+   "stats": {
+    "downloads_30d": 99263,
+    "downloads_all_time": null,
+    "likes": 2420,
+    "created_at": "2026-12-10",
+    "last_modified": "2026-12-18",
+    "pipeline_tag": "image-text-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "muse_glimmer",
+     "image-text-to-text",
+     "conversational",
+     "eval-results",
+     "endpoints_compatible"
+    ],
+    "params_total": 29776626688,
+    "used_storage_gb": 59.58,
+    "files": 24,
+    "spaces": 33,
+    "fetched_at": "2026-12-30T03:08:06.773931+00:00",
+    "trending_score": 637,
+    "trending_board_rank": 3
+   },
+   "description": "Muse Glimmer 1.5 is a 30-billion-parameter causal language model with a dedicated perception encoder, designed for agentic workflows and coding, with an emphasis on efficient local deployment.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen2.5-1.5B-Instruct",
@@ -12902,7 +16786,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 3051359,
-   "likes": 951,
+   "likes": 952,
    "trending_rank": null,
    "created_at": "2024-09-17",
    "params_b": 1.5,
@@ -12978,7 +16862,35 @@
     ]
    },
    "rank": 130,
-   "category_rank": 29
+   "category_rank": 29,
+   "stats": {
+    "downloads_30d": 3051359,
+    "downloads_all_time": null,
+    "likes": 952,
+    "created_at": "2024-09-17",
+    "last_modified": "2024-09-25",
+    "pipeline_tag": "text-generation",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "safetensors",
+     "qwen2",
+     "text-generation",
+     "chat",
+     "conversational",
+     "text-generation-inference",
+     "endpoints_compatible"
+    ],
+    "params_total": 1543714304,
+    "used_storage_gb": 10.21,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:07.227193+00:00"
+   },
+   "description": "Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen-Image-Edit-2511",
@@ -13001,7 +16913,7 @@
    "license": "apache-2.0",
    "gated": false,
    "downloads": 215323,
-   "likes": 1630,
+   "likes": 1631,
    "trending_rank": null,
    "created_at": "2025-12-17",
    "params_b": 20.43,
@@ -13078,7 +16990,33 @@
    "weights": [],
    "notes": "Qwen-Image editing model (20.4B) for instruction edits and reference composition; needs fp8 or q4 to sit on a 24 GB card.",
    "rank": 131,
-   "category_rank": 24
+   "category_rank": 24,
+   "stats": {
+    "downloads_30d": 215323,
+    "downloads_all_time": null,
+    "likes": 1631,
+    "created_at": "2025-12-17",
+    "last_modified": "2025-12-23",
+    "pipeline_tag": "image-to-image",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-to-image",
+     "eval-results",
+     "diffusers:QwenImageEditPlusPipeline"
+    ],
+    "params_total": 20430401088,
+    "used_storage_gb": 57.72,
+    "files": 35,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:07.660670+00:00",
+    "trending_score": 7
+   },
+   "description": "We are excited to introduce Qwen-Image-Edit-2511, an enhanced version over Qwen-Image-Edit-2509, featuring multiple improvements\u2014including notably better consistency. To try out the latest model, please visit Qwen Chat and select the Image Editing feature.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Flux-2-Klein-4B",
@@ -13180,7 +17118,30 @@
    "weights": [],
    "notes": "FLUX.2 klein 4B ComfyUI pack (diffusion model + qwen_3_4b text encoder). Small enough for a 16 GB node.",
    "rank": 132,
-   "category_rank": 25
+   "category_rank": 25,
+   "stats": {
+    "downloads_30d": 2480918,
+    "downloads_all_time": null,
+    "likes": 167,
+    "created_at": "2026-01-15",
+    "last_modified": "2026-10-28",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusion-single-file",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 27.73,
+    "files": 7,
+    "spaces": 29,
+    "fetched_at": "2026-12-30T03:08:08.108509+00:00"
+   },
+   "description": "Repackaged model files for ComfyUI. FLUX.2 [Klein] 4B: Text to Image. Repack of black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4B.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Flux-1-Dev",
@@ -13202,7 +17163,7 @@
    "license": "other",
    "gated": false,
    "downloads": 1306156,
-   "likes": 723,
+   "likes": 725,
    "trending_rank": null,
    "created_at": "2024-08-03",
    "params_b": 12.0,
@@ -13277,7 +17238,30 @@
     "papers": []
    },
    "rank": 133,
-   "category_rank": 26
+   "category_rank": 26,
+   "stats": {
+    "downloads_30d": 1306156,
+    "downloads_all_time": null,
+    "likes": 725,
+    "created_at": "2024-08-03",
+    "last_modified": "2026-10-28",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "text-to-image"
+    ],
+    "params_total": null,
+    "used_storage_gb": 98.76,
+    "files": 8,
+    "spaces": 9,
+    "fetched_at": "2026-12-30T03:08:08.558892+00:00"
+   },
+   "description": "Repackaged model files for ComfyUI. Original model repository: https://huggingface.co/black-forest-labs/FLUX.1-dev",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Qwen/Qwen-Image-2.1-Turbo",
@@ -13393,7 +17377,35 @@
    ],
    "notes": "8-step distilled Qwen-Image-2.1 (7.1B). ComfyUI needs the ManualSigmas 8-step schedule (1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0) on SamplerCustomAdvanced, CFG 1.0; a plain 8-step KSampler over-iterates. Native 2K, RGBA via prompt wrapper, edits with reference images. License: Qwen Research License, non-commercial.",
    "rank": 134,
-   "category_rank": 27
+   "category_rank": 27,
+   "stats": {
+    "downloads_30d": 36281,
+    "downloads_all_time": null,
+    "likes": 1141,
+    "created_at": "2026-10-09",
+    "last_modified": "2026-10-12",
+    "pipeline_tag": "text-to-image",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "qwen",
+     "image-generation",
+     "image-editing",
+     "text-to-image",
+     "diffusers:QwenImage21Pipeline"
+    ],
+    "params_total": 7115124736,
+    "used_storage_gb": 32.49,
+    "files": 32,
+    "spaces": 86,
+    "fetched_at": "2026-12-30T03:08:09.012206+00:00",
+    "trending_score": 12
+   },
+   "description": "Qwen-Image-2.1-Turbo is an accelerated checkpoint of Qwen-Image-2.1 for text-to-image generation and image editing with 8 denoising steps. It uses the same 7B visual generation architecture and loads directly with QwenImage21Pipeline in Diffusers.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "stabilityai/stable-video-diffusion-img2vid-xt",
@@ -13490,7 +17502,31 @@
     "papers": []
    },
    "rank": 135,
-   "category_rank": 14
+   "category_rank": 14,
+   "stats": {
+    "downloads_30d": 79689,
+    "downloads_all_time": null,
+    "likes": 3429,
+    "created_at": "2023-11-20",
+    "last_modified": "2024-07-10",
+    "pipeline_tag": "image-to-video",
+    "library": "diffusers",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "image-to-video",
+     "diffusers:StableVideoDiffusionPipeline"
+    ],
+    "params_total": 1524623082,
+    "used_storage_gb": 32.63,
+    "files": 19,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:09.230094+00:00"
+   },
+   "description": "Stable Video Diffusion (SVD) Image-to-Video is a diffusion model that takes in a still image as a conditioning frame, and generates a video from it.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Wan-AI/Wan2.1-T2V-14B",
@@ -13586,7 +17622,32 @@
     "papers": []
    },
    "rank": 136,
-   "category_rank": 15
+   "category_rank": 15,
+   "stats": {
+    "downloads_30d": 200292,
+    "downloads_all_time": null,
+    "likes": 1607,
+    "created_at": "2025-02-25",
+    "last_modified": "2025-03-12",
+    "pipeline_tag": "text-to-video",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "t2v",
+     "video generation",
+     "text-to-video"
+    ],
+    "params_total": 14288491584,
+    "used_storage_gb": 149.46,
+    "files": 27,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:09.720317+00:00"
+   },
+   "description": "Wan: Open and Advanced Large-Scale Video Generative Models In this repository, we present Wan2.1, a comprehensive and open suite of video foundation models that pushes the boundaries of video generation. Wan2.1 offers these key features:",
+   "description_source": "huggingface model card"
   },
   {
    "id": "microsoft/table-transformer-detection",
@@ -13688,7 +17749,34 @@
     ]
    },
    "rank": 137,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 463447,
+    "downloads_all_time": null,
+    "likes": 435,
+    "created_at": "2022-10-14",
+    "last_modified": "2023-09-06",
+    "pipeline_tag": "object-detection",
+    "library": "transformers",
+    "license": "mit",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "table-transformer",
+     "object-detection",
+     "endpoints_compatible",
+     "deploy:sagemaker"
+    ],
+    "params_total": 28818631,
+    "used_storage_gb": 0.58,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:10.183418+00:00"
+   },
+   "description": "Table Transformer (DETR) model trained on PubTables1M. It was introduced in the paper PubTables-1M: Towards Comprehensive Table Extraction From Unstructured Documents by Smock et al. and first released in this repository.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Comfy-Org/Hunyuan-3D-2.1",
@@ -13786,7 +17874,30 @@
    "weights": [],
    "notes": "Hunyuan3D 2.1 single-file ComfyUI pack (hunyuan_3d_v2.1.safetensors, 7.4 GB).",
    "rank": 138,
-   "category_rank": 11
+   "category_rank": 11,
+   "stats": {
+    "downloads_30d": 333149,
+    "downloads_all_time": null,
+    "likes": 43,
+    "created_at": "2025-09-05",
+    "last_modified": "2026-10-28",
+    "pipeline_tag": "image-to-3d",
+    "library": "diffusion-single-file",
+    "license": "other",
+    "gated": false,
+    "tags": [
+     "diffusion-single-file",
+     "comfyui",
+     "image-to-3d"
+    ],
+    "params_total": null,
+    "used_storage_gb": 7.37,
+    "files": 3,
+    "spaces": 0,
+    "fetched_at": "2026-12-30T03:08:10.657312+00:00"
+   },
+   "description": "Repackaged model files for ComfyUI. Original model repository: https://huggingface.co/tencent/Hunyuan3D-2.1",
+   "description_source": "huggingface model card"
   },
   {
    "id": "ByteDance/AnimateDiff-Lightning",
@@ -13887,7 +17998,31 @@
     ]
    },
    "rank": 139,
-   "category_rank": 16
+   "category_rank": 16,
+   "stats": {
+    "downloads_30d": 123066,
+    "downloads_all_time": null,
+    "likes": 1011,
+    "created_at": "2024-03-19",
+    "last_modified": "2025-01-06",
+    "pipeline_tag": "text-to-video",
+    "library": "diffusers",
+    "license": "creativeml-openrail-m",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "text-to-video",
+     "stable-diffusion",
+     "animatediff"
+    ],
+    "params_total": null,
+    "used_storage_gb": 7.29,
+    "files": 18,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:11.111686+00:00"
+   },
+   "description": "AnimateDiff-Lightning is a lightning-fast text-to-video generation model. It can generate videos more than ten times faster than the original AnimateDiff. For more information, please refer to our research paper: AnimateDiff-Lightning: Cross-Model Diffusion Distillation.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "facebook/detr-resnet-50",
@@ -13990,7 +18125,34 @@
     ]
    },
    "rank": 140,
-   "category_rank": 12
+   "category_rank": 12,
+   "stats": {
+    "downloads_30d": 106166,
+    "downloads_all_time": null,
+    "likes": 988,
+    "created_at": "2022-03-02",
+    "last_modified": "2024-04-10",
+    "pipeline_tag": "object-detection",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "safetensors",
+     "detr",
+     "object-detection",
+     "vision",
+     "endpoints_compatible"
+    ],
+    "params_total": 41631008,
+    "used_storage_gb": 0.84,
+    "files": 6,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:11.574577+00:00"
+   },
+   "description": "DEtection TRansformer (DETR) model trained end-to-end on COCO 2017 object detection (118k annotated images). It was introduced in the paper End-to-End Object Detection with Transformers by Carion et al. and first released in this repository.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "nlpconnect/vit-gpt2-image-captioning",
@@ -14089,7 +18251,34 @@
     "papers": []
    },
    "rank": 141,
-   "category_rank": 6
+   "category_rank": 6,
+   "stats": {
+    "downloads_30d": 61044,
+    "downloads_all_time": null,
+    "likes": 939,
+    "created_at": "2022-03-02",
+    "last_modified": "2023-02-27",
+    "pipeline_tag": "image-to-text",
+    "library": "transformers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "transformers",
+     "pytorch",
+     "vision-encoder-decoder",
+     "image-text-to-text",
+     "image-to-text",
+     "image-captioning",
+     "endpoints_compatible"
+    ],
+    "params_total": null,
+    "used_storage_gb": 3.93,
+    "files": 10,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:12.059165+00:00"
+   },
+   "description": "This is an image captioning model trained by @ydshieh in flax this is pytorch version of this.",
+   "description_source": "huggingface model card"
   },
   {
    "id": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
@@ -14191,7 +18380,31 @@
    "weights": [],
    "notes": "Wan 2.2 TI2V-5B in diffusers layout (5B). The smaller Wan that fits a 24 GB card without the 14B pair.",
    "rank": 142,
-   "category_rank": 17
+   "category_rank": 17,
+   "stats": {
+    "downloads_30d": 228937,
+    "downloads_all_time": null,
+    "likes": 185,
+    "created_at": "2025-07-28",
+    "last_modified": "2025-08-09",
+    "pipeline_tag": "text-to-video",
+    "library": "diffusers",
+    "license": "apache-2.0",
+    "gated": false,
+    "tags": [
+     "diffusers",
+     "safetensors",
+     "text-to-video",
+     "diffusers:WanPipeline"
+    ],
+    "params_total": 4999787712,
+    "used_storage_gb": 34.2,
+    "files": 29,
+    "spaces": 100,
+    "fetched_at": "2026-12-30T03:08:12.556162+00:00"
+   },
+   "description": "Wan: Open and Advanced Large-Scale Video Generative Models We are excited to introduce Wan2.2, a major upgrade to our foundational video models. With Wan2.2, we have focused on incorporating the following innovations:",
+   "description_source": "huggingface model card"
   }
  ],
  "curated_at": "2026-12-30T01:16:02.050844+00:00"

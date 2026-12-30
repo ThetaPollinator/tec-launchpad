@@ -10,10 +10,18 @@ Not affiliated with or endorsed by Theta Labs. "Theta EdgeCloud" is used descrip
 
 ## What it does
 
+- **Catalog cards** — every model row shows a one-line brief from its Hugging Face model card
+  (markup stripped, <= 280 chars) and its full public HF stats: downloads (last 30 days), likes,
+  HF trending score and global trending board rank, Spaces using it, created and last-modified
+  dates, pipeline tag, library, licence, gated flag, safetensors parameter total, repo storage,
+  file count and tags. The detail panel is the full card; the list row carries the brief plus a
+  stats line. Gated repos whose card cannot be read get a one-line summary generated from HF
+  metadata and labelled as such. Stats come from `scripts/hf_card.py` (cached, 6 h TTL) and
+  refresh with the catalog.
 - **Catalog** — Hugging Face models filtered to what fits single community cards (4–32 GB),
   ranked by trending, adoption and capability, with live node counts and prices. Rebuilt on
   demand and daily.
-- **Pipelines** — ten role-based specs. Each one says what it can create, what it delivers, the
+- **Pipelines** — ten role-based specs, each with a one-line `description` on its card. Each says what it can create, what it delivers, the
   inputs to collect, the questions the agent will ask, and two costs: per unit (GPU time for one
   output) and per node-hour (what stands rented). Each role resolves to the best current model,
   so a refresh upgrades the pipeline without edits; preference lists are honoured in order.
@@ -109,7 +117,7 @@ its own data dir.
 
 ## Status
 
-0.3.0. Tested offline (`tests/test_core.py`, `tests/plugin_registration.mjs`) and through the
+0.4.0. Tested offline (`tests/test_core.py`, `tests/plugin_registration.mjs`) and through the
 FastAPI test client: catalog with curated entries (142 models), ten pipelines resolved with
 groups and costs, plan (rents nothing), launch confirm gate, run ledger, brief and answers,
 stop. Pipeline launch was exercised against a stubbed deploy, not a billed node; the deploy

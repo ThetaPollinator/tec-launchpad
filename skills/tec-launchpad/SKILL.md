@@ -1,7 +1,7 @@
 ---
 name: tec-launchpad
 description: "Deploy and size open models on Theta EdgeCloud community GPUs."
-version: 0.1.0
+version: 0.4.0
 author: ThetaPollinator Research
 license: MIT
 platforms: [windows, macos, linux]
@@ -14,7 +14,7 @@ metadata:
 
 Use the Theta EdgeCloud Launchpad plugin to pick an open model that fits live community GPUs,
 rent a node, and bootstrap the server. The plugin ships a dashboard (sidebar: **TEC Launchpad**)
-and seven tools. This skill is the procedure and the safety rails.
+and sixteen tools. This skill is the procedure and the safety rails.
 
 The agent does not create Theta accounts, accept terms, or type credentials into a browser.
 It prepares the pages, validates the key the user provides, and never echoes it.
@@ -104,6 +104,26 @@ Call `tec_catalog_search` with a category and optional VRAM tier, then read thre
 Prefer a model with more than one live node. A 32 GB tier means two RTX 5090-class cards;
 a 24 GB tier is the RTX 3090/4090 band and usually the best value.
 
+### Model cards: brief description and HF statistics
+
+Every catalog row carries a `description` (first prose paragraph of the Hugging Face model card,
+markup stripped, <= 280 chars; `description_source` says whether it came from the model card, a
+launchpad curated note, or was generated from HF metadata because the repo is gated and its card
+is not readable) and `stats`:
+
+- `downloads_30d` (HF publishes 30-day downloads; `downloads_all_time` is null), `likes`
+- `trending_score` (HF trendingScore, max over the trending boards) and `trending_board_rank`
+  (position on the global trending board, `#11` etc.)
+- `spaces` (Spaces using the model), `created_at`, `last_modified`
+- `pipeline_tag`, `library`, `license`, `gated`, `tags`, `params_total`, `used_storage_gb`,
+  `files`, `fetched_at`
+
+Quote these with the date of `stats.fetched_at`; they are a snapshot. `tec_catalog_search`
+matches the description text too, so a word from the card finds the model. The page shows the
+brief on each list row plus a stats line, and the complete stat block in the model detail panel.
+`scripts/hf_card.py` fills and caches them (`<data>/hf_card/`, 6 h TTL on stats, README fetched
+once); it runs at the end of `build_catalog.py` and `merge_curated.py`.
+
 ## Deploy (billable)
 
 1. `tec_plan_deploy` with the model id. It returns the chosen node, hourly price, ceiling,
@@ -130,7 +150,8 @@ upgrades them. Preference lists are honoured in order: `prefer[0]` wins whenever
 
 Each resolved pipeline carries:
 
-- `creates`, `deliverables`, `unit` (what one output is), `goal`, `example`.
+- `description` (the one-line brief shown on the pipeline card), `creates`, `deliverables`,
+  `unit` (what one output is), `goal`, `example`.
 - `inputs` (the form fields to collect: key, label, type, required, options) and `asks` (the follow-up
   questions the agent puts to the user one at a time).
 - `nodes`: role, label, `produces`, minutes, units, `drive` (how the agent runs that stage on the
@@ -177,7 +198,7 @@ plugin data dir; resolved pipeline ids change when a better model appears, so re
 `resolved_models` list with any artifact you ship. `scripts/build_catalog.py` ends by merging
 `scripts/curated_models.json` (models the HF boards never surface, e.g. `Qwen/Qwen-Image-2.1-Turbo`,
 `baidu/Unlimited-SVG`, `Comfy-Org/Krea-2`); to re-merge without a full rebuild run
-`python scripts/merge_curated.py` with `TEC_LAUNCHPAD_DATA` pointing at the plugin data dir.
+`python scripts/merge_curated.py` with `TEC_LAUNCHPAD_DATA` pointing at the plugin data dir. Card descriptions and HF stats refresh with the build (`scripts/hf_card.py`); force them with `python scripts/hf_card.py --refresh`, or recompute descriptions from the cached READMEs only with `--redescribe`.
 
 ## Security
 

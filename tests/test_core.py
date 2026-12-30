@@ -9,6 +9,11 @@ import tempfile
 
 os.environ.setdefault("TEC_LAUNCHPAD_DATA", tempfile.mkdtemp(prefix="tec-lp-test-"))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# supply is a gitignored live snapshot in data/; seed the test dir from it when present
+_seed_supply = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "gpu_resources.json")
+if os.path.exists(_seed_supply):
+    import shutil
+    shutil.copy(_seed_supply, os.path.join(os.environ["TEC_LAUNCHPAD_DATA"], "gpu_resources.json"))
 
 from tec_launchpad import catalog, config, deploy, pipelines, runs, tools  # noqa: E402
 

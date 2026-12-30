@@ -1,102 +1,1125 @@
 {
- "version": "2026-12-12",
- "note": "Role-based specs. Each slot resolves to the best current model in its category at build time, so the pipeline upgrades when the catalog refreshes. Edges are validated against the resolved models' input/output types.",
+ "version": "2026-12-29",
+ "note": "Role-based specs. Each slot resolves to the best current model in its category at build time, so a pipeline upgrades when the catalog refreshes. Edges are validated against the resolved models' input/output types. minutes are planning estimates on a 24GB-class community card, not measurements on TEC hardware; units is how many outputs one stage's minutes produce.",
  "pipelines": [
+  {
+   "id": "image-studio",
+   "name": "Image studio",
+   "goal": "Prompt to finished stills: text-to-image at 1024 or 2048, transparent RGBA cut-outs, or an edit of a supplied image.",
+   "creates": "Posters with legible type, product and concept stills, logo marks, RGBA cut-outs, recoloured or restyled edits of an existing image.",
+   "deliverables": [
+    "PNG 1024x1024 or 2048x2048",
+    "transparent RGBA PNG",
+    "edited image at the reference aspect"
+   ],
+   "tags": [
+    "image",
+    "text-to-image",
+    "editing",
+    "transparent",
+    "typography"
+   ],
+   "unit": "1 image (1024x1024, 8 steps)",
+   "inputs": [
+    {
+     "key": "subject",
+     "label": "What should the image show",
+     "type": "text",
+     "required": true,
+     "placeholder": "chrome and gold bee emblem over a honeycomb of circuit traces"
+    },
+    {
+     "key": "mode",
+     "label": "Mode",
+     "type": "select",
+     "options": [
+      "still",
+      "transparent RGBA",
+      "edit an image I supply"
+     ],
+     "default": "still"
+    },
+    {
+     "key": "reference",
+     "label": "Reference image (path or URL) for edit mode",
+     "type": "text",
+     "required": false,
+     "placeholder": "C:/path/ref.png or https://..."
+    },
+    {
+     "key": "style",
+     "label": "Style, palette, lighting",
+     "type": "text",
+     "required": false,
+     "placeholder": "charcoal black, amber gold, studio product lighting"
+    },
+    {
+     "key": "text_on_image",
+     "label": "Exact text that must appear (optional)",
+     "type": "text",
+     "required": false,
+     "placeholder": "THETA HIVE / EDGE COMPUTE"
+    },
+    {
+     "key": "aspect",
+     "label": "Aspect",
+     "type": "select",
+     "options": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:2"
+     ],
+     "default": "1:1"
+    },
+    {
+     "key": "count",
+     "label": "Variations to render",
+     "type": "number",
+     "default": 4
+    }
+   ],
+   "asks": [
+    "What is the image for and who sees it (ad, listing, social post, deck)?",
+    "Which mode: still, transparent cut-out, or an edit of an image you have?",
+    "Any exact text that must be spelled correctly, and any brand colours or references?",
+    "How many variations, and what aspect ratio do you need?"
+   ],
+   "example": "image-studio - 4 concept stills of a bee-shaped edge server for a campaign, 16:9, amber on charcoal",
+   "nodes": [
+    {
+     "role": "still",
+     "label": "Stills",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "PNG stills",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ],
+     "runtime_group": "comfyui"
+    }
+   ],
+   "edges": [],
+   "outputs": [
+    "image"
+   ]
+  },
+  {
+   "id": "svg-vectorize",
+   "name": "Raster to editable SVG",
+   "goal": "Redraw any raster image (logo, diagram, chart, CAD drawing, UI, photo) as a structured editable SVG with Unlimited-SVG.",
+   "creates": "Editable vector files: logo and icon redraws, diagram and chart vectors, UI and layout vectors, illustration line work.",
+   "deliverables": [
+    "SVG (viewBox 2048, paths + text elements)",
+    "optional PNG proof rendered by the same pack"
+   ],
+   "tags": [
+    "svg",
+    "vector",
+    "raster-to-svg",
+    "diagram",
+    "logo"
+   ],
+   "unit": "1 SVG from 1 source image",
+   "inputs": [
+    {
+     "key": "source",
+     "label": "Source image (path or URL)",
+     "type": "text",
+     "required": true,
+     "placeholder": "C:/path/logo.png"
+    },
+    {
+     "key": "kind",
+     "label": "Image kind",
+     "type": "select",
+     "options": [
+      "clean graphic / logo / diagram (temp 0)",
+      "photo or scene (temp 0.6)"
+     ],
+     "default": "clean graphic / logo / diagram (temp 0)"
+    },
+    {
+     "key": "crop",
+     "label": "Crop the SVG to the source aspect",
+     "type": "select",
+     "options": [
+      "no, keep square",
+      "yes, crop to aspect"
+     ],
+     "default": "no, keep square"
+    }
+   ],
+   "asks": [
+    "What is the source image and where is it (path or URL)?",
+    "Is it a clean graphic (logo, diagram, chart, UI) or a photo or scene?",
+    "What will the SVG be used for - web, print, CAD, a deck - and does exact text need to survive?",
+    "Should the viewBox stay square or crop to the source aspect?"
+   ],
+   "example": "svg-vectorize - turn our bee logo PNG into an editable SVG for the deck",
+   "nodes": [
+    {
+     "role": "vectorize",
+     "label": "Vectorize",
+     "category": "vlm",
+     "prefer": [
+      "Unlimited-SVG"
+     ],
+     "minutes": 2.5,
+     "units": 1,
+     "runtime": "ComfyUI",
+     "runtime_group": "comfyui",
+     "produces": "SVG",
+     "drive": "ComfyUI on :8188 with custom_nodes/ComfyUI-UnlimitedSVG. Graph: CLIPLoader(unlimited_svg_bf16, type=stable_diffusion) + LoadImage -> UnlimitedSVG_ImageToSVG (temperature 0 greedy for logos, diagrams, text; 0.5-0.8 for photos; max_tokens up to 32768; image_size 2048) -> SaveSVGNode (stock SVG type). Start the server with --highvram: under dynamic VRAM paging the same job ran >21 min instead of 124 s. Verified locally: flat logo 34 s / 10 paths near pixel-exact; dense poster 124 s, big display type mostly right, small label text wrong.",
+     "weights": [
+      {
+       "repo": "nynxz/Unlimited-SVG",
+       "path": "text_encoders/unlimited_svg_bf16.safetensors"
+      }
+     ],
+     "custom_nodes": [
+      "https://github.com/Nynxz/ComfyUI-UnlimitedSVG"
+     ],
+     "min_vram": 16
+    }
+   ],
+   "edges": [],
+   "outputs": [
+    "svg"
+   ]
+  },
   {
    "id": "cinematic-world",
    "name": "Cinematic world",
    "goal": "Script to keyframes to motion, with the keyframe branching into a 3D asset for a WebXR scene.",
-   "nodes": [
-    {"role": "writer", "label": "Script", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
-    {"role": "keyframe", "label": "Keyframe", "category": "image", "prefer": ["FLUX", "Qwen-Image", "Krea"], "minutes": 0.8},
-    {"role": "motion", "label": "Motion", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6},
-    {"role": "asset", "label": "3D asset", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   "creates": "A short scene: written beat, a keyframe still, a 5-10 s clip, and a GLB of the key subject.",
+   "deliverables": [
+    "keyframe PNG",
+    "MP4 clip",
+    "GLB asset"
    ],
-   "edges": [[0, 1], [1, 2], [1, 3]],
-   "outputs": ["video", "3d"]
+   "tags": [
+    "video",
+    "3d",
+    "scene",
+    "xr"
+   ],
+   "unit": "1 scene (1 keyframe, 1 clip, 1 GLB)",
+   "inputs": [
+    {
+     "key": "idea",
+     "label": "Scene idea",
+     "type": "text",
+     "required": true,
+     "placeholder": "a maintenance drone inspecting a honeycomb server wall at dusk"
+    },
+    {
+     "key": "tone",
+     "label": "Tone",
+     "type": "text",
+     "required": false,
+     "placeholder": "cinematic, amber and teal, shallow depth of field"
+    },
+    {
+     "key": "duration",
+     "label": "Clip length (seconds)",
+     "type": "select",
+     "options": [
+      "5",
+      "8",
+      "10"
+     ],
+     "default": "5"
+    }
+   ],
+   "asks": [
+    "Describe the scene in one or two sentences: what happens and where?",
+    "What look and palette - references or styles you want it to sit beside?",
+    "How long should the clip be, and is the 3D asset for AR, a store, or a game?"
+   ],
+   "example": "cinematic-world - a maintenance drone inspecting a honeycomb server wall, 5 s, amber and teal",
+   "nodes": [
+    {
+     "role": "writer",
+     "label": "Script",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.2,
+     "units": 1,
+     "produces": "beat sheet"
+    },
+    {
+     "role": "keyframe",
+     "label": "Keyframe",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "keyframe PNG",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "motion",
+     "label": "Motion",
+     "category": "video",
+     "prefer": [
+      "LTX-2.5",
+      "Wan",
+      "LTX",
+      "MiniMax-H3"
+     ],
+     "minutes": 6,
+     "units": 1,
+     "produces": "MP4 clip"
+    },
+    {
+     "role": "asset",
+     "label": "3D asset",
+     "category": "3d",
+     "prefer": [
+      "TRELLIS",
+      "Hunyuan3D",
+      "TripoSR"
+     ],
+     "minutes": 4,
+     "units": 1,
+     "produces": "GLB"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "outputs": [
+    "video",
+    "3d"
+   ]
   },
   {
    "id": "product-turntable",
    "name": "Product turntable",
    "goal": "One still to a rotatable 3D product model, exportable as GLB for a store or a headset.",
-   "nodes": [
-    {"role": "hero", "label": "Hero still", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
-    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   "creates": "A single-object GLB (base colour, normal, metallic-roughness) plus a preview render.",
+   "deliverables": [
+    "GLB",
+    "preview PNG"
    ],
-   "edges": [[0, 1]],
-   "outputs": ["3d"]
+   "tags": [
+    "3d",
+    "product",
+    "glb"
+   ],
+   "unit": "1 GLB asset",
+   "inputs": [
+    {
+     "key": "product",
+     "label": "Product",
+     "type": "text",
+     "required": true,
+     "placeholder": "a brushed-steel travel tumbler with a matte black lid"
+    },
+    {
+     "key": "reference",
+     "label": "Reference photo (path or URL)",
+     "type": "text",
+     "required": false
+    },
+    {
+     "key": "view",
+     "label": "Hero view",
+     "type": "select",
+     "options": [
+      "3/4 front",
+      "front",
+      "top"
+     ],
+     "default": "3/4 front"
+    }
+   ],
+   "asks": [
+    "What is the product and where is a reference photo, if you have one?",
+    "What hero view do you want, and what is it for (store page, headset, turntable)?",
+    "Any material or colour constraints - metal, glass, fabric?"
+   ],
+   "example": "product-turntable - brushed-steel tumbler, 3/4 front, for a Shopify product page",
+   "nodes": [
+    {
+     "role": "hero",
+     "label": "Hero still",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "hero PNG",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "mesh",
+     "label": "Mesh",
+     "category": "3d",
+     "prefer": [
+      "TRELLIS",
+      "Hunyuan3D",
+      "TripoSR"
+     ],
+     "minutes": 4,
+     "units": 1,
+     "produces": "GLB"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ]
+   ],
+   "outputs": [
+    "3d"
+   ]
   },
   {
    "id": "podcast-short",
    "name": "Podcast to video short",
    "goal": "Transcript to a titled image sequence to a short clip, ready for social.",
-   "nodes": [
-    {"role": "transcript", "label": "Transcript", "category": "audio", "tag": "automatic-speech-recognition", "prefer": ["whisper", "parakeet"], "minutes": 0.7},
-    {"role": "script", "label": "Hook + beats", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
-    {"role": "frames", "label": "Frames", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
-    {"role": "clip", "label": "Clip", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6}
+   "creates": "A captioned vertical short: transcript, hook and beats, 4-6 frames, a 5-10 s clip.",
+   "deliverables": [
+    "transcript",
+    "frame PNGs",
+    "MP4 short"
    ],
-   "edges": [[0, 1], [1, 2], [2, 3]],
-   "outputs": ["video"]
+   "tags": [
+    "audio",
+    "video",
+    "social"
+   ],
+   "unit": "1 short from 1 recording",
+   "inputs": [
+    {
+     "key": "audio",
+     "label": "Recording (path or URL)",
+     "type": "text",
+     "required": true,
+     "placeholder": "C:/path/episode.mp3"
+    },
+    {
+     "key": "hook",
+     "label": "Angle or hook",
+     "type": "text",
+     "required": false,
+     "placeholder": "the one number people get wrong about GPU rental"
+    },
+    {
+     "key": "format",
+     "label": "Format",
+     "type": "select",
+     "options": [
+      "9:16",
+      "1:1",
+      "16:9"
+     ],
+     "default": "9:16"
+    }
+   ],
+   "asks": [
+    "Where is the recording, and what is the one idea the short should land?",
+    "Who is the audience and which platform - vertical 9:16 or square?",
+    "Should the frames carry text (headline and claim) or stay image-only?"
+   ],
+   "example": "podcast-short - pull a 9:16 short from episode 12 about GPU rental pricing",
+   "nodes": [
+    {
+     "role": "transcript",
+     "label": "Transcript",
+     "category": "audio",
+     "tag": "automatic-speech-recognition",
+     "prefer": [
+      "whisper",
+      "parakeet"
+     ],
+     "minutes": 0.7,
+     "units": 1,
+     "produces": "transcript"
+    },
+    {
+     "role": "script",
+     "label": "Hook + beats",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.2,
+     "units": 1,
+     "produces": "beats"
+    },
+    {
+     "role": "frames",
+     "label": "Frames",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "frame PNGs",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "clip",
+     "label": "Clip",
+     "category": "video",
+     "prefer": [
+      "LTX-2.5",
+      "Wan",
+      "LTX",
+      "MiniMax-H3"
+     ],
+     "minutes": 6,
+     "units": 1,
+     "produces": "MP4 short"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "outputs": [
+    "video"
+   ]
   },
   {
    "id": "listing-walkthrough",
    "name": "Listing flyer to walkthrough",
    "goal": "Property copy and stills to a short walkthrough clip for a listing page.",
-   "nodes": [
-    {"role": "copy", "label": "Listing copy", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
-    {"role": "still", "label": "Hero still", "category": "image", "prefer": ["FLUX", "Qwen-Image"], "minutes": 0.8},
-    {"role": "walkthrough", "label": "Walkthrough", "category": "video", "prefer": ["LTX", "Wan", "MiniMax-H3"], "minutes": 6}
+   "creates": "Listing copy, hero and interior stills, and a 5-10 s walkthrough clip.",
+   "deliverables": [
+    "listing copy",
+    "still PNGs",
+    "MP4 walkthrough"
    ],
-   "edges": [[0, 1], [1, 2]],
-   "outputs": ["video"]
+   "tags": [
+    "cre",
+    "real estate",
+    "video"
+   ],
+   "unit": "1 listing walkthrough",
+   "inputs": [
+    {
+     "key": "address",
+     "label": "Property (address or type)",
+     "type": "text",
+     "required": true,
+     "placeholder": "3-bed craftsman bungalow, North Park, San Diego"
+    },
+    {
+     "key": "facts",
+     "label": "Facts to include (beds, baths, sqft, price)",
+     "type": "text",
+     "required": false
+    },
+    {
+     "key": "photos",
+     "label": "Existing photos (folder or URL)",
+     "type": "text",
+     "required": false
+    }
+   ],
+   "asks": [
+    "What property is this, and what are the facts that must be right (beds, baths, square footage, price)?",
+    "Do you have photos to use, or should stills be generated from the description?",
+    "What is the listing tone - neutral listing copy, or a lifestyle pitch?"
+   ],
+   "example": "listing-walkthrough - 3-bed craftsman in North Park, 8 s walkthrough for the listing page",
+   "nodes": [
+    {
+     "role": "copy",
+     "label": "Listing copy",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.2,
+     "units": 1,
+     "produces": "listing copy"
+    },
+    {
+     "role": "still",
+     "label": "Hero still",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "hero PNG",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "walkthrough",
+     "label": "Walkthrough",
+     "category": "video",
+     "prefer": [
+      "LTX-2.5",
+      "Wan",
+      "LTX",
+      "MiniMax-H3"
+     ],
+     "minutes": 6,
+     "units": 1,
+     "produces": "MP4 walkthrough"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "outputs": [
+    "video"
+   ]
   },
   {
    "id": "game-asset",
    "name": "Game asset factory",
    "goal": "Concept text to a turnaround image to a game-ready mesh.",
-   "nodes": [
-    {"role": "concept", "label": "Concept", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.0},
-    {"role": "art", "label": "Concept art", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
-    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   "creates": "Concept art and a single game-ready GLB (700k tris after remesh by default on TRELLIS.2).",
+   "deliverables": [
+    "concept PNGs",
+    "GLB"
    ],
-   "edges": [[0, 1], [1, 2]],
-   "outputs": ["3d"]
+   "tags": [
+    "3d",
+    "game",
+    "asset"
+   ],
+   "unit": "1 game asset",
+   "inputs": [
+    {
+     "key": "concept",
+     "label": "Asset idea",
+     "type": "text",
+     "required": true,
+     "placeholder": "hexagonal shield drone with a copper coil core"
+    },
+    {
+     "key": "style",
+     "label": "Art direction",
+     "type": "text",
+     "required": false
+    },
+    {
+     "key": "use",
+     "label": "Where it goes",
+     "type": "select",
+     "options": [
+      "real-time game",
+      "AR / WebXR",
+      "render only"
+     ],
+     "default": "real-time game"
+    }
+   ],
+   "asks": [
+    "What is the asset, and what style or franchise should it sit beside?",
+    "What is the triangle and texture budget, and what platform renders it?",
+    "Should it be a single solid object (best for 3D) or a scene?"
+   ],
+   "example": "game-asset - hex shield drone, 2048 texture, real-time game budget",
+   "nodes": [
+    {
+     "role": "concept",
+     "label": "Concept",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.0,
+     "units": 1,
+     "produces": "concept text"
+    },
+    {
+     "role": "art",
+     "label": "Concept art",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "concept PNG",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "mesh",
+     "label": "Mesh",
+     "category": "3d",
+     "prefer": [
+      "TRELLIS",
+      "Hunyuan3D",
+      "TripoSR"
+     ],
+     "minutes": 4,
+     "units": 1,
+     "produces": "GLB"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "outputs": [
+    "3d"
+   ]
   },
   {
    "id": "voiceover",
    "name": "Podcast voiceover",
    "goal": "Recorded segment to transcript to a cleaned script to a synthesized voice track.",
-   "nodes": [
-    {"role": "transcript", "label": "Transcript", "category": "audio", "tag": "automatic-speech-recognition", "prefer": ["whisper", "parakeet"], "minutes": 0.7},
-    {"role": "script", "label": "Script", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
-    {"role": "voice", "label": "Voice", "category": "audio", "tag": "text-to-speech", "prefer": ["Kokoro", "XTTS", "OmniVoice", "chatterbox"], "minutes": 0.6}
+   "creates": "Transcript, edited script and a WAV/MP3 voice track in one of the TTS voices.",
+   "deliverables": [
+    "transcript",
+    "clean script",
+    "audio track"
    ],
-   "edges": [[0, 1], [1, 2]],
-   "outputs": ["audio"]
+   "tags": [
+    "audio",
+    "tts",
+    "podcast"
+   ],
+   "unit": "1 voice track",
+   "inputs": [
+    {
+     "key": "audio",
+     "label": "Recording (path or URL)",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "voice",
+     "label": "Voice preference",
+     "type": "text",
+     "required": false,
+     "placeholder": "warm female, neutral US"
+    },
+    {
+     "key": "edits",
+     "label": "Edits to make",
+     "type": "text",
+     "required": false,
+     "placeholder": "tighten filler, fix names, keep the intro"
+    }
+   ],
+   "asks": [
+    "Where is the recording and what should change in the script?",
+    "Which voice or delivery style, and how long is the finished track?",
+    "Should filler words and false starts be cut?"
+   ],
+   "example": "voiceover - clean episode 12 intro and re-voice it in a warm neutral voice",
+   "nodes": [
+    {
+     "role": "transcript",
+     "label": "Transcript",
+     "category": "audio",
+     "tag": "automatic-speech-recognition",
+     "prefer": [
+      "whisper",
+      "parakeet"
+     ],
+     "minutes": 0.7,
+     "units": 1,
+     "produces": "transcript"
+    },
+    {
+     "role": "script",
+     "label": "Script",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.2,
+     "units": 1,
+     "produces": "clean script"
+    },
+    {
+     "role": "voice",
+     "label": "Voice",
+     "category": "audio",
+     "tag": "text-to-speech",
+     "prefer": [
+      "Kokoro",
+      "XTTS",
+      "OmniVoice",
+      "chatterbox"
+     ],
+     "minutes": 0.6,
+     "units": 1,
+     "produces": "audio track"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "outputs": [
+    "audio"
+   ]
   },
   {
    "id": "document-intel",
    "name": "Document intelligence",
    "goal": "Scanned document to extracted text to a structured brief, with an embedding pass for retrieval.",
-   "nodes": [
-    {"role": "ocr", "label": "OCR", "category": "ocr", "prefer": ["GLM-OCR", "Paddle", "dots"], "minutes": 0.6},
-    {"role": "brief", "label": "Brief", "category": "llm", "prefer": ["Qwen4", "Qwen3.8", "Llama"], "minutes": 1.2},
-    {"role": "index", "label": "Embeddings", "category": "embedding", "prefer": ["bge", "Qwen3-Embedding", "MiniLM"], "minutes": 0.1}
+   "creates": "Markdown text, a structured brief, and vector embeddings you can search.",
+   "deliverables": [
+    "markdown extract",
+    "structured brief",
+    "embedding vectors"
    ],
-   "edges": [[0, 1], [0, 2]],
-   "outputs": ["text", "embedding"]
+   "tags": [
+    "ocr",
+    "documents",
+    "rag"
+   ],
+   "unit": "1 document",
+   "inputs": [
+    {
+     "key": "document",
+     "label": "Document (path or URL)",
+     "type": "text",
+     "required": true,
+     "placeholder": "C:/path/lease.pdf"
+    },
+    {
+     "key": "fields",
+     "label": "Fields or questions the brief must answer",
+     "type": "text",
+     "required": false,
+     "placeholder": "parties, term, rent, renewal options, termination"
+    },
+    {
+     "key": "pages",
+     "label": "Pages (blank = all)",
+     "type": "text",
+     "required": false
+    }
+   ],
+   "asks": [
+    "Where is the document and how many pages?",
+    "What questions must the brief answer, and who reads it?",
+    "Should the text be chunked and embedded for a searchable index?"
+   ],
+   "example": "document-intel - pull parties, term and rent from a 12-page lease and index it",
+   "nodes": [
+    {
+     "role": "ocr",
+     "label": "OCR",
+     "category": "ocr",
+     "prefer": [
+      "GLM-OCR",
+      "Paddle",
+      "dots"
+     ],
+     "minutes": 0.6,
+     "units": 1,
+     "produces": "markdown text"
+    },
+    {
+     "role": "brief",
+     "label": "Brief",
+     "category": "llm",
+     "prefer": [
+      "Qwen3-8B",
+      "Qwen3",
+      "gpt-oss-20b",
+      "Llama"
+     ],
+     "minutes": 1.2,
+     "units": 1,
+     "produces": "structured brief"
+    },
+    {
+     "role": "index",
+     "label": "Embeddings",
+     "category": "embedding",
+     "prefer": [
+      "bge",
+      "Qwen3-Embedding",
+      "MiniLM"
+     ],
+     "minutes": 0.1,
+     "units": 1,
+     "produces": "vectors"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "outputs": [
+    "text",
+    "embedding"
+   ]
   },
   {
    "id": "asset-to-vr",
    "name": "Asset to WebXR",
    "goal": "A still or a prompt to a 3D asset, then straight into a headset-ready scene.",
-   "nodes": [
-    {"role": "still", "label": "Source image", "category": "image", "prefer": ["FLUX", "Qwen-Image", "SDXL"], "minutes": 0.8},
-    {"role": "mesh", "label": "Mesh", "category": "3d", "prefer": ["TRELLIS", "Hunyuan3D", "TripoSR"], "minutes": 3.5}
+   "creates": "A GLB ready for a WebXR scene plus a preview render.",
+   "deliverables": [
+    "GLB",
+    "preview PNG"
    ],
-   "edges": [[0, 1]],
-   "outputs": ["3d"]
+   "tags": [
+    "3d",
+    "xr",
+    "webxr"
+   ],
+   "unit": "1 headset-ready asset",
+   "inputs": [
+    {
+     "key": "source",
+     "label": "Prompt or source image",
+     "type": "text",
+     "required": true
+    },
+    {
+     "key": "texture",
+     "label": "Texture size",
+     "type": "select",
+     "options": [
+      "1024",
+      "2048",
+      "4096"
+     ],
+     "default": "2048"
+    }
+   ],
+   "asks": [
+    "Is the source a prompt or an existing image, and what is it?",
+    "What is the triangle budget and the headset or browser target?",
+    "Does it need to sit beside an existing scene or stand alone?"
+   ],
+   "example": "asset-to-vr - a single glowing honeycomb pedestal for a WebXR product scene",
+   "nodes": [
+    {
+     "role": "still",
+     "label": "Source image",
+     "category": "image",
+     "prefer": [
+      "Qwen-Image-2.1-Turbo",
+      "FLUX",
+      "Qwen-Image",
+      "SDXL"
+     ],
+     "minutes": 1.2,
+     "units": 4,
+     "produces": "source PNG",
+     "drive": "ComfyUI on :8188. Graph: UNETLoader(qwen_image_2.1_turbo_int8_convrot) -> QwenImage21Cache -> CFGGuider(1.0) with TextEncodeQwenImage21 (CLIPLoader type=qwen_image), ManualSigmas '1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0' -> SamplerCustomAdvanced (euler, RandomNoise) -> VAEDecode. 8 steps, 1024x1024 ~20 s on an RTX Spark, budget 60-90 s per image on a 24GB community card; 2048x2048 ~3x. Transparent PNG: wrap the prompt 'This is an RGBA format image with transparency. <desc>. The image has an alpha channel and a transparent background.' Never run this checkpoint on a KSampler 8-step schedule.",
+     "weights": [
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+      },
+      {
+       "repo": "Comfy-Org/Qwen-Image-2.1",
+       "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+      }
+     ]
+    },
+    {
+     "role": "mesh",
+     "label": "Mesh",
+     "category": "3d",
+     "prefer": [
+      "TRELLIS",
+      "Hunyuan3D",
+      "TripoSR"
+     ],
+     "minutes": 4,
+     "units": 1,
+     "produces": "GLB"
+    }
+   ],
+   "edges": [
+    [
+     0,
+     1
+    ]
+   ],
+   "outputs": [
+    "3d"
+   ]
   }
  ]
 }

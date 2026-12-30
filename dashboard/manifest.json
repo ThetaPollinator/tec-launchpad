@@ -3,7 +3,7 @@
   "label": "Theta EdgeCloud Launchpad",
   "description": "Model catalog sized to live TEC community GPUs, pipelines, and guarded deployment.",
   "icon": "Rocket",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tab": {
     "hidden": true
   },

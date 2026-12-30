@@ -1,0 +1,134 @@
+{
+ "note": "Models worth launching that the HF board snapshot does not surface (new, multipart, split across a Comfy-Org pack, or outside the board list). scripts/merge_curated.py builds a full catalog row for each and merges it into models.json; build_catalog.py calls the same merge at the end of every rebuild. params_b is only needed where the HF API reports no safetensors total; everything else (downloads, likes, license, weight size, fit, live price, bootstrap) is pulled live.",
+ "models": [
+  {
+   "repo": "Qwen/Qwen-Image-2.1-Turbo",
+   "category": "image",
+   "params_b": 7.1,
+   "use_cases": [
+    "text-to-image",
+    "image editing",
+    "typography",
+    "transparent PNG"
+   ],
+   "notes": "8-step distilled Qwen-Image-2.1 (7.1B). ComfyUI needs the ManualSigmas 8-step schedule (1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0) on SamplerCustomAdvanced, CFG 1.0; a plain 8-step KSampler over-iterates. Native 2K, RGBA via prompt wrapper, edits with reference images. License: Qwen Research License, non-commercial.",
+   "weights": [
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+    },
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+    },
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+    }
+   ],
+   "min_vram": 24
+  },
+  {
+   "repo": "Comfy-Org/Qwen-Image-2.1",
+   "category": "image",
+   "params_b": 7.1,
+   "use_cases": [
+    "text-to-image",
+    "image editing",
+    "typography"
+   ],
+   "notes": "ComfyUI single-file repack of Qwen-Image-2.1 / 2.1-Turbo (bf16, int8_convrot, text encoder, VAE, 8-step prompt-enhancer encoder). Same repo the official ComfyUI Turbo templates name.",
+   "weights": [
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"
+    },
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors"
+    },
+    {
+     "repo": "Comfy-Org/Qwen-Image-2.1",
+     "path": "vae/qwen_image_2.1_vae_bf16.safetensors"
+    }
+   ],
+   "min_vram": 24
+  },
+  {
+   "repo": "Qwen/Qwen-Image-Edit-2511",
+   "category": "image",
+   "params_b": null,
+   "use_cases": [
+    "image editing",
+    "inpainting"
+   ],
+   "notes": "Qwen-Image editing model (20.4B) for instruction edits and reference composition; needs fp8 or q4 to sit on a 24 GB card."
+  },
+  {
+   "repo": "Comfy-Org/Krea-2",
+   "category": "image",
+   "params_b": 12.0,
+   "use_cases": [
+    "text-to-image",
+    "image editing"
+   ],
+   "notes": "Krea 2 open weights (12B dense DiT) as ComfyUI single-file packs: krea2_raw_bf16 and krea2_turbo_bf16 (26 GB bf16). Ships an int8_convrot/turbo pair the ComfyUI templates use; on a 16-24 GB card use the int8 or quantised file."
+  },
+  {
+   "repo": "Comfy-Org/Flux-2-Klein-4B",
+   "category": "image",
+   "params_b": 4.0,
+   "use_cases": [
+    "text-to-image",
+    "image editing"
+   ],
+   "notes": "FLUX.2 klein 4B ComfyUI pack (diffusion model + qwen_3_4b text encoder). Small enough for a 16 GB node."
+  },
+  {
+   "repo": "k2-fsa/OmniVoice",
+   "category": "audio",
+   "params_b": null,
+   "use_cases": [
+    "text-to-speech"
+   ],
+   "notes": "0.6B TTS with voice cloning, 2.45 GB weights, fits a 4 GB node."
+  },
+  {
+   "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+   "category": "audio",
+   "params_b": null,
+   "use_cases": [
+    "text-to-speech"
+   ],
+   "notes": "Qwen3-TTS 1.7B custom-voice model (3.8 GB weights + speech tokenizer)."
+  },
+  {
+   "repo": "openbmb/VoxCPM2",
+   "category": "audio",
+   "params_b": null,
+   "use_cases": [
+    "text-to-speech"
+   ],
+   "notes": "VoxCPM2 2.3B TTS (4.6 GB weights)."
+  },
+  {
+   "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+   "category": "video",
+   "params_b": null,
+   "use_cases": [
+    "text-to-video",
+    "image-to-video"
+   ],
+   "notes": "Wan 2.2 TI2V-5B in diffusers layout (5B). The smaller Wan that fits a 24 GB card without the 14B pair."
+  },
+  {
+   "repo": "Comfy-Org/Hunyuan-3D-2.1",
+   "category": "3d",
+   "params_b": 3.0,
+   "use_cases": [
+    "3D asset generation"
+   ],
+   "notes": "Hunyuan3D 2.1 single-file ComfyUI pack (hunyuan_3d_v2.1.safetensors, 7.4 GB)."
+  }
+ ]
+}

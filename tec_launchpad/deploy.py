@@ -71,7 +71,7 @@ def plan(model_id: str, resource_id: str | None = None,
 
 def deploy(model_id: str, resource_id: str | None = None, max_price: float | None = None,
            ttl_hours: float = DEFAULT_TTL_HOURS, name: str | None = None,
-           confirm: bool = False) -> dict:
+           confirm: bool = False, extra_bootstrap: str | None = None) -> dict:
     if confirm is not True:
         raise ValueError("confirm:true is required; this rents a real node")
     proposed = plan(model_id, resource_id, max_price, ttl_hours)
@@ -107,7 +107,7 @@ def deploy(model_id: str, resource_id: str | None = None, max_price: float | Non
         "project": config.read_env().get(config.PROJECT_ENV, ""),
     }
     config.record_deployment(record)
-    threading.Thread(target=_bootstrap, args=(dep_id, model_id), daemon=True).start()
+    threading.Thread(target=_bootstrap, args=(dep_id, model_id, extra_bootstrap or ""), daemon=True).start()
     return record
 
 
@@ -126,10 +126,12 @@ def _ssh(key, host, port, script, log):
         proc.communicate("set -e\n" + script + "\n", timeout=2400)
 
 
-def _bootstrap(dep_id: str, model_id: str):
+def _bootstrap(dep_id: str, model_id: str, extra: str = ""):
     key, _ = config.ensure_ssh_key()
     model = catalog.get(model_id) or {}
     script = (model.get("runtime") or {}).get("bootstrap") or ""
+    if extra:
+        script = script + "\n# --- pipeline setup (TEC Launchpad run) ---\n" + extra
     log = _log_path(dep_id)
     config.update_deployment(dep_id, bootstrap="waiting-for-node")
     deadline = time.time() + 900

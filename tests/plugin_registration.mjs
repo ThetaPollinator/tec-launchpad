@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const dir = mkdtempSync(join(tmpdir(), "tec-lp-"));
 const sdk = join(dir, "sdk.mjs");
-writeFileSync(sdk, `export const ROUTES_AREA="routes";export const SIDEBAR_NAV_AREA="nav";export const PALETTE_AREA="palette";`);
+writeFileSync(sdk, `export const ROUTES_AREA="routes";export const SIDEBAR_NAV_AREA="nav";export const PALETTE_AREA="palette";export const host={notify:()=>{},newChat:async()=>{},composer:{submit:()=>false,setDraft:async()=>false,insertText:async()=>false,focus:()=>{}}};`);
 const react = join(dir, "react.mjs");
 writeFileSync(react, `export default {}; export const useEffect=()=>{}; export const useState=()=>[null,()=>{}];`);
 const jsxr = join(dir, "jsx.mjs");

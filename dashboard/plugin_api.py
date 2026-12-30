@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tec_launchpad import catalog, config, deploy, pipelines, tec_api  # noqa: E402
+from tec_launchpad import catalog, config, deploy, pipelines, runs, tec_api  # noqa: E402
 
 router = APIRouter()
 REFRESH = {"running": False, "started": None, "last": None}
@@ -72,6 +72,69 @@ def model_detail(model_id: str):
 @router.get("/pipelines")
 def pipeline_list():
     return {"ok": True, "pipelines": pipelines.all_resolved()}
+
+
+@router.post("/pipeline/plan")
+async def pipeline_plan(request: Request):
+    """Dry run: what a launch would rent, and what it costs. Rents nothing."""
+    body = await request.json()
+    try:
+        return {"ok": True, "plan": runs.preview(body.get("pipeline_id", ""), body.get("inputs") or {},
+                                                 body.get("ttl_hours") or 1.0, body.get("max_price"))}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/pipeline/launch")
+async def pipeline_launch(request: Request):
+    """Rent the nodes the pipeline needs. Requires confirm=true from the caller."""
+    body = await request.json()
+    try:
+        run = runs.launch(body.get("pipeline_id", ""), body.get("inputs") or {},
+                          body.get("ttl_hours") or 1.0, body.get("max_price"),
+                          bool(body.get("confirm")))
+        return {"ok": True, "run": run}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.get("/pipeline/runs")
+def pipeline_runs(limit: int = 10):
+    return {"ok": True, "runs": runs.list_runs(limit)}
+
+
+@router.get("/pipeline/run/{run_id}")
+def pipeline_run(run_id: str):
+    try:
+        return {"ok": True, "run": runs.status(run_id)}
+    except Exception as e:
+        return _err(404, str(e))
+
+
+@router.post("/pipeline/run/{run_id}/stop")
+async def pipeline_run_stop(run_id: str):
+    try:
+        return {"ok": True, "run": runs.stop(run_id)}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.post("/pipeline/run/{run_id}/answer")
+async def pipeline_run_answer(run_id: str, request: Request):
+    body = await request.json()
+    try:
+        run = runs.answer(run_id, body.get("answers") or {})
+        return {"ok": True, "run": run, "brief": runs.brief_for(run)}
+    except Exception as e:
+        return _err(400, str(e))
+
+
+@router.get("/pipeline/{pipeline_id}")
+def pipeline_detail(pipeline_id: str):
+    spec = pipelines.spec(pipeline_id)
+    if not spec:
+        return _err(404, "unknown pipeline")
+    return {"ok": True, "pipeline": pipelines.resolve(spec)}
 
 
 @router.get("/onboarding")

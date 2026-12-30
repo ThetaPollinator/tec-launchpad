@@ -1,7 +1,7 @@
 """Agent-facing tools for the launchpad. No tool accepts or returns a key."""
 from __future__ import annotations
 
-from . import catalog, config, deploy, pipelines, tec_api
+from . import catalog, config, deploy, pipelines, runs, tec_api
 
 
 def status() -> dict:
@@ -67,7 +67,38 @@ def suggest_pipelines(pipeline_id: str = "") -> dict:
     rows = pipelines.all_resolved()
     if pipeline_id:
         rows = [r for r in rows if r.get("id") == pipeline_id]
-    return {"count": len(rows), "pipelines": rows}
+    return {"count": len(rows), "pipelines": rows,
+            "note": ("Each pipeline lists what it can create, the inputs to collect from the user, the questions to "
+                     "ask, the cost per unit and per node-hour, and the node groups a launch rents.")}
+
+
+def pipeline_plan(pipeline_id: str, inputs: dict | None = None, ttl_hours: float = 1.0,
+                  max_price: float | None = None) -> dict:
+    """Dry-run a pipeline launch: groups, chosen nodes, ceilings, costs. Rents nothing."""
+    return runs.preview(pipeline_id, inputs, ttl_hours, max_price)
+
+
+def pipeline_launch(pipeline_id: str, inputs: dict | None = None, ttl_hours: float = 1.0,
+                    max_price: float | None = None, confirm: bool = False) -> dict:
+    """Rent the nodes a pipeline needs and start them. Billable; confirm=true is required."""
+    return runs.launch(pipeline_id, inputs, ttl_hours, max_price, confirm)
+
+
+def pipeline_status(run_id: str = "") -> dict:
+    """Live state of a pipeline run (or the recent runs when no id is given), with the agent brief."""
+    if not run_id:
+        return {"runs": runs.list_runs()}
+    return runs.status(run_id)
+
+
+def pipeline_stop(run_id: str) -> dict:
+    return runs.stop(run_id)
+
+
+def pipeline_answer(run_id: str, answers: dict) -> dict:
+    """Record the user's answers to the pipeline's questions and refresh the brief."""
+    run = runs.answer(run_id, answers)
+    return {"run_id": run["id"], "answers": run.get("answers"), "brief": runs.brief_for(run)}
 
 
 def deploy_model(model_id: str, resource_id: str = "", max_price: float | None = None,
@@ -111,8 +142,47 @@ TOOL_SCHEMAS = [
     },
     {
         "name": "tec_pipeline_suggest",
-        "description": "Pre-built creation pipelines resolved to current models, with stage runtimes, estimated minutes, cost and peak VRAM.",
+        "description": "Pre-built creation pipelines resolved to current models: what each can create, the inputs to collect, the questions to ask the user, cost per unit and per node-hour, and the node groups a launch rents.",
         "parameters": {"type": "object", "properties": {"pipeline_id": {"type": "string"}}},
+    },
+    {
+        "name": "tec_pipeline_plan",
+        "description": "Dry-run a pipeline launch: node groups, chosen live nodes, hourly ceilings and totals. Rents nothing. Read-only.",
+        "parameters": {"type": "object", "properties": {
+            "pipeline_id": {"type": "string"},
+            "inputs": {"type": "object", "description": "pipeline inputs collected from the user so far"},
+            "ttl_hours": {"type": "number", "description": "how long the nodes may stay up (default 1, max 24)"},
+            "max_price": {"type": "number", "description": "hard hourly ceiling per node in USD"},
+        }, "required": ["pipeline_id"]},
+    },
+    {
+        "name": "tec_pipeline_launch",
+        "description": "Rent the TEC nodes a pipeline needs (one per runtime family), bootstrap the weights over SSH and record a run. Billable: requires confirm=true, a TTL and a ceiling. Returns the run id and the agent brief.",
+        "parameters": {"type": "object", "properties": {
+            "pipeline_id": {"type": "string"},
+            "inputs": {"type": "object", "description": "pipeline inputs collected from the user"},
+            "ttl_hours": {"type": "number", "description": "auto-stop after this many hours (default 1, max 24)"},
+            "max_price": {"type": "number", "description": "hard hourly ceiling per node in USD"},
+            "confirm": {"type": "boolean", "description": "must be true; this spends money"},
+        }, "required": ["pipeline_id", "confirm"]},
+    },
+    {
+        "name": "tec_pipeline_status",
+        "description": "Live state of a pipeline run: node bootstrap states, ssh endpoints, elapsed time, spend so far and the refreshed brief. With no run_id it lists recent runs.",
+        "parameters": {"type": "object", "properties": {"run_id": {"type": "string"}}},
+    },
+    {
+        "name": "tec_pipeline_answer",
+        "description": "Record the user's answers to a pipeline run's open questions (the Q&A the brief asks for) and refresh the brief.",
+        "parameters": {"type": "object", "properties": {
+            "run_id": {"type": "string"},
+            "answers": {"type": "object", "description": "question -> answer"},
+        }, "required": ["run_id", "answers"]},
+    },
+    {
+        "name": "tec_pipeline_stop",
+        "description": "Stop every node a pipeline run created so billing stops.",
+        "parameters": {"type": "object", "properties": {"run_id": {"type": "string"}}, "required": ["run_id"]},
     },
     {
         "name": "tec_plan_deploy",
@@ -182,6 +252,11 @@ HANDLERS = {
     "tec_launchpad_status": status,
     "tec_catalog_search": search,
     "tec_pipeline_suggest": suggest_pipelines,
+    "tec_pipeline_plan": pipeline_plan,
+    "tec_pipeline_launch": pipeline_launch,
+    "tec_pipeline_status": pipeline_status,
+    "tec_pipeline_answer": pipeline_answer,
+    "tec_pipeline_stop": pipeline_stop,
     "tec_plan_deploy": plan_deploy,
     "tec_deploy_model": deploy_model,
     "tec_deployment_status": deployment_status,

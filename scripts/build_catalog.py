@@ -677,8 +677,15 @@ def main():
         "cohorts": cohorts,
         "models": models,
     }
+    # curated models the HF boards never surface (see scripts/curated_models.json)
+    try:
+        import merge_curated
+        doc, added = merge_curated.merge(doc, resources, NOW)
+        log(f"curated merged: {len(added)}")
+    except Exception as e:
+        log(f"curated merge skipped: {e}")
     json.dump(doc, open(OUT, "w", encoding="utf-8"), indent=1)
-    log(f"wrote {OUT} models={len(models)} measured_cap={doc['counts']['with_measured_capability']}")
+    log(f"wrote {OUT} models={len(doc['models'])} measured_cap={doc['counts']['with_measured_capability']}")
     for m in models[:15]:
         log(f"  #{m['rank']:3d} {m['name'][:36]:36s} {m['category']:9s} cap={m['capability']['score']:5.1f}"
             f"({m['capability']['kind'][:8]}) trend={m['scores']['trending']:5.1f} "

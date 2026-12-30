@@ -2,7 +2,7 @@
 // Plain ESM, no build step. UI uses jsx() because the file loads uncompiled.
 import React, { useEffect, useState } from "react";
 import { jsx } from "react/jsx-runtime";
-import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA } from "@hermes/plugin-sdk";
+import { ROUTES_AREA, SIDEBAR_NAV_AREA, PALETTE_AREA, host } from "@hermes/plugin-sdk";
 
 const S = {
   page: { padding: "18px 22px", display: "flex", flexDirection: "column", gap: 14, height: "100%", overflow: "auto" },
@@ -54,25 +54,101 @@ function ModelRow({ m, active, onOpen }) {
 function StageRow({ n, i, onOpen }) {
   return jsx("div", { style: { ...S.row, fontSize: 12 }, children: [
     jsx("span", { style: { ...S.mono, color: "var(--ui-text-quaternary)", width: 22 }, children: String(i + 1).padStart(2, "0") }),
-    jsx("span", { style: { color: "var(--ui-text-secondary)", width: 100 }, children: n.label }),
+    jsx("span", { style: { color: "var(--ui-text-secondary)", width: 110 }, children: n.label }),
     jsx("span", { style: { fontWeight: 550, marginRight: "auto" }, children: n.model ? n.model.name : "no model" }),
-    n.model ? jsx(Chip, { children: n.model.tier + " · " + n.model.runtime }) : null,
+    n.produces ? jsx(Chip, { children: "-> " + n.produces }) : null,
+    n.model ? jsx(Chip, { children: n.model.tier + " · " + (n.model.runtime || "") + " · ~" + n.minutes + " min" }) : null,
     n.model ? jsx("button", { style: btnStyle(false), onClick: () => onOpen(n.model), children: "Open" }) : null,
   ] });
 }
-function PipeCard({ p, onOpen }) {
-  const stages = p.nodes.map((n, i) => jsx(StageRow, { key: String(i), n, i, onOpen }));
+function InputField({ f, value, onChange }) {
+  const v = value == null ? (f.default != null ? String(f.default) : "") : value;
+  const label = f.label + (f.required ? " *" : "");
+  if (f.type === "select") {
+    return jsx(Field, { label, children: jsx("select", { style: { ...S.input, width: "100%" }, value: v, onChange: (e) => onChange(e.target.value), children: (f.options || []).map((o) => jsx("option", { key: o, value: o, children: o })) }) });
+  }
+  return jsx(Field, { label, children: jsx("input", { style: { ...S.input, width: "100%" }, type: f.type === "number" ? "number" : "text", value: v, placeholder: f.placeholder || "", onChange: (e) => onChange(e.target.value) }) });
+}
+function PlanBox({ plan }) {
+  if (!plan) return null;
+  return jsx("div", { style: { ...S.card, padding: "10px 12px", background: "var(--ui-bg-elevated)" }, children: [
+    jsx("div", { style: { fontSize: 12, fontWeight: 600, marginBottom: 4 }, children: "What a launch rents" }),
+    (plan.groups || []).map((g) => jsx("div", { key: g.group + g.model.id, style: { ...S.row, fontSize: 12, borderTop: "1px solid var(--ui-stroke-secondary)", paddingTop: 4 }, children: [
+      jsx(Chip, { children: g.group }),
+      jsx("span", { style: { fontWeight: 550 }, children: g.model.name }),
+      jsx("span", { style: S.muted, children: (g.resource.gpu_model || "").replace("NVIDIA-GeForce-", "") + " " + Math.round((g.resource.gpu_memory_mb || 0) / 1024) + "GB" }),
+      jsx("span", { style: { ...S.dim, marginLeft: "auto" }, children: usd(g.resource.price_per_hour_usd) + "/hr · ceiling " + usd(g.max_price_per_hour_usd) + " · " + g.ttl_hours + "h = " + usd(g.estimated_total_usd) }),
+    ] })),
+    jsx("div", { style: { ...S.dim, marginTop: 6 }, children: "Total " + usd(plan.estimated_total_usd) + " for " + plan.ttl_hours + "h · " + usd(plan.hourly_usd) + "/hr while up · " + usd(plan.per_unit_usd) + " GPU time per unit · cold start ~" + ((plan.pipeline.cost || {}).cold_start_minutes || 0) + " min" }),
+    (plan.missing_inputs || []).length ? jsx("div", { style: { ...S.dim, marginTop: 4 }, children: "Missing required input: " + plan.missing_inputs.join(", ") }) : null,
+  ] });
+}
+function RunPanel({ run, live, ans, act }) {
+  if (!run) return null;
+  const r = live || run;
+  const cost = r.cost || {};
+  const asks = (r.resolved && r.resolved.asks) || [];
+  const answers = ans || {};
+  return jsx("div", { style: { ...S.card, padding: "10px 12px", borderColor: "var(--ui-accent)" }, children: [
+    jsx("div", { style: S.row, children: [
+      jsx("span", { style: { ...S.mono, fontSize: 11 }, children: r.id }),
+      jsx("span", { style: { fontWeight: 650 }, children: r.name }),
+      jsx(Chip, { children: r.status }),
+      jsx("span", { style: { ...S.dim, marginLeft: "auto" }, children: "spend " + usd(cost.spend_usd || 0) + " · elapsed " + Math.round(cost.elapsed_minutes || 0) + " min · ceiling " + usd(cost.total_for_ttl_usd || 0) }),
+    ] }),
+    (r.groups || []).map((g) => jsx("div", { key: g.deployment_id || g.group, style: { ...S.dim, marginTop: 4 }, children: [
+      jsx(Chip, { children: g.group + " · " + (g.bootstrap || "pending") }),
+      " " + (g.model_name || "") + " · " + (g.gpu || "") + " · " + usd(g.price_per_hour_usd) + "/hr",
+      g.deployment_id ? " · dep " + g.deployment_id : "",
+      g.ssh_host ? " · ssh -p " + g.ssh_port + " root@" + g.ssh_host : "",
+    ] })),
+    cost.node_hourly_usd != null ? jsx("div", { style: { ...S.dim, marginTop: 4 }, children: usd(cost.node_hourly_usd) + "/hr while up · " + usd(cost.per_unit_usd || 0) + " GPU time per unit" }) : null,
+    jsx("div", { style: { ...S.row, marginTop: 8 }, children: [
+      jsx("button", { style: btnStyle(true), onClick: () => act.openChat(r), children: "Open in chat (agent Q&A)" }),
+      jsx("button", { style: btnStyle(false), onClick: () => act.copyBrief(r), children: "Copy brief" }),
+      jsx("button", { style: btnStyle(false), onClick: () => act.stop(r), children: "Stop run" }),
+    ] }),
+    asks.length ? jsx("div", { style: { marginTop: 8, display: "grid", gap: 4 }, children: asks.map((q) => jsx(Field, { key: q, label: q, children: jsx("input", { style: { ...S.input, width: "100%" }, value: answers[q] || "", onChange: (e) => act.setAnswer(r.id, q, e.target.value) }) })) }) : null,
+    asks.length ? jsx("button", { style: { ...btnStyle(false), marginTop: 6 }, onClick: () => act.saveAnswers(r), children: "Save my answers to the run" }) : null,
+  ] });
+}
+function PipelineCard({ p, cfg, act, onOpenModel }) {
+  const c = p.cost || {};
+  const stages = (p.nodes || []).map((n, i) => jsx(StageRow, { key: String(i), n, i, onOpen: onOpenModel }));
+  const cfgBox = cfg.open ? jsx("div", { style: { display: "grid", gap: 8, marginTop: 10, borderTop: "1px solid var(--ui-stroke-secondary)", paddingTop: 10 }, children: [
+    jsx("div", { style: { fontSize: 12, fontWeight: 600 }, children: "Add your input" }),
+    jsx("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8 }, children: (p.inputs || []).map((f) => jsx(InputField, { key: f.key, f, value: cfg.values[f.key], onChange: (v) => act.setValue(p.id, f.key, v) })) }),
+    jsx("div", { style: { ...S.row, alignItems: "flex-end" }, children: [
+      jsx(Field, { label: "Keep nodes up (h)", children: jsx("input", { style: { ...S.input, width: 90 }, value: cfg.ttl, onChange: (e) => act.setTtl(p.id, e.target.value) }) }),
+      jsx("button", { style: btnStyle(false), onClick: () => act.plan(p), disabled: cfg.busy === "plan", children: cfg.busy === "plan" ? "Pricing…" : "Plan (rents nothing)" }),
+    ] }),
+    jsx(PlanBox, { plan: cfg.plan }),
+    jsx("label", { style: { ...S.dim, display: "flex", gap: 6, alignItems: "center" }, children: [
+      jsx("input", { type: "checkbox", checked: !!cfg.confirm, onChange: (e) => act.setConfirm(p.id, e.target.checked) }),
+      "I understand this rents " + (p.groups || []).length + " TEC node(s) and bills hourly until the TTL or Stop",
+    ] }),
+    jsx("button", { style: { ...btnStyle(true), opacity: cfg.confirm ? 1 : 0.5 }, onClick: () => act.launch(p), disabled: !cfg.confirm || cfg.busy === "launch", children: cfg.busy === "launch" ? "Standing up infra…" : "Launch pipeline on my TEC account" }),
+  ] }) : null;
   return jsx("div", { style: S.card, children: [
     jsx("div", { style: S.row, children: [
       jsx("div", { style: { fontWeight: 650, fontSize: 14, marginRight: "auto" }, children: p.name }),
+      jsx(Chip, { children: usd(c.node_hourly_usd) + "/hr while up" }),
+      jsx(Chip, { children: usd(c.per_unit_usd) + " per unit" }),
       jsx(Chip, { children: p.estimate.peak_vram_gb + "GB peak" }),
       jsx(Chip, { children: p.estimate.minutes + " min" }),
-      jsx(Chip, { children: usd(p.estimate.cost_usd) }),
       jsx(Chip, { children: (p.outputs || []).join(" + ") }),
     ] }),
-    jsx("div", { style: { ...S.muted, fontSize: 12, margin: "4px 0 8px" }, children: p.goal }),
+    jsx("div", { style: { ...S.muted, fontSize: 12, margin: "4px 0 6px" }, children: p.goal }),
+    p.creates ? jsx("div", { style: { fontSize: 12, margin: "4px 0" }, children: [jsx("span", { style: { color: "var(--ui-text-quaternary)" }, children: "You can create: " }), p.creates] }) : null,
+    (p.deliverables || []).length ? jsx("div", { style: { ...S.row, margin: "4px 0 8px" }, children: p.deliverables.map((d) => jsx(Chip, { key: d, children: d })) }) : null,
     jsx("div", { style: { display: "grid", gap: 4 }, children: stages }),
     p.warnings && p.warnings.length ? jsx("div", { style: { ...S.dim, marginTop: 6 }, children: p.warnings.join(" · ") }) : null,
+    jsx("div", { style: { ...S.row, marginTop: 10 }, children: [
+      jsx("button", { style: btnStyle(!cfg.open), onClick: () => act.toggle(p.id), children: cfg.open ? "Close setup" : "Add input & launch" }),
+      p.unit ? jsx("span", { style: S.dim, children: "One unit = " + p.unit }) : null,
+    ] }),
+    cfgBox,
+    cfg.run ? jsx(RunPanel, { run: cfg.run, live: cfg.live, ans: cfg.ans, act }) : null,
   ] });
 }
 function DepRow({ d, onStop }) {
@@ -116,6 +192,10 @@ function Page({ ctx }) {
   const [services, setServices] = useState([]);
   const [mcp, setMcp] = useState(null);
   const [mcpBusy, setMcpBusy] = useState("");
+  const [pcfg, setPcfg] = useState({});
+  const [ans, setAns] = useState({});
+
+  const patch = (pid, obj) => setPcfg((m) => ({ ...m, [pid]: { ttl: "1", values: {}, open: false, confirm: false, ...(m[pid] || {}), ...obj } }));
 
   const call = (path, opts) => ctx.rest(path, opts || {});
 
@@ -147,6 +227,17 @@ function Page({ ctx }) {
     const t = setInterval(() => { if (tab === "nodes") loadDeps(); }, 15000);
     return () => clearInterval(t);
   }, [tab]);
+  useEffect(() => {
+    const t = setInterval(() => {
+      Object.keys(pcfg).forEach((pid) => {
+        const c = pcfg[pid];
+        const r = c && c.run;
+        const live = c && c.live;
+        if (r && live && ["running", "launching", "ready"].indexOf(live.status) >= 0) refreshRun(pid, r.id);
+      });
+    }, 6000);
+    return () => clearInterval(t);
+  }, [pcfg]);
 
   async function openModel(m) {
     setSelected(m); setDetail(null); setPlan(null); setConfirm(false); setNotice("");
@@ -227,6 +318,76 @@ function Page({ ctx }) {
     catch (e) { setMcp({ error: String(e.message || e) }); }
     setMcpBusy("");
   }
+  async function planPipeline(p) {
+    const c = pcfg[p.id] || {};
+    patch(p.id, { open: true, busy: "plan" });
+    try {
+      const r = await call("/pipeline/plan", { method: "POST", body: { pipeline_id: p.id, inputs: c.values || {}, ttl_hours: Number(c.ttl || 1) } });
+      if (r.ok === false) throw new Error(r.error);
+      patch(p.id, { plan: r.plan });
+    } catch (e) { setNotice(String(e.message || e)); }
+    patch(p.id, { busy: "" });
+  }
+  async function launchPipeline(p) {
+    const c = pcfg[p.id] || {};
+    patch(p.id, { busy: "launch" });
+    try {
+      const r = await call("/pipeline/launch", { method: "POST", body: { pipeline_id: p.id, inputs: c.values || {}, ttl_hours: Number(c.ttl || 1), confirm: true } });
+      if (r.ok === false) throw new Error(r.error);
+      patch(p.id, { run: r.run, live: r.run, busy: "" });
+      setNotice("Run " + r.run.id + " launched: " + (r.run.groups || []).length + " node(s) bootstrapping. Press Open in chat to drive the pipeline.");
+      await loadDeps();
+    } catch (e) { setNotice(String(e.message || e)); patch(p.id, { busy: "" }); }
+  }
+  async function refreshRun(pid, runId) {
+    try {
+      const r = await call("/pipeline/run/" + encodeURIComponent(runId));
+      if (r.ok !== false) patch(pid, { live: r.run });
+    } catch (e) { /* silent */ }
+  }
+  async function stopPipeline(pid, runId) {
+    try {
+      const r = await call("/pipeline/run/" + encodeURIComponent(runId) + "/stop", { method: "POST" });
+      if (r.ok !== false) patch(pid, { run: r.run, live: r.run });
+      await loadDeps();
+    } catch (e) { setNotice(String(e.message || e)); }
+  }
+  async function saveAnswers(pid, r) {
+    const a = ans[r.id] || {};
+    if (!Object.keys(a).length) { setNotice("Type at least one answer first."); return; }
+    try {
+      const res = await call("/pipeline/run/" + encodeURIComponent(r.id) + "/answer", { method: "POST", body: { answers: a } });
+      if (res.ok === false) throw new Error(res.error);
+      patch(pid, { run: res.run, live: res.run });
+      setNotice("Answers saved to " + r.id);
+    } catch (e) { setNotice(String(e.message || e)); }
+  }
+  async function copyBrief(r) {
+    try { await ctx.os.writeClipboard(r.brief || ""); setNotice("Brief copied (" + (r.brief || "").length + " chars)"); }
+    catch (e) { setNotice("Could not copy: " + String(e.message || e)); }
+  }
+  async function openChat(r) {
+    const brief = r.brief || "";
+    if (!brief) { setNotice("No brief on this run yet - refresh the run."); return; }
+    let sent = false;
+    try { if (host && host.newChat) await host.newChat(); } catch (e) { /* older host */ }
+    await new Promise((res) => window.setTimeout(res, 500));
+    try { sent = !!(host && host.composer && host.composer.submit("new", brief)); } catch (e) { sent = false; }
+    if (!sent) { try { sent = !!(host && host.composer && await host.composer.setDraft("new", brief)); } catch (e) { sent = false; } }
+    if (sent) { if (host.notify) host.notify({ kind: "success", message: "Brief sent to the Hermes chat - answer the agent's questions there" }); }
+    else { await copyBrief(r); if (host.notify) host.notify({ kind: "warning", message: "Could not reach the chat box; the brief is on the clipboard, paste it in" }); }
+  }
+  const pidOfRun = (r) => Object.keys(pcfg).find((k) => (pcfg[k].run || {}).id === r.id) || r.pipeline_id;
+  const pipeActs = {
+    toggle: (pid) => patch(pid, { open: !((pcfg[pid] || {}).open) }),
+    setValue: (pid, key, v) => patch(pid, { values: { ...((pcfg[pid] || {}).values || {}), [key]: v } }),
+    setTtl: (pid, v) => patch(pid, { ttl: v }),
+    setConfirm: (pid, v) => patch(pid, { confirm: v }),
+    plan: planPipeline, launch: launchPipeline, openChat, copyBrief,
+    stop: (r) => stopPipeline(pidOfRun(r), r.id),
+    setAnswer: (runId, q, v) => setAns((m) => ({ ...m, [runId]: { ...(m[runId] || {}), [q]: v } })),
+    saveAnswers: (r) => saveAnswers(pidOfRun(r), r),
+  };
 
   const header = jsx("div", { style: S.row, children: [
     jsx("div", { style: { marginRight: "auto" }, children: [
@@ -311,8 +472,16 @@ function Page({ ctx }) {
     jsx("div", { style: { position: "sticky", top: 0 }, children: detailBox }),
   ] });
 
-  const pipeCards = pipes.map(p => jsx(PipeCard, { key: p.id, p, onOpen: (m) => { setTab("catalog"); openModel(m); } }));
-  const pipelineTab = jsx("div", { style: { display: "grid", gap: 10 }, children: pipeCards });
+  const pipeCards = pipes.map((p) => {
+    const c = pcfg[p.id] || {};
+    const cfg = { open: false, values: {}, ttl: "1", confirm: false, ...c, ans: ans[(c.run || {}).id] || {} };
+    return jsx(PipelineCard, { key: p.id, p, cfg, act: pipeActs, onOpenModel: (m) => { setTab("catalog"); openModel(m); } });
+  });
+  const pipelineIntro = jsx("div", { style: { ...S.card, padding: "10px 12px" }, children: [
+    jsx("div", { style: { fontSize: 12, fontWeight: 600, marginBottom: 3 }, children: "How a pipeline run works" }),
+    jsx("div", { style: S.dim, children: "1. Pick a pipeline and read what it can create, its unit cost and the hourly rate of the nodes it needs. 2. Add your input and press Plan: it prices the exact nodes a launch would rent and rents nothing. 3. Tick the confirm box and press Launch: the plugin rents the TEC nodes, bootstraps weights over SSH and records the run. 4. Press Open in chat: the agent answers the run brief, asks the pipeline's follow-up questions one at a time in the chat box and drives each stage. 5. Press Stop run, or let the TTL expire, to stop billing." }),
+  ] });
+  const pipelineTab = jsx("div", { style: { display: "grid", gap: 10 }, children: [pipelineIntro].concat(pipeCards) });
 
   const depRows = deps.map(d => jsx(DepRow, { key: d.id, d, onStop: stopDep }));
   const nodesTab = jsx("div", { style: S.card, children: [

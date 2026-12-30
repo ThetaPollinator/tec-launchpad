@@ -124,13 +124,49 @@ Do not deploy more than one node for the same job. List deployments first.
 
 ## Pipelines
 
-`tec_pipeline_suggest` returns role-based specs resolved to current models, with stage
-runtimes, minutes, cost and peak VRAM. Specs live in `data/pipelines.json` and name roles,
-not model ids, so a catalog refresh upgrades them. Edges are validated against each model's
-input/output types; a warning means a role cannot feed the next and the spec needs an adapter.
+`tec_pipeline_suggest` (and the page's **Pipelines** tab) returns role-based specs resolved to current
+models. Specs live in `data/pipelines.json` and name roles, not model ids, so a catalog refresh
+upgrades them. Preference lists are honoured in order: `prefer[0]` wins whenever anything matches.
 
-Run a pipeline by deploying its stages in order, reusing one node when peak VRAM fits, or
-renting a second node and handing off artifacts through `/root/out/`.
+Each resolved pipeline carries:
+
+- `creates`, `deliverables`, `unit` (what one output is), `goal`, `example`.
+- `inputs` (the form fields to collect: key, label, type, required, options) and `asks` (the follow-up
+  questions the agent puts to the user one at a time).
+- `nodes`: role, label, `produces`, minutes, units, `drive` (how the agent runs that stage on the
+  node), and the resolved model with its price and `cost_per_unit_usd`.
+- `groups`: the nodes a launch actually rents, one per runtime family (`comfyui`, `vllm`, `audio`,
+  `embedding`), each with a representative model, live price, peak VRAM and any `weights` /
+  `custom_nodes` the bootstrap must fetch.
+- `cost`: `per_unit_usd` (GPU time for one output), `node_hourly_usd` (every rented node standing),
+  `compute_usd`, `cold_start_minutes`, `total_for_ttl_usd`. TEC bills the node per hour, so quote
+  the hourly and the TTL total, and the per-unit figure as GPU time only.
+
+Pipelines here (10): `image-studio` (Qwen-Image-2.1-Turbo, still / RGBA / edit), `svg-vectorize`
+(Unlimited-SVG raster to editable SVG in ComfyUI), `cinematic-world`, `product-turntable`,
+`podcast-short`, `listing-walkthrough`, `game-asset`, `voiceover`, `document-intel`, `asset-to-vr`.
+
+### Launch a pipeline (billable)
+
+1. `tec_pipeline_plan` (or the page's **Plan**) with `pipeline_id`, `inputs` and `ttl_hours` prices the
+   node groups and the ceilings. It rents nothing. Check `missing_inputs`.
+2. `tec_pipeline_launch` with the same inputs, `ttl_hours`, `confirm: true` (and a `max_price` if the
+   user set one). The plugin rents one node per group through `deploy`, appends the group's weight
+   downloads and custom-node clones to the SSH bootstrap, and records a run in
+   `plugin-data/tec-launchpad/runs.json`. A failure part-way stops the nodes it already rented.
+3. `tec_pipeline_status` with `run_id` returns the live node states, ssh endpoints, elapsed time,
+   spend so far, and the run **brief**.
+4. `tec_pipeline_answer` records the user's answers to the open questions (the brief re-renders with
+   them). Then drive the stages in order using each stage's `drive` note.
+5. `tec_pipeline_stop` stops every node in the run.
+
+The brief is the handoff to the chat: the page's **Open in chat** button sends it to the Hermes
+composer (or copies it when the composer is unreachable); it is also what the agent reads when asked
+to run a pipeline. The agent asks the remaining `asks` one at a time before producing anything.
+
+Plan for multi-node pipelines: each extra group (e.g. a vLLM node next to the ComfyUI node) is a
+second hourly bill. An LLM stage can instead be done through `tec_ondemand_infer` to keep it to one
+node; say so when quoting cost.
 
 ## Refresh
 
@@ -138,7 +174,10 @@ The catalog should be rebuilt daily:
 `hermes cron create "15 6 * * *" "Refresh the TEC launchpad catalog" --no-agent --script tec_launchpad_refresh.py`
 (or press Refresh in the page). A refresh rewrites `models.json` and `gpu_resources.json` in the
 plugin data dir; resolved pipeline ids change when a better model appears, so record the
-`resolved_models` list with any artifact you ship.
+`resolved_models` list with any artifact you ship. `scripts/build_catalog.py` ends by merging
+`scripts/curated_models.json` (models the HF boards never surface, e.g. `Qwen/Qwen-Image-2.1-Turbo`,
+`baidu/Unlimited-SVG`, `Comfy-Org/Krea-2`); to re-merge without a full rebuild run
+`python scripts/merge_curated.py` with `TEC_LAUNCHPAD_DATA` pointing at the plugin data dir.
 
 ## Security
 
